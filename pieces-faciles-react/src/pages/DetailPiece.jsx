@@ -1,0 +1,114 @@
+import { useState } from "react";
+import Button from "../components/Button.jsx";
+import { FenetreContact } from "../components/Fenetre.jsx";
+import Visionneuse360 from "../components/Visionneuse360.jsx";
+import { PIECES, VENDEUR } from "../data/catalogue.js";
+import { navigate } from "../router.js";
+
+export default function DetailPiece({ id }) {
+  const piece = PIECES[id] || PIECES.plaquettes;
+  const [contact, setContact] = useState(false);
+  const [vue360, setVue360] = useState(false);
+
+  return (
+    <main className="pf-contenu pf-contenu--detail">
+      <Button variant="secondary" style={{ width: 250 }} onClick={() => window.history.back()}>
+        Retour
+      </Button>
+
+      <p className="pf-fil">
+        <a href="#/">Accueil</a> / <a href="#/pieces">Pièces</a> / Détail
+      </p>
+
+      <div className="pf-detail">
+        <div className="pf-detail__principal">
+          <div className="pf-bloc pf-detail__visuels">
+            <button
+              type="button"
+              className="pf-detail__ouvrir-360"
+              aria-haspopup="dialog"
+              aria-label={`Explorer ${piece.nom} à 360°`}
+              onClick={() => setVue360(true)}
+            >
+              <img src={piece.visuel} alt="" />
+            </button>
+            <Button className="pf-detail__vues" aria-haspopup="dialog" onClick={() => setVue360(true)}>
+              3 vues simulées
+            </Button>
+          </div>
+
+          <div className="pf-bloc">
+            <h2 className="pf-carte-piece__nom">Vérifiez la compatibilité</h2>
+            <p className="pf-body">{piece.vehicule}</p>
+            <p className="pf-body pf-muted">
+              Réf. {piece.ref} • {piece.etat}
+            </p>
+            <p className="pf-body pf-muted">
+              Vérifiez la référence de votre ancienne pièce avec le vendeur. Les
+              photos présentent la pièce de démonstration.
+            </p>
+          </div>
+        </div>
+
+        <aside className="pf-bloc pf-detail__achat">
+          <p className="pf-eyebrow">Pièce neuve</p>
+          <h1 className="pf-h2">{piece.nom}</h1>
+          <p className="pf-h2 pf-prix">{piece.prix}</p>
+          <p className="pf-body pf-muted">Frais de livraison à confirmer avec le vendeur.</p>
+          {piece.stock && (
+            <p className="pf-stock">Stock disponible : {piece.stock} unités</p>
+          )}
+          <p className="pf-body pf-muted">
+            Aucun paiement en ligne dans cette démonstration.
+            <br />
+            Disponibilité et frais de livraison à confirmer avec le vendeur.
+          </p>
+          <Button className="pf-pleine-largeur" onClick={() => navigate(`/commander/${piece.id}`)}>
+            Faire une demande
+          </Button>
+
+          <div className="pf-vendeur">
+            <p className="pf-carte-piece__nom">{VENDEUR.nom}</p>
+            <p className="pf-body pf-muted">{VENDEUR.lieu}</p>
+            <span className="pf-badge pf-badge--brand">Vérifié</span>
+          </div>
+
+          <div className="pf-detail__contact">
+            <Button
+              variant="secondary"
+              className="pf-pleine-largeur"
+              aria-haspopup="dialog"
+              onClick={() => setContact(true)}
+            >
+              Voir le numéro
+            </Button>
+            <Button
+              as="a"
+              variant="secondary"
+              className="pf-pleine-largeur"
+              href={VENDEUR.carte}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Voir la localisation
+            </Button>
+            <p className="pf-caption pf-muted">Pikine, Dakar · Position exacte non fournie</p>
+          </div>
+        </aside>
+      </div>
+
+      <Visionneuse360 ouvert={vue360} piece={piece} onFermer={() => setVue360(false)} />
+
+      <FenetreContact
+        ouvert={contact}
+        compacte={false}
+        onFermer={() => setContact(false)}
+        action={
+          <Button className="pf-pleine-largeur" onClick={() => navigate(`/commander/${piece.id}`)}>
+            Préparer une demande
+          </Button>
+        }
+      />
+    </main>
+  );
+}

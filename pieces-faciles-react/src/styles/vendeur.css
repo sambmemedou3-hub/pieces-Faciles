@@ -1,0 +1,1013 @@
+/* ===== Accueil v2 : marque « signature » et familles en pastilles ===== */
+.pf-signature--encre { display: block; flex: 0 0 auto; }
+.pf-signature--encre .pf-signature__word { color: var(--brand-logo-ink); font-family: var(--font-display); text-align: left; }
+/* Le monogramme garde ses dimensions d'origine (la règle du logo ne s'applique pas) */
+.pf-header__brand .pf-signature__mono {
+  width: 26.736px;
+  height: 16.303px;
+  border-radius: 0;
+  background: none;
+  object-fit: fill;
+}
+[data-theme="sombre"] .pf-signature--encre .pf-signature__word { color: var(--text-primary); }
+
+.pf-familles__pastilles { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+.pf-pastille-famille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 198px;
+  height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border-default);
+  border-radius: 20px;
+  background: var(--surface-base);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--brand-ui-deep);
+  white-space: nowrap;
+}
+.pf-pastille-famille:hover { background: var(--brand-ui-soft); border-color: var(--brand-ui-deep); }
+.pf-pastille-famille:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+
+/* ===== Gabarit des pages vendeur (Créer ma boutique, Boutique enregistrée, Espace vendeur) ===== */
+.pf-vendeur-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-height: 805px;
+  padding: 32px var(--page-gutter);
+  background: var(--surface-subtle);
+}
+.pf-vendeur-page__titre { display: flex; flex-direction: column; gap: var(--space-8); max-width: 1048px; }
+.pf-surtitre-vendeur { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-vendeur-page__colonnes { display: flex; align-items: flex-start; gap: 32px; }
+
+.pf-carte-vendeur {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+}
+.pf-carte-vendeur--large { width: 800px; max-width: 100%; }
+.pf-carte-vendeur--douce { width: 480px; max-width: 100%; background: var(--brand-ui-soft); }
+.pf-carte-vendeur__groupe { display: flex; flex-direction: column; gap: var(--space-8); }
+
+/* Champ de formulaire (Créer ma boutique, Commander) */
+.pf-champ-boutique { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; }
+.pf-champ-boutique > span { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-champ-boutique input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pf-champ-boutique input::placeholder { color: var(--text-secondary); }
+.pf-champ-boutique input:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; border-color: var(--border-control); }
+
+/* ===== Espace vendeur ===== */
+.pf-vendeur-page__entete { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-24); max-width: 1312px; }
+.pf-vendeur-page__gestion { display: flex; align-items: flex-start; gap: var(--space-32); max-width: 1312px; }
+
+.pf-vendeur-nav { flex: 0 0 240px; gap: var(--space-16); }
+.pf-vendeur-nav .pf-btn { width: 192px; }
+.pf-vendeur-nav__verifie { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--state-success); }
+
+.pf-tableau-bord { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-24); }
+.pf-indicateurs { display: flex; gap: var(--space-16); }
+.pf-indicateur { flex: 1; gap: var(--space-8); }
+.pf-indicateur__libelle { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.pf-indicateur__valeur { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--brand-ui-deep); }
+
+.pf-annonces { gap: var(--space-24); align-items: stretch; scroll-margin-top: 96px; }
+.pf-annonces__entete,
+.pf-annonce {
+  display: grid;
+  grid-template-columns: minmax(0, 450px) 150px 170px 130px;
+  gap: var(--space-16);
+  align-items: center;
+}
+.pf-annonces__entete { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.pf-annonce__piece { display: flex; align-items: center; gap: var(--space-16); min-width: 0; }
+.pf-annonce__piece img { flex: 0 0 88px; width: 88px; height: 88px; object-fit: contain; border-radius: var(--radius-control); }
+.pf-annonce__description { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); min-width: 0; }
+.pf-annonce__nom { font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-annonce__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 115px;
+  height: 36px;
+  padding: 8px 12px;
+  border-radius: 40px;
+  background: var(--state-success-soft);
+  color: var(--state-success);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pf-annonce__badge--vide { background: var(--state-warning-soft); color: var(--state-warning); }
+.pf-annonce__prix { font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-annonce__action { width: 130px; }
+
+.pf-stepper { display: flex; align-items: center; gap: var(--space-8); }
+.pf-stepper .pf-btn { width: 48px; padding: 8px 12px; flex: 0 0 48px; }
+.pf-stepper output { width: 42px; text-align: center; font-weight: 700; font-size: 18px; line-height: 26px; }
+.pf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pf-btn:disabled:hover { background: var(--surface-base); }
+
+.pf-conseil-vendeur { width: 100%; gap: var(--space-8); }
+.pf-conseil-vendeur .pf-carte-piece__nom { color: var(--brand-ui-deep); }
+.pf-conseil-vendeur .pf-btn { margin-top: 8px; }
+
+/* ===== Commander ===== */
+.pf-commande {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-32);
+  min-height: 805px;
+  padding: 32px var(--page-gutter);
+  background: linear-gradient(180deg, var(--brand-ui-soft) 0%, var(--surface-subtle) 42%, var(--surface-base) 100%);
+}
+.pf-commande__etapes { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-commande__etapes [aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+.pf-commande__colonnes { display: flex; align-items: flex-start; gap: var(--space-24); width: 100%; }
+
+.pf-commande__formulaire,
+.pf-commande__recap {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-24);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+}
+.pf-commande__formulaire { flex: 1; min-width: 0; gap: var(--space-12); background: var(--surface-card); }
+.pf-commande__mode { display: flex; gap: var(--space-24); }
+.pf-commande__mode .pf-btn { flex: 1; min-width: 0; }
+.pf-commande__choix { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-commande__avertissement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--brand-ui-soft);
+}
+
+.pf-commande__recap {
+  flex: 0 0 440px;
+  gap: var(--space-24);
+  background: linear-gradient(110.67deg, var(--brand-ui-soft) 0%, var(--surface-card) 72%, var(--surface-subtle) 100%);
+}
+.pf-commande__prix { font-weight: 700; font-size: 24px; line-height: 32px; color: var(--brand-ui-deep); }
+.pf-commande__quantite { display: flex; align-items: center; gap: var(--space-24); }
+.pf-commande__quantite .pf-btn { width: 72px; flex: 0 0 72px; }
+.pf-commande__quantite output { flex: 1; text-align: center; font-weight: 700; font-size: 24px; line-height: 32px; }
+[data-theme="sombre"] .pf-commande__envoyer { background: linear-gradient(90deg, var(--action-ui-fill), var(--brand-ui-soft)); }
+.pf-commande__envoyee { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-12); }
+
+/* ===== Navigation vendeur (onglets) ===== */
+.pf-nav-vendeur { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+.pf-visuellement-cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ===== Ajouter une annonce ===== */
+.pf-annonce-form { gap: var(--space-12); }
+.pf-annonce-form__photos { display: flex; align-items: flex-start; gap: var(--space-16); }
+.pf-annonce-form__photos img { width: 160px; height: 120px; object-fit: contain; border-radius: var(--radius-card); background: var(--brand-ui-soft); }
+.pf-annonce-form__ajout { position: relative; width: 240px; cursor: pointer; }
+.pf-annonce-form__ajout:focus-within { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+.pf-annonce-form__duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); width: 100%; }
+.pf-annonce-form__stock { display: flex; align-items: center; gap: var(--space-16); }
+.pf-annonce-form__stock .pf-btn { width: 48px; flex: 0 0 48px; }
+.pf-annonce-form__stock output { width: 80px; text-align: center; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--brand-ui-deep); }
+.pf-annonce-form__actions { width: 100%; gap: var(--space-16); }
+
+.pf-choix-etat { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; width: 100%; margin: 0; padding: 0; border: 0; }
+.pf-choix-etat legend { grid-column: 1 / -1; padding: 0; margin-bottom: 4px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-radio,
+.pf-case { display: flex; align-items: center; gap: var(--space-12); min-height: 48px; cursor: pointer; font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-case { font-family: var(--font-display); }
+.pf-radio input,
+.pf-case input { width: 24px; height: 24px; margin: 0; accent-color: var(--brand-logo-ink); cursor: pointer; }
+.pf-case input { accent-color: var(--action-ui-fill); }
+
+.pf-annonce-apercu { width: 480px; max-width: 100%; gap: var(--space-24); }
+.pf-annonce-apercu img { width: 100%; height: 240px; object-fit: contain; border-radius: var(--radius-card); background: var(--brand-ui-soft); }
+
+/* ===== Demandes clients ===== */
+.pf-demandes { width: 100%; max-width: 1312px; gap: var(--space-24); align-items: stretch; }
+.pf-demandes__entete,
+.pf-demande {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) 90px 150px 280px 220px;
+  gap: var(--space-16);
+  align-items: center;
+}
+.pf-demandes__entete { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.pf-demande__piece { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.pf-demande__quantite { font-weight: 700; font-size: 18px; line-height: 26px; }
+.pf-demande__statut { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-demande__action { width: 220px; }
+.pf-demandes__parcours { max-width: 1312px; gap: var(--space-16); }
+
+/* ===== Détail de la demande ===== */
+.pf-detail-demande { flex: 0 1 800px; min-width: 0; display: flex; flex-direction: column; gap: var(--space-24); }
+.pf-detail-demande .pf-carte-vendeur { width: 100%; }
+.pf-detail-demande__piece { gap: var(--space-24); }
+.pf-detail-demande__acheteur { gap: var(--space-16); }
+.pf-detail-demande__produit { display: flex; align-items: center; gap: var(--space-24); width: 100%; }
+.pf-detail-demande__produit img { flex: 0 0 200px; width: 200px; height: 180px; object-fit: contain; border-radius: var(--radius-card); background: var(--brand-ui-soft); }
+.pf-detail-demande__description { display: flex; flex-direction: column; gap: var(--space-16); min-width: 0; }
+.pf-detail-demande__montant { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); width: 100%; }
+.pf-carte-vendeur--reponse { flex: 0 0 480px; max-width: 100%; gap: var(--space-24); }
+.pf-detail-demande__actions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); width: 100%; }
+
+/* ===== Paiement (fenêtre) ===== */
+.pf-paiement {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--surface-base);
+  color: var(--text-primary);
+  overflow: auto;
+}
+.pf-paiement::backdrop { background: rgb(13 21 37 / 0.55); }
+.pf-paiement__contenu { display: flex; flex-direction: column; gap: var(--space-24); padding: var(--space-32); }
+.pf-paiement__titre { font-weight: 700; font-size: 24px; line-height: 32px; color: var(--brand-ui-deep); }
+.pf-paiement__titre--succes { color: var(--state-success); }
+.pf-paiement__titre--attente { color: var(--state-warning); }
+.pf-paiement__titre--echec { color: var(--state-danger); }
+.pf-paiement__titre:focus { outline: none; }
+.pf-paiement__groupe { display: flex; flex-direction: column; gap: var(--space-24); }
+.pf-paiement__statut { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-paiement__recap,
+.pf-paiement__securite { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-24); border-radius: var(--radius-card); }
+.pf-paiement__recap { background: var(--surface-subtle); }
+.pf-paiement__securite { background: var(--brand-ui-soft); }
+.pf-paiement__securite .pf-carte-piece__nom { color: var(--brand-ui-deep); }
+.pf-paiement__montant { font-weight: 700; font-size: 24px; line-height: 32px; color: var(--brand-ui-deep); }
+.pf-paiement__moyen { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-paiement__actions { display: flex; flex-direction: column; gap: var(--space-24); }
+
+/* Fenêtres simples : recherche, photo, véhicule, stock, démonstration */
+.pf-fenetre__titre { color: var(--text-primary); }
+.pf-fenetre__titre--marque { color: var(--brand-ui-deep); }
+.pf-fenetre__titre--danger { color: var(--state-danger); }
+.pf-fenetre__titre--petit { font-size: 18px; line-height: 26px; }
+.pf-fenetre--compacte { width: min(560px, calc(100vw - 32px)); border: 1px solid var(--border-default); }
+.pf-fenetre--compacte .pf-paiement__contenu { padding: var(--space-24); gap: var(--space-16); }
+.pf-fenetre__photo.pf-fenetre__photo--couverture { height: 260px; object-fit: cover; }
+.pf-fenetre__sous-titre { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); }
+.pf-fenetre__duo { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-24); }
+.pf-fenetre__duo > :last-child { text-align: right; flex-shrink: 0; }
+.pf-fenetre__decision { display: flex; gap: var(--space-16); }
+.pf-fenetre__decision > * { flex: 1 1 0; min-width: 0; }
+#pf-vehicules-compatibles:focus { outline: none; }
+
+/* Prix unitaire : montants suggérés */
+.pf-prix-suggere { align-self: flex-start; }
+.pf-fenetre__montants { display: flex; gap: var(--space-8); }
+.pf-fenetre__montants > * { flex: 1 1 0; min-width: 0; }
+
+/* Connexion par téléphone */
+.pf-connexion__erreur { font-size: 14px; line-height: 20px; color: var(--state-danger); }
+
+/* ===== Aide en wolof ===== */
+.pf-wolof { display: flex; flex-direction: column; background: var(--surface-base); }
+.pf-wolof__titre { display: flex; flex-direction: column; gap: var(--space-8); padding: 32px var(--page-gutter); background: var(--surface-card); }
+.pf-wolof__langue {
+  display: flex; flex-direction: column; gap: var(--space-12);
+  padding: 32px var(--page-gutter); background: var(--brand-ui-soft);
+}
+.pf-wolof__langue-ligne { display: flex; align-items: center; gap: var(--space-8); }
+.pf-wolof__langue-ligne > h2 { flex: 1 1 0; min-width: 0; }
+.pf-wolof__langue-ligne > .pf-wolof__duo { flex: 2 1 0; }
+.pf-wolof__duo { display: flex; gap: var(--space-8); width: 100%; }
+.pf-wolof__duo > * { flex: 1 1 0; min-width: 0; }
+.pf-wolof__ecoute { display: flex; align-items: center; gap: var(--space-12); }
+.pf-wolof__colonnes { display: flex; align-items: flex-start; gap: var(--space-24); padding: 32px var(--page-gutter); }
+.pf-wolof__conversation {
+  flex: 0 1 820px; min-width: 0; align-items: stretch; gap: var(--space-16);
+  border: 1px solid var(--border-default);
+}
+.pf-wolof__reponse {
+  display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-16);
+  border: 1px solid var(--border-default); border-radius: var(--radius-card); background: var(--surface-subtle);
+}
+.pf-wolof__marque { color: var(--brand-ui-deep); }
+.pf-wolof__saisie { display: flex; flex-direction: column; gap: var(--space-16); }
+.pf-wolof__cote { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--space-24); }
+.pf-wolof__voix {
+  display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24);
+  border: 1px solid var(--border-default); border-radius: var(--radius-card); background: var(--brand-ui-soft);
+}
+.pf-wolof__micro { display: flex; align-items: center; gap: var(--space-16); }
+.pf-wolof__micro img { flex: none; }
+.pf-wolof__aide { align-items: stretch; gap: var(--space-16); border: 1px solid var(--border-default); }
+.pf-wolof__aide ul { margin: 0; padding-left: 1.1em; font-size: 16px; line-height: 24px; }
+.pf-wolof__confidentialite { display: flex; flex-direction: column; gap: var(--space-8); padding: 32px var(--page-gutter); background: var(--surface-card); }
+
+/* Visionneuse 360° (fiche pièce) */
+.pf-visionneuse { width: min(800px, calc(100vw - 32px)); }
+.pf-visionneuse__contenu { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32); }
+.pf-visionneuse__entete { display: flex; align-items: center; gap: var(--space-16); min-height: 100px; }
+.pf-visionneuse__entete h2 { flex: 1 1 0; min-width: 0; }
+.pf-visionneuse__entete h2:focus { outline: none; }
+.pf-visionneuse__fermer { width: 112px; flex: none; }
+.pf-visionneuse__surtitre { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-ui-deep); }
+.pf-visionneuse__image { display: block; width: 100%; height: 400px; object-fit: contain; border-radius: var(--radius-card); }
+.pf-visionneuse__navigation { display: flex; align-items: center; gap: var(--space-16); min-height: 100px; }
+.pf-visionneuse__navigation .pf-btn { width: 160px; flex: none; }
+.pf-visionneuse__compteur { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-detail__visuels .pf-detail__ouvrir-360 {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-card);
+}
+.pf-detail__ouvrir-360 img { display: block; }
+
+/* Barre de langue (accueil) */
+.pf-barre-langue {
+  display: flex; align-items: center; justify-content: flex-start; gap: var(--space-16);
+  padding: 8px min(32px, var(--page-gutter)); background: var(--brand-ui-soft);
+  font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-primary);
+}
+.pf-barre-langue .pf-btn { width: 260px; max-width: 100%; border-color: var(--border-default); background: var(--surface-base); }
+.pf-fenetre__photo { display: block; width: 100%; height: 240px; object-fit: contain; }
+.pf-fenetre__conseil {
+  display: flex; flex-direction: column; gap: var(--space-16);
+  padding: var(--space-16); border-radius: var(--radius-card); background: var(--brand-ui-soft);
+}
+.pf-fenetre__conseil .pf-label { color: var(--brand-ui-deep); }
+.pf-fenetre__pub {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-8);
+  min-height: 112px; padding: var(--space-16); text-align: center;
+  border: 1px solid var(--border-default); border-radius: var(--radius-card);
+  background: var(--surface-card, var(--surface-base)); color: var(--text-secondary);
+}
+.pf-field__icone {
+  display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 4px;
+}
+.pf-field__control--bouton {
+  width: 100%; justify-content: space-between; cursor: pointer; text-align: left;
+  font: inherit; font-family: var(--font-display); font-size: 16px; color: var(--text-primary);
+}
+.pf-field__control--bouton:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; }
+.pf-field__control--bouton span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-commande__demo { align-self: flex-start; }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .pf-vendeur-page,
+  .pf-commande { padding: 24px 32px; min-height: 0; }
+  .pf-vendeur-page__colonnes,
+  .pf-vendeur-page__gestion,
+  .pf-commande__colonnes { flex-direction: column; align-items: stretch; }
+  .pf-carte-vendeur--large,
+  .pf-carte-vendeur--douce { width: 100%; }
+  .pf-vendeur-nav { flex: none; }
+  .pf-commande__recap { flex: none; }
+
+  /* Annonces en cartes */
+  .pf-annonces__entete { display: none; }
+  .pf-annonce {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-card);
+  }
+  .pf-annonce__piece,
+  .pf-annonce__action { grid-column: 1 / -1; }
+  .pf-annonce__action { width: 100%; }
+  .pf-annonce [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+  .pf-stepper { flex-wrap: wrap; }
+
+  .pf-annonce-apercu,
+  .pf-carte-vendeur--reponse { width: 100%; flex: none; }
+  .pf-detail-demande { flex: none; }
+
+  /* Demandes en carte */
+  .pf-demandes__entete { display: none; }
+  .pf-demande {
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-card);
+  }
+  .pf-demande__piece,
+  .pf-demande__action { grid-column: 1 / -1; }
+  .pf-demande__action { width: 100%; }
+  .pf-demande [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+}
+
+@media (max-width: 640px) {
+  .pf-signature--encre { transform: scale(0.84); transform-origin: left center; }
+  .pf-pastille-famille { width: auto; flex: 1 1 calc(50% - 12px); }
+  .pf-familles__pastilles { gap: 12px; }
+
+  .pf-vendeur-page,
+  .pf-commande { padding: 20px 16px 40px; gap: var(--space-24); }
+  .pf-vendeur-page__entete { flex-direction: column; }
+  .pf-vendeur-page__entete > .pf-btn,
+  .pf-vendeur-nav .pf-btn,
+  .pf-conseil-vendeur .pf-btn,
+  .pf-commande > .pf-btn { width: 100% !important; }
+  .pf-indicateurs { flex-direction: column; }
+  .pf-carte-vendeur,
+  .pf-commande__formulaire,
+  .pf-commande__recap { padding: 20px 16px; }
+  .pf-annonce { grid-template-columns: 1fr; }
+  .pf-annonce__piece img { flex-basis: 64px; width: 64px; height: 64px; }
+  .pf-commande__mode { flex-direction: column; gap: var(--space-12); }
+  .pf-commande__quantite { gap: var(--space-12); }
+  .pf-champ-boutique > span { font-size: 13px; }
+
+  .pf-nav-vendeur { gap: var(--space-8); }
+  .pf-nav-vendeur .pf-btn,
+  .pf-demandes .pf-rangee-boutons .pf-btn,
+  .pf-demandes__parcours .pf-btn,
+  .pf-annonce-form__ajout { width: 100% !important; flex: 1 1 100%; }
+  .pf-annonce-form__photos { flex-direction: column; align-items: stretch; }
+  .pf-annonce-form__photos img { width: 100%; height: 160px; }
+  .pf-annonce-form__duo,
+  .pf-choix-etat { grid-template-columns: 1fr; }
+  .pf-annonce-form__stock { flex-wrap: wrap; gap: var(--space-12); }
+  .pf-annonce-form__stock output { width: 56px; }
+  .pf-annonce-apercu img { height: 180px; }
+  .pf-demande { grid-template-columns: 1fr; }
+  .pf-detail-demande__produit { flex-direction: column; align-items: stretch; }
+  .pf-detail-demande__produit img { flex-basis: auto; width: 100%; height: 160px; }
+  .pf-detail-demande__montant { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .pf-paiement__contenu { padding: 24px 16px; gap: var(--space-16); }
+  .pf-paiement__recap,
+  .pf-paiement__securite { padding: 16px; }
+  .pf-paiement__actions { gap: var(--space-12); }
+  .pf-fenetre--compacte .pf-paiement__contenu { padding: 24px 16px; }
+  .pf-fenetre__decision { flex-direction: column-reverse; }
+}
+
+/* Aide en wolof, barre de langue, prix suggérés : petits écrans */
+@media (max-width: 1100px) {
+  .pf-wolof__colonnes { flex-direction: column; align-items: stretch; }
+  .pf-wolof__conversation { flex: none; }
+}
+@media (max-width: 640px) {
+  .pf-wolof__titre,
+  .pf-wolof__langue,
+  .pf-wolof__colonnes,
+  .pf-wolof__confidentialite { padding: 24px var(--page-gutter); }
+  .pf-wolof__langue-ligne { flex-direction: column; align-items: stretch; }
+  .pf-wolof__conversation,
+  .pf-wolof__voix { padding: 16px; }
+  .pf-wolof__duo .pf-btn { padding-inline: 8px; }
+  .pf-barre-langue { flex-direction: column; align-items: stretch; text-align: center; }
+  .pf-barre-langue .pf-btn { width: 100%; }
+  .pf-visionneuse__contenu { padding: 16px; }
+  .pf-visionneuse__entete,
+  .pf-visionneuse__navigation { min-height: 0; }
+  .pf-visionneuse__image { height: 240px; }
+  .pf-visionneuse__navigation { gap: var(--space-8); }
+  .pf-visionneuse__navigation .pf-btn { width: auto; flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+  .pf-visionneuse__compteur { flex: none; }
+}
+
+/* ===== Accueil · Plaquettes de frein · Motion 3D lente ===== */
+/* Cadre 640 × 360 : visuel 510 × 260 placé en (60, 50), perspective 1200 px, rotateY(-8°). */
+.pf-hero__visuel--motion { perspective: 1200px; }
+.pf-hero__visuel--motion > img {
+  position: absolute;
+  left: 9.375%;
+  top: 13.9%;
+  width: 79.7%;
+  height: 72.2%;
+  object-fit: cover;
+  transform: rotateY(-8deg);
+  will-change: transform;
+  animation: pf-motion-plaquettes 26s infinite;
+}
+@keyframes pf-motion-plaquettes {
+  0%     { transform: translate3d(0, 0, 0) rotateY(-8deg) scale(1); animation-timing-function: ease-in-out; }
+  2.84%  { transform: translate3d(-85px, 35px, 650px) rotateY(-8deg) scale(1); animation-timing-function: ease-in-out; }
+  4.26%  { transform: translate3d(-85px, 35px, 650px) rotateY(-8deg) scale(1); animation-timing-function: ease-in-out; }
+  7.09%  { transform: translate3d(75px, 0, 650px) rotateY(-8deg) scale(1); animation-timing-function: ease-in-out; }
+  8.51%  { transform: translate3d(75px, 0, 650px) rotateY(-8deg) scale(1); animation-timing-function: ease-in-out; }
+  11.35% { transform: translate3d(0, 0, 0) rotateY(-8deg) scale(1); animation-timing-function: linear; }
+  22.77% { transform: translate3d(-16.5px, -4.1px, 0) rotateY(-8deg) scale(1); animation-timing-function: linear; }
+  26.49% { transform: translate3d(-64.3px, -50px, 0) rotateY(-8deg) scale(1.08); animation-timing-function: linear; }
+  /* Retour en douceur au point de départ avant la boucle suivante */
+  92%    { transform: translate3d(-64.3px, -50px, 0) rotateY(-8deg) scale(1.08); animation-timing-function: ease-in-out; }
+  100%   { transform: translate3d(0, 0, 0) rotateY(-8deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-hero__visuel--motion > img { animation: none; }
+}
+
+/* Pied de page : liens légaux regroupés à droite */
+.pf-footer__legal-liens { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
+
+/* ===== Console de gestion · Admin ===== */
+.pf-admin { display: flex; min-height: 100vh; background: var(--surface-base); }
+.pf-admin__nav {
+  position: sticky;
+  top: 0;
+  flex: 0 0 240px;
+  width: 240px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding: 24px var(--space-16);
+  background: var(--surface-base);
+  overflow-y: auto;
+}
+.pf-admin__nav-haut { display: flex; flex-direction: column; gap: var(--space-16); }
+.pf-admin__logo { display: block; width: 128px; }
+.pf-admin__logo img { display: block; width: 128px; height: 48px; object-fit: contain; }
+.pf-admin__nav-liste { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-admin__nav-lien {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-16);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+}
+.pf-admin__nav-lien:hover { color: var(--brand-ui-deep); }
+.pf-admin__nav-lien--actif { background: var(--brand-ui-soft); color: var(--brand-ui-deep); }
+.pf-admin__nav-lien:focus-visible { outline: 2px solid var(--brand-ui-deep); outline-offset: 2px; }
+.pf-admin__session { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-admin__compteur { display: flex; gap: var(--space-8); }
+.pf-admin__compteur-valeur { margin-left: auto; min-width: 32px; text-align: right; color: var(--brand-ui-deep); }
+
+.pf-admin__principal { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.pf-admin__entete {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: 80px;
+  padding: 0 32px;
+  background: var(--surface-base);
+}
+.pf-admin__chemin { flex: 1 1 0; min-width: 0; }
+.pf-admin__role {
+  flex: 0 0 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  background: var(--brand-ui-soft);
+  color: var(--brand-ui-deep);
+}
+.pf-admin__zone { flex: 1 1 auto; background: var(--surface-subtle); }
+.pf-admin__contenu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-24);
+  max-width: 1200px;
+  padding: var(--space-32);
+}
+.pf-admin__contenu--serre { gap: var(--space-16); }
+.pf-admin__contenu > * { max-width: 100%; }
+.pf-admin__badge { font-size: 14px; line-height: 20px; font-weight: 600; white-space: normal; }
+.pf-admin__titre-carte { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); overflow-wrap: anywhere; }
+.pf-admin__valeur { color: var(--brand-ui-deep); }
+.pf-admin__carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-base);
+}
+.pf-admin__carte--large { width: 100%; }
+
+/* Vue d'ensemble */
+.pf-admin__indicateurs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12); width: 100%; }
+.pf-admin__indicateur {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface-base);
+}
+.pf-admin__cartes-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); width: 100%; }
+.pf-admin__btn-carte { width: 100%; max-width: 300px; }
+.pf-admin__ventes { display: grid; grid-template-columns: minmax(0, 720fr) minmax(0, 400fr); gap: var(--space-16); width: 100%; }
+.pf-admin__histogramme {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  width: 100%;
+  height: 188px;
+  margin: 0;
+  padding: 0 0 6px;
+  list-style: none;
+}
+.pf-admin__histogramme li { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 75px; min-width: 0; }
+.pf-admin__histogramme li > :last-child { margin-top: 5px; }
+.pf-admin__barre { display: block; width: 50px; max-width: 100%; border-radius: var(--radius-control); background: var(--brand-ui-deep); }
+.pf-admin__repartition { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; }
+.pf-admin__jauge { display: block; width: 100%; height: 18px; overflow: hidden; border-radius: var(--radius-card); background: var(--brand-ui-soft); }
+.pf-admin__jauge > span { display: block; height: 100%; border-radius: var(--radius-control); background: var(--brand-ui-deep); }
+.pf-admin__btn-examiner { width: 260px; max-width: 100%; }
+.pf-admin__perimetre {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--brand-ui-soft);
+}
+.pf-admin__trimestre { display: block; height: 12px; border-radius: var(--radius-card); background: var(--brand-ui-deep); }
+
+/* Modération */
+.pf-admin__filtres { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-16); width: 100%; }
+.pf-admin__filtres .pf-btn { width: 180px; }
+.pf-admin__nombre { display: flex; align-items: baseline; gap: var(--space-16); }
+.pf-admin__file { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; }
+.pf-admin__ligne { flex-direction: row; width: 100%; }
+.pf-admin__vignette { flex: 0 0 132px; width: 132px; height: 120px; object-fit: contain; border-radius: var(--radius-card); }
+.pf-admin__resume { flex: 1 1 0; min-width: 0; max-width: 650px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.pf-admin__btn-ouvrir { flex: 0 0 250px; width: 250px; margin-left: auto; }
+
+/* Détail du dossier */
+.pf-admin__selection { display: flex; flex-wrap: wrap; gap: var(--space-16); width: 100%; }
+.pf-admin__selection .pf-btn { width: 240px; }
+.pf-admin__proposition { flex-direction: row; width: 100%; }
+.pf-admin__apercu { flex: 0 0 240px; width: 240px; height: 196px; object-fit: contain; border-radius: var(--radius-card); }
+.pf-admin__donnees { flex: 1 1 0; min-width: 0; max-width: 800px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.pf-admin__prix { color: var(--brand-ui-deep); }
+.pf-admin__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); width: 100%; }
+.pf-admin__decision { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+.pf-admin__decision .pf-btn { width: 290px; }
+.pf-admin__motif { color: var(--brand-ui-deep); }
+
+@media (max-width: 1100px) {
+  /* La navigation latérale devient une barre en haut de page */
+  .pf-admin { flex-direction: column; }
+  .pf-admin__nav {
+    position: static;
+    flex: none;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: var(--space-16) var(--page-gutter);
+    border-bottom: 1px solid var(--border-default);
+    overflow: visible;
+  }
+  .pf-admin__nav-haut { flex: 1 1 360px; }
+  .pf-admin__nav-liste { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .pf-admin__nav-titre { flex-basis: 100%; }
+  .pf-admin__session { flex: 0 1 240px; }
+  .pf-admin__entete { padding: 0 var(--page-gutter); }
+  .pf-admin__contenu { padding: var(--space-24) var(--page-gutter); }
+  .pf-admin__indicateurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pf-admin__ventes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .pf-admin__nav { flex-direction: column; align-items: stretch; }
+  .pf-admin__nav-haut,
+  .pf-admin__session { flex: none; }
+  .pf-admin__session { display: grid; grid-template-columns: 1fr 1fr; }
+  .pf-admin__compteur,
+  .pf-admin__note,
+  .pf-admin__session--super > :last-child { grid-column: 1 / -1; }
+  .pf-admin__nav-liste .pf-admin__nav-lien { flex: 1 1 auto; justify-content: center; padding: 0 12px; }
+  .pf-admin__entete { flex-wrap: wrap; padding-block: var(--space-12); min-height: 0; }
+  .pf-admin__role { flex: 0 0 auto; width: auto; padding: 0 var(--space-16); }
+  .pf-admin__contenu { gap: var(--space-16); }
+  .pf-admin__indicateurs,
+  .pf-admin__cartes-3,
+  .pf-admin__points { grid-template-columns: minmax(0, 1fr); }
+  .pf-admin__carte { padding: var(--space-16); }
+  .pf-admin__btn-carte,
+  .pf-admin__btn-examiner,
+  .pf-admin__filtres .pf-btn,
+  .pf-admin__selection .pf-btn,
+  .pf-admin__decision,
+  .pf-admin__decision .pf-btn { width: 100%; max-width: none; }
+  .pf-admin__filtres .pf-btn { flex: 1 1 0; width: auto; }
+  .pf-admin__nombre { flex-basis: 100%; }
+  .pf-admin__ligne,
+  .pf-admin__proposition { flex-direction: column; }
+  .pf-admin__vignette { flex: none; }
+  .pf-admin__apercu { flex: none; width: 100%; max-width: 240px; }
+  .pf-admin__btn-ouvrir { flex: none; width: 100%; margin-left: 0; }
+  .pf-admin__histogramme li { width: auto; flex: 1 1 0; }
+  .pf-admin__points .pf-btn { white-space: normal; }
+}
+
+/* ===== Console · accès de démonstration (choix du rôle) ===== */
+.pf-acces { min-height: 100vh; display: flex; flex-direction: column; gap: var(--space-32); padding: 32px 64px; background: var(--surface-subtle); }
+.pf-acces__entete { display: flex; align-items: center; gap: var(--space-16); }
+.pf-acces__entete img { display: block; width: 160px; height: 64px; object-fit: contain; }
+.pf-acces__contexte { flex: 1 1 0; min-width: 0; color: var(--brand-ui-deep); }
+.pf-acces__contenu { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; gap: var(--space-32); padding-bottom: 32px; }
+.pf-acces__intro { display: flex; flex-direction: column; gap: var(--space-16); }
+.pf-acces__roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-24); align-items: start; }
+.pf-acces__role { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-32); border-radius: var(--radius-card); background: var(--surface-base); }
+.pf-acces__role--super { background: var(--brand-ui-soft); }
+.pf-acces__surtitre { color: var(--brand-ui-deep); }
+.pf-acces__points { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
+.pf-acces__points li::before { content: "• "; }
+.pf-acces__limites { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24); background: var(--surface-base); }
+
+/* ===== Console · vendeurs, Super admin ===== */
+.pf-admin__carte--dense { gap: var(--space-8); padding: var(--space-16); }
+.pf-admin__filtres--serres { gap: var(--space-8); }
+.pf-admin__succes { color: var(--state-success); }
+.pf-admin__vendeurs { display: flex; flex-direction: column; gap: var(--space-8); width: 100%; margin: 0; padding: 0; list-style: none; }
+.pf-admin__vendeur {
+  display: grid;
+  grid-template-columns: 350px 320px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 48px;
+  padding: 0 var(--space-16);
+  background: var(--surface-subtle);
+  font-size: 16px;
+  line-height: 24px;
+}
+.pf-admin__infos-dossier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); width: 100%; }
+.pf-admin__infos-boutique { display: flex; flex-direction: column; gap: var(--space-16); }
+.pf-admin__justificatif {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+.pf-admin__decision--vendeur .pf-btn { width: 280px; }
+.pf-admin__btn-280 { width: 280px; max-width: 100%; }
+
+.pf-admin__tableau { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; }
+.pf-admin__tableau-entete,
+.pf-admin__tableau-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 180px) minmax(0, 170px) minmax(0, 280px);
+  gap: var(--space-24);
+  align-items: start;
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+}
+.pf-admin__tableau-entete { background: var(--surface-subtle); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.pf-admin__compte { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.pf-fenetre--large { width: min(1000px, calc(100vw - 32px)); }
+.pf-admin__matrice-defile { width: 100%; overflow-x: auto; }
+.pf-admin__matrice { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 0 var(--space-16); }
+.pf-admin__matrice th,
+.pf-admin__matrice td { padding: 10px; text-align: left; vertical-align: top; font-size: 16px; line-height: 24px; font-weight: 400; }
+.pf-admin__matrice th[scope="row"],
+.pf-admin__matrice thead th:first-child { width: 300px; font-weight: 600; font-size: 14px; line-height: 20px; }
+.pf-admin__matrice thead th { background: var(--brand-ui-soft); }
+.pf-admin__matrice thead th:first-child { border-radius: var(--radius-card) 0 0 var(--radius-card); }
+.pf-admin__matrice thead th:last-child { border-radius: 0 var(--radius-card) var(--radius-card) 0; }
+
+.pf-admin__perimetre--serre { gap: var(--space-8); }
+.pf-admin__reglage {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) 140px 200px 200px;
+  gap: var(--space-16);
+  align-items: start;
+  width: 100%;
+}
+.pf-admin__reglage-texte { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-admin__decision--parametres .pf-btn { width: 320px; }
+.pf-admin__valeurs { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; margin: 0; }
+.pf-admin__valeurs > div { display: grid; grid-template-columns: minmax(0, 650px) auto; gap: var(--space-24); align-items: baseline; }
+.pf-admin__valeurs dd { margin: 0; }
+.pf-admin__valeurs--fenetre > div { grid-template-columns: minmax(0, 320px) auto; gap: var(--space-16); }
+
+.pf-admin__compteur-journal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-8) var(--space-32);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--brand-ui-soft);
+}
+.pf-admin__selection--journal .pf-btn { width: 280px; }
+.pf-admin__vide,
+.pf-admin__derniere {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-24);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+.pf-admin__btn-detail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 250px;
+  max-width: 100%;
+  height: 48px;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--brand-ui-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--brand-ui-deep);
+  cursor: pointer;
+}
+.pf-admin__btn-detail:focus-visible { outline: 2px solid var(--brand-ui-deep); outline-offset: 2px; }
+.pf-admin__exemples { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding-left: 20px; }
+
+@media (max-width: 1100px) {
+  .pf-acces { padding: 24px var(--page-gutter); }
+  .pf-admin__vendeur { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf-admin__reglage { grid-template-columns: minmax(0, 1fr) 120px; }
+  .pf-admin__reglage .pf-btn { width: 100%; }
+  .pf-admin__valeurs > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-admin__tableau-entete,
+  .pf-admin__tableau-ligne { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-16); }
+}
+
+@media (max-width: 640px) {
+  .pf-acces { gap: var(--space-24); }
+  .pf-acces__entete { flex-wrap: wrap; }
+  .pf-acces__contexte { flex-basis: 100%; }
+  .pf-acces__roles,
+  .pf-admin__infos-dossier { grid-template-columns: minmax(0, 1fr); }
+  .pf-acces__role { padding: var(--space-24); }
+  .pf-acces__role .pf-btn { white-space: normal; height: auto; min-height: 48px; }
+  .pf-admin__vendeur { grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-8) var(--space-16); }
+  .pf-admin__filtres--serres .pf-btn { flex: 1 1 140px; }
+  .pf-admin__justificatif { padding: var(--space-16); }
+  .pf-admin__decision--vendeur .pf-btn,
+  .pf-admin__decision--parametres .pf-btn,
+  .pf-admin__selection--journal .pf-btn,
+  .pf-admin__btn-280,
+  .pf-admin__btn-detail { width: 100%; }
+  .pf-admin__selection--journal .pf-btn { white-space: normal; }
+  /* Tableau des administrateurs : une carte par compte */
+  .pf-admin__tableau-entete { display: none; }
+  .pf-admin__tableau-ligne { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-16) 0; }
+  .pf-admin__reglage { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-admin__reglage .pf-btn { grid-column: span 1; }
+  .pf-admin__reglage-texte { grid-column: 1 / 2; }
+  .pf-admin__valeurs > div,
+  .pf-admin__valeurs--fenetre > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pf-admin__compteur-journal { padding: var(--space-16); }
+}
+
+/* ───── Super admin · Vue globale, Toutes les annonces, Équipe (opérateur) ───── */
+.pf-admin__modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); width: 100%; }
+.pf-admin__module { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); padding: var(--space-16) var(--space-24); }
+.pf-admin__module .pf-body { flex: 1; }
+.pf-admin__pilotage { gap: var(--space-16); }
+.pf-admin__pilotage-liens { display: flex; flex-wrap: wrap; gap: var(--space-16); width: 100%; }
+.pf-admin__pilotage-liens .pf-btn { flex: 0 1 250px; width: auto; min-width: 0; }
+
+.pf-admin__recherche-zone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 var(--space-16);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+}
+.pf-admin__recherche-zone:focus-within { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; }
+.pf-admin__recherche .pf-admin__recherche-zone input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+}
+.pf-admin__recherche .pf-admin__recherche-zone input:focus-visible { outline: none; }
+.pf-admin__filtres--statuts { gap: var(--space-12); }
+.pf-admin__filtres--statuts .pf-btn { width: 245px; }
+
+.pf-admin__catalogue { display: flex; flex-direction: column; width: 100%; }
+.pf-admin__catalogue-entete,
+.pf-admin__catalogue-ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 220px) minmax(0, 150px) minmax(0, 110px) minmax(0, 165px);
+  gap: var(--space-16);
+  align-items: start;
+  padding: var(--space-16);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+}
+.pf-admin__catalogue-entete { background: var(--surface-subtle); color: var(--text-primary); }
+.pf-admin__catalogue-ligne { padding: var(--space-24) var(--space-16); border-bottom: 1px solid var(--border-default); }
+.pf-admin__catalogue-ligne .pf-admin__compte { gap: var(--space-8); }
+.pf-admin__catalogue-vide { padding: var(--space-24) var(--space-16); }
+
+.pf-admin__actions-ligne { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-admin__role-sup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-16);
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+}
+.pf-admin__acces-inclus { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+
+@media (max-width: 1100px) {
+  .pf-admin__modules { grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+  .pf-admin__pilotage-liens .pf-btn { flex: 1 1 200px; width: auto; }
+  .pf-admin__filtres--statuts .pf-btn { flex: 1 1 160px; width: auto; }
+  .pf-admin__catalogue-entete,
+  .pf-admin__catalogue-ligne { grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.6fr) minmax(0, 1fr); gap: var(--space-12); }
+}
+
+@media (max-width: 640px) {
+  .pf-admin__pilotage-liens .pf-btn,
+  .pf-admin__filtres--statuts .pf-btn { flex: 1 1 130px; white-space: normal; }
+  /* Catalogue : une carte par annonce, libellés en ligne */
+  .pf-admin__catalogue-entete { display: none; }
+  .pf-admin__catalogue-ligne { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding: var(--space-16) 0; }
+  .pf-admin__catalogue-ligne [data-libelle]::before { content: attr(data-libelle) " : "; color: var(--text-secondary); }
+  .pf-admin__catalogue-vide { padding: var(--space-16) 0; }
+}
+.pf-fenetre__surtitre { margin: 0 0 calc(var(--space-12) - var(--space-16)); color: var(--brand-ui-deep); }
+
+/* ───── Pièces par catégorie : cartes photo (maquette Accueil v2, 385:1005) ───── */
+.pf-familles__cartes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 24px; width: 100%; }
+.pf-carte-famille {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 148px;
+  padding: 0 16px 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  text-decoration: none;
+  isolation: isolate;
+}
+.pf-carte-famille__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 0.3s ease; }
+.pf-carte-famille::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(13, 21, 37, 0) 0%, rgba(13, 21, 37, 0) 36%, rgba(13, 21, 37, 0.54) 64%, rgba(13, 21, 37, 0.82) 80%, rgba(13, 21, 37, 0.94) 100%);
+}
+.pf-carte-famille__nom { font-weight: 600; font-size: 14px; line-height: 20px; color: #fff; }
+.pf-carte-famille:hover .pf-carte-famille__photo { transform: scale(1.05); }
+.pf-carte-famille:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pf-carte-famille__photo { transition: none; } }
+@media (max-width: 1100px) { .pf-familles__cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pf-familles__cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pf-carte-famille { height: 120px; } }

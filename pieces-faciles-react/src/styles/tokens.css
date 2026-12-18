@@ -1,0 +1,87 @@
+/* Design tokens — variables Figma « Pièces Faciles » */
+:root {
+  --surface-base: #ffffff;
+  --surface-subtle: #f6f6fa;
+  --surface-card: #ffffff;
+  --surface-input: #ffffff;
+
+  --brand-ui-soft: #f0edf9;
+  --brand-ui-deep: #312783;
+  --brand-primary: #312783;
+  --brand-logo-ink: #2000ff;
+  --brand-accent: #ef4444;
+  --brand-logo-backplate: #ffffff;
+
+  --action-ui-fill: #312783;
+
+  --text-primary: #171724;
+  --text-secondary: #606074;
+  --text-inverse: #ffffff;
+
+  --border-default: #d7d7e2;
+  --border-control: #7e8296;
+
+  --state-success: #13734b;
+  --state-success-soft: #eaf7f0;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-pill: 40px;
+
+  --page-gutter: 64px;
+
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-ui: "Orbitron", system-ui, sans-serif; /* tout le site en Orbitron */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Toutes les écritures en Orbitron, sans exception (champs, boutons, listes, fenêtres…) */
+*, *::before, *::after, input, button, select, textarea, ::placeholder { font-family: "Orbitron", system-ui, sans-serif !important; }
