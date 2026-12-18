@@ -1,0 +1,15 @@
+# Dépendances : réinstallées par Vercel (npm install), ne jamais les envoyer
+node_modules/
+**/node_modules/
+
+# Build : régénéré par « npm run build » sur Vercel
+dist/
+**/dist/
+
+# Fichiers locaux
+.vercel
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
