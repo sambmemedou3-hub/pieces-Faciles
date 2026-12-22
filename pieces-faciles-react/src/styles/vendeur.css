@@ -1160,3 +1160,11 @@
 @media (max-width: 360px) {
   .pf-nav-mobile__onglet { font-size: 10px; }
 }
+
+/* Barre « Langue et aide » : sur les pages hors accueil, seulement sur mobile (maquettes App retouchées) */
+.pf-barre-langue--mobile { display: none; }
+.pf-barre-langue--wolof { background: var(--brand-ui-deep); color: var(--text-inverse, #fff); }
+.pf-barre-langue--wolof .pf-btn { background: var(--surface-base); color: var(--brand-ui-deep); border-color: var(--surface-base); }
+@media (max-width: 640px) {
+  .pf-barre-langue--mobile { display: flex; }
+}

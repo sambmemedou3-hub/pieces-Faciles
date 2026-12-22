@@ -4,6 +4,7 @@ import Header from "./components/Header.jsx";
 import SimpleHeader from "./components/SimpleHeader.jsx";
 import Footer from "./components/Footer.jsx";
 import NavMobile from "./components/NavMobile.jsx";
+import BarreLangue from "./components/BarreLangue.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import PiecesCompatibles from "./pages/PiecesCompatibles.jsx";
 import DetailPiece from "./pages/DetailPiece.jsx";
@@ -80,6 +81,7 @@ export default function App() {
       ) : (
         <Header onNavigate={allerSection} actif={racine === "historique" ? "historique" : null} />
       )}
+      {["pieces", "piece", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />}
       {page}
       <Footer onNavigate={allerSection} />
       <NavMobile racine={racine} />

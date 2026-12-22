@@ -102,10 +102,21 @@ export default function MonCompte() {
                 {l}
               </Button>
             ))}
-            <Button as="a" href="#/aide-wolof" variant="secondary" className="pf-btn--neutre">
-              Aide en wolof
+            <Button
+              as="a"
+              href="#/aide-wolof"
+              variant={langue === "Wolof" ? "primary" : "secondary"}
+              className={langue === "Wolof" ? "" : "pf-btn--neutre"}
+            >
+              Ouvrir l’aide en wolof
             </Button>
           </div>
+          {langue === "Wolof" && (
+            <p className="pf-caption pf-muted" role="status">
+              Wolof enregistré comme langue préférée. L’aide en wolof est bilingue : le reste de la
+              démo reste en français. La barre « Langue et aide » l’indique sur chaque page.
+            </p>
+          )}
         </section>
 
         <section ref={refs.services} className="pf-panneau-compte pf-panneau-compte--services">

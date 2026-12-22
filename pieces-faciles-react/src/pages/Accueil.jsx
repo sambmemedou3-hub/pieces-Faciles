@@ -9,6 +9,7 @@ import searchIcon from "../assets/search.svg";
 import photoDemo from "../assets/photo-plaquettes-demo.jpg";
 import appareilPhoto from "../assets/appareil-photo.svg";
 import Fenetre from "../components/Fenetre.jsx";
+import BarreLangue from "../components/BarreLangue.jsx";
 
 export default function Accueil({ section }) {
   const sections = {
@@ -50,12 +51,7 @@ export default function Accueil({ section }) {
         </div>
 
         {/* Langue : accès à l'aide en wolof */}
-        <div className="pf-barre-langue">
-          <span>Langue : Français · Aide disponible en wolof</span>
-          <Button as="a" href="#/aide-wolof" variant="secondary">
-            Wolof · Texte et voix
-          </Button>
-        </div>
+        <BarreLangue />
 
         {/* La bonne pièce */}
         <section ref={sections.haut} className="pf-hero">
