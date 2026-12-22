@@ -3,7 +3,7 @@ import Button from "../components/Button.jsx";
 import { navigate } from "../router.js";
 import { MODELES, CATEGORIES, EN_STOCK, ETAPES } from "../data/catalogue.js";
 import heroImage from "../assets/hero-plaquettes.png";
-import boutique from "../assets/boutique.png";
+import boutique from "../assets/rencontre-boutique.jpg";
 import chevron from "../assets/chevron.svg";
 import searchIcon from "../assets/search.svg";
 import photoDemo from "../assets/photo-plaquettes-demo.jpg";

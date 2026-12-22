@@ -2,6 +2,7 @@ import { useState } from "react";
 import Button from "../components/Button.jsx";
 import LocalisationBoutique from "../components/LocalisationBoutique.jsx";
 import { navigate } from "../router.js";
+import { LogosMobileMoney } from "../components/LogoPortefeuille.jsx";
 import { majSession } from "../session.js";
 
 const EXEMPLE_NOM = "Auto Pièces Dakar";
@@ -54,7 +55,9 @@ export default function CreerBoutique() {
           />
           <div className="pf-carte-vendeur__groupe">
             <h3 className="pf-carte-piece__nom">Paiements acceptés en boutique</h3>
-            <p className="pf-body pf-muted">Espèces et Mobile Money</p>
+            <p className="pf-body pf-muted pf-paiements-acceptes">
+              Espèces et Mobile Money <LogosMobileMoney taille={24} ecart={8} />
+            </p>
             <p className="pf-caption pf-muted">Le paiement se fait directement avec le vendeur.</p>
           </div>
           <p className="pf-caption pf-muted">* Champs obligatoires</p>

@@ -1171,3 +1171,18 @@
 @media (max-width: 640px) {
   .pf-barre-langue--bureau { display: none; }
 }
+
+/* Logos Wave / Orange Money */
+.pf-logo-portefeuille { display: block; flex: none; object-fit: contain; }
+.pf-logos-mobile-money { display: inline-flex; align-items: center; flex: none; }
+.pf-portefeuille-choisi { display: flex; align-items: center; gap: 8px; }
+.pf-btn--avec-logo { position: relative; }
+.pf-btn--avec-logo .pf-btn__logos { position: absolute; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
+.pf-btn--avec-logo .pf-btn__logos--un { left: 16px; }
+.pf-btn--avec-logo .pf-btn__logos--deux { left: 12px; }
+.pf-btn--avec-logo.pf-btn--deux-logos { padding-left: 64px; padding-right: 64px; }
+.pf-paiements-acceptes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 640px) {
+  .pf-btn--avec-logo.pf-btn--deux-logos { padding-left: 64px; padding-right: 16px; }
+  .pf-paiement .pf-btn { white-space: normal; height: auto; min-height: 48px; text-align: center; }
+}

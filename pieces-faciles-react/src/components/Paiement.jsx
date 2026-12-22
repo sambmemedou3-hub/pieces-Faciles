@@ -3,6 +3,7 @@ import Button from "./Button.jsx";
 import { majSession, useSession } from "../session.js";
 import { DEMANDE_DEMO } from "../data/compte.js";
 import { PIECES, VENDEUR } from "../data/catalogue.js";
+import { LogoPortefeuille, PortefeuilleChoisi } from "./LogoPortefeuille.jsx";
 
 /**
  * Paiement simulé de la commande PF-0241, en une fenêtre à étapes :
@@ -53,7 +54,7 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
       <p className="pf-carte-piece__nom">{piece.nom}</p>
       <p className="pf-body pf-muted">Quantité : {DEMANDE_DEMO.quantite}</p>
       <p className="pf-paiement__montant">{DEMANDE_DEMO.montant}</p>
-      <p className="pf-paiement__moyen">{moyen}</p>
+      <PortefeuilleChoisi moyen={moyen} className="pf-paiement__moyen" />
       {supplement}
     </div>
   );
@@ -82,9 +83,12 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
                 role="radio"
                 aria-checked={moyen === m}
                 variant={moyen === m ? "primary" : "secondary"}
-                className="pf-pleine-largeur"
+                className="pf-pleine-largeur pf-btn--avec-logo"
                 onClick={() => choisirMoyen(m)}
               >
+                <span className="pf-btn__logos pf-btn__logos--un" aria-hidden="true">
+                  <LogoPortefeuille moyen={m} taille={24} />
+                </span>
                 Choisir {m}
               </Button>
             ))}
@@ -226,8 +230,8 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
             <p className="pf-body pf-muted">Quantité : {DEMANDE_DEMO.quantite}</p>
             <p className="pf-label">Total réglé</p>
             <p className="pf-paiement__montant">{DEMANDE_DEMO.montant}</p>
-            <p className="pf-label">
-              Payé via&nbsp; {moyen}
+            <p className="pf-label pf-portefeuille-choisi">
+              Payé via <PortefeuilleChoisi moyen={moyen} />
             </p>
           </div>
           <p className="pf-caption pf-muted">
@@ -257,7 +261,15 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
             </div>
           </div>
           <div className="pf-paiement__actions">
-            <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setEtape("moyen")}>
+            <Button
+              variant="secondary"
+              className="pf-pleine-largeur pf-btn--avec-logo pf-btn--deux-logos"
+              onClick={() => setEtape("moyen")}
+            >
+              <span className="pf-btn__logos pf-btn__logos--deux" aria-hidden="true">
+                <LogoPortefeuille moyen="Wave" taille={20} />
+                <LogoPortefeuille moyen="Orange Money" taille={20} />
+              </span>
               Changer Wave / Orange Money
             </Button>
             <Button className="pf-pleine-largeur" onClick={() => setEtape("autorisation")}>
