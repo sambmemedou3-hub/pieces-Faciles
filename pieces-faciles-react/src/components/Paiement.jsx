@@ -8,6 +8,7 @@ import { LogoPortefeuille, PortefeuilleChoisi } from "./LogoPortefeuille.jsx";
 /**
  * Paiement simulé de la commande PF-0241, en une fenêtre à étapes :
  *   recapitulatif → (moyen) → autorisation → confirme | attente | echec
+ *   moyen → especes (à régler au vendeur, aucun paiement en ligne)
  *   confirme → facture → confirme
  * Rien n'est débité : chaque résultat est choisi par l'utilisateur.
  */
@@ -38,8 +39,16 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
     setEtape(resultat === "valide" ? "confirme" : resultat);
   };
   const choisirMoyen = (m) => {
-    majSession({ moyenPaiement: m });
+    if (m === "Espèces") {
+      majSession({ moyenPaiement: m, paiement: "especes" });
+      return setEtape("especes");
+    }
+    majSession({ moyenPaiement: m, paiement: null });
     setEtape("recapitulatif");
+  };
+  const autreMoyen = () => {
+    majSession({ paiement: null });
+    setEtape("moyen");
   };
 
   const titre = (texte, ton = "") => (
@@ -71,9 +80,10 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
       contenu = (
         <>
           <div className="pf-paiement__groupe">
-            {titre("Moyen de paiement")}
+            {titre("Comment souhaitez-vous payer ?")}
             <p className="pf-body pf-muted">
-              Choisissez Wave ou Orange Money. Le paiement intervient après confirmation du vendeur.
+              Après confirmation du vendeur, vous pouvez payer en ligne ou lui remettre les espèces
+              directement.
             </p>
           </div>
           <div className="pf-paiement__actions" role="radiogroup" aria-label="Moyen de paiement">
@@ -92,11 +102,38 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
                 Choisir {m}
               </Button>
             ))}
+            <Button
+              role="radio"
+              aria-checked={moyen === "Espèces"}
+              variant={moyen === "Espèces" ? "primary" : "secondary"}
+              className="pf-pleine-largeur"
+              onClick={() => choisirMoyen("Espèces")}
+            >
+              Espèces
+            </Button>
             <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setEtape("recapitulatif")}>
               Fermer
             </Button>
             <p className="pf-caption pf-muted">Aucun PIN ni code OTP n’est demandé ici.</p>
           </div>
+        </>
+      );
+      break;
+
+    case "especes":
+      contenu = (
+        <>
+          {titre("À régler au vendeur")}
+          <p className="pf-paiement__montant">{DEMANDE_DEMO.montant}</p>
+          <p className="pf-body pf-muted">
+            Réglez ce montant en espèces directement au vendeur. Aucun paiement en ligne n’a été effectué.
+          </p>
+          <Button className="pf-pleine-largeur" onClick={onFermer}>
+            Retour au suivi
+          </Button>
+          <Button variant="secondary" className="pf-pleine-largeur" onClick={autreMoyen}>
+            Choisir un autre moyen
+          </Button>
         </>
       );
       break;
@@ -270,10 +307,13 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
                 <LogoPortefeuille moyen="Wave" taille={20} />
                 <LogoPortefeuille moyen="Orange Money" taille={20} />
               </span>
-              Changer Wave / Orange Money
+              Choisir le moyen de paiement
             </Button>
-            <Button className="pf-pleine-largeur" onClick={() => setEtape("autorisation")}>
-              Continuer vers mon portefeuille
+            <Button
+              className="pf-pleine-largeur"
+              onClick={() => setEtape(moyen === "Espèces" ? "especes" : "autorisation")}
+            >
+              Continuer
             </Button>
             {retourSuivi}
             <p className="pf-caption pf-muted">Prototype · aucune transaction réelle</p>

@@ -16,7 +16,7 @@ const DEFAUT = {
   demandes: [], // demandes envoyées depuis « Commander »
   demande0241: "attente", // décision du vendeur sur la demande de démonstration
   paiement: null, // résultat du paiement simulé : valide | attente | echec
-  moyenPaiement: "Wave", // Wave | Orange Money
+  moyenPaiement: "Wave", // Wave | Orange Money | Espèces
   admin: null, // décisions de la console de gestion (voir data/admin.js)
 };
 

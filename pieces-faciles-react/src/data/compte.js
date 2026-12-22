@@ -49,7 +49,7 @@ export const PAIEMENTS = [
 /**
  * Demande de démonstration partagée acheteur ↔ vendeur (#PF0241).
  * Son état vit dans la session : demande0241 (attente | confirmee | refusee)
- * et paiement (null | valide | attente | echec).
+ * et paiement (null | valide | attente | echec | especes).
  */
 export const DEMANDE_DEMO = {
   id: "PF0241",
@@ -67,6 +67,8 @@ export function commandesSelonEtat(liste, { demande0241, paiement }) {
     if (c.id !== DEMANDE_DEMO.commande) return c;
     // etapePaiement : étape à laquelle ouvrir la fenêtre de paiement depuis cette ligne
     if (paiement === "valide") return { ...c, statut: "paye", action: "Voir la facture", etapePaiement: "facture" };
+    if (demande0241 === "confirmee" && paiement === "especes")
+      return { ...c, statut: "especes", action: "Voir le montant à régler", etapePaiement: "especes" };
     if (demande0241 === "confirmee" && paiement === "attente")
       return { ...c, statut: "paiementAttente", action: "Vérifier le paiement", etapePaiement: "attente" };
     if (demande0241 === "confirmee")
@@ -84,4 +86,5 @@ export const STATUTS = {
   expedition: { libelle: "Expédition en cours", ton: "brand" },
   livre: { libelle: "Livré", ton: "success" },
   paye: { libelle: "Payé · simulation", ton: "success" },
+  especes: { libelle: "À régler au vendeur · espèces", ton: "brand" },
 };
