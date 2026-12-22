@@ -1168,3 +1168,6 @@
 @media (max-width: 640px) {
   .pf-barre-langue--mobile { display: flex; }
 }
+@media (max-width: 640px) {
+  .pf-barre-langue--bureau { display: none; }
+}

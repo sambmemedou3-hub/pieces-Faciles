@@ -51,7 +51,7 @@ export default function Accueil({ section }) {
         </div>
 
         {/* Langue : accès à l'aide en wolof */}
-        <BarreLangue />
+        <BarreLangue bureauSeulement />
 
         {/* La bonne pièce */}
         <section ref={sections.haut} className="pf-hero">
