@@ -10,7 +10,7 @@ import Paiement from "../components/Paiement.jsx";
 const RUBRIQUES = [
   { id: "commandes", nom: "Mes commandes" },
   { id: "paiements", nom: "Historique des paiements" },
-  { id: "langue", nom: "Langue et assistance" },
+  { id: "langue", nom: "Langue et aide" },
   { id: "services", nom: "Véhicule et espace vendeur" },
 ];
 
@@ -85,9 +85,9 @@ export default function MonCompte() {
 
         <section ref={refs.langue} className="pf-panneau-compte">
           <div>
-            <h2 className="pf-apparence__titre">Langue</h2>
+            <h2 className="pf-apparence__titre">Langue et aide</h2>
             <p className="pf-langue-actuelle">
-              <span>Langue actuelle :</span> <strong>{langue}</strong>
+              <span>Langue préférée :</span> <strong>{langue}</strong>
             </p>
           </div>
           <div className="pf-rangee-boutons">

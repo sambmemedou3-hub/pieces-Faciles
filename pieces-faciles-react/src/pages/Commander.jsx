@@ -181,7 +181,7 @@ export default function Commander({ id }) {
             </Button>
           )}
           <p className="pf-caption pf-muted">
-            Votre téléphone est partagé avec le vendeur. Aucun paiement à cette étape.
+            Le vendeur recevra votre numéro. Vous ne payez rien à cette étape.
           </p>
         </aside>
       </div>

@@ -3,6 +3,7 @@ import { useRoute, navigate } from "./router.js";
 import Header from "./components/Header.jsx";
 import SimpleHeader from "./components/SimpleHeader.jsx";
 import Footer from "./components/Footer.jsx";
+import NavMobile from "./components/NavMobile.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import PiecesCompatibles from "./pages/PiecesCompatibles.jsx";
 import DetailPiece from "./pages/DetailPiece.jsx";
@@ -81,6 +82,7 @@ export default function App() {
       )}
       {page}
       <Footer onNavigate={allerSection} />
+      <NavMobile racine={racine} />
     </div>
   );
 }

@@ -10,17 +10,17 @@ import microphone from "../assets/microphone.svg";
 const INFOS = {
   ecran: {
     titre: "Lecture de l’écran · Démo",
-    texte: "Aucun son n’est joué ici. Texte de l’écran : « Lan ngay wut ? » — « Quelle pièce cherchez-vous ? »",
+    texte: "Aucun son n’est joué ici. Texte de l’écran : « Lan ngay wut ci sa oto ? » — « Quelle pièce vous faut-il ? »",
   },
   reponse: {
     titre: "Écoute de la réponse · Démo",
-    texte: "Aucun son n’est joué ici. Réponse affichée : « Salaam aleekum ! Lan ngay wut ? »",
+    texte: "Aucun son n’est joué ici. Réponse affichée : « Salaamaalekum ! Bindal sa laaj. »",
   },
   envoi: {
     titre: "Exemple de réponse",
     texte: "Pour des plaquettes de Corolla, ouvrez la catégorie Freinage, puis confirmez la référence avec le vendeur. Aucun message n’a été envoyé.",
   },
-  original: { titre: "Original français", texte: "Bonjour ! Que cherchez-vous ?" },
+  original: { titre: "Original français", texte: "Bonjour ! Écrivez votre question." },
   voix: {
     titre: "Transcription · Démo",
     texte: "Le micro n’est pas activé. Exemple de transcription : « Je cherche des plaquettes de frein pour une Toyota Corolla. »",
@@ -66,7 +66,7 @@ export default function AideWolof() {
             <Button variant="secondary" aria-pressed="false" onClick={revenirEnFrancais}>Français</Button>
           </div>
         </div>
-        <p className="pf-caption pf-muted">La langue choisie s’applique aux menus et aux réponses.</p>
+        <p className="pf-caption pf-muted">Cette aide est bilingue. Le reste de la démo est en français.</p>
         <div className="pf-wolof__ecoute">
           <img src={ecouter} alt="" width="24" height="24" />
           <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setInfo("ecran")}>
@@ -77,8 +77,8 @@ export default function AideWolof() {
 
       <div className="pf-wolof__colonnes">
         <section className="pf-carte-vendeur pf-wolof__conversation" aria-labelledby="pf-question">
-          <h2 id="pf-question" className="pf-paiement__titre pf-fenetre__titre">Lan ngay wut ?</h2>
-          <p className="pf-body pf-muted">Quelle pièce cherchez-vous ?</p>
+          <h2 id="pf-question" className="pf-paiement__titre pf-fenetre__titre">Lan ngay wut ci sa oto ?</h2>
+          <p className="pf-body pf-muted">Quelle pièce vous faut-il ?</p>
           <div className="pf-wolof__duo" role="group" aria-label="Écrire ou parler">
             <Button variant={mode === "ecrire" ? "primary" : "secondary"} aria-pressed={mode === "ecrire"} onClick={allerEcrire}>
               Bind · Écrire
@@ -89,13 +89,11 @@ export default function AideWolof() {
           </div>
 
           <div className="pf-wolof__reponse">
-            <p className="pf-caption pf-wolof__marque">Réponse en wolof</p>
+            <p className="pf-caption pf-wolof__marque">Tontu ci wolof · Réponse</p>
             <p className="pf-fenetre__sous-titre">
-              Salaam aleekum !
-              <br />
-              Lan ngay wut ?
+              Salaamaalekum ! Bindal sa laaj.
             </p>
-            <p className="pf-body pf-muted">Bonjour ! Que cherchez-vous ?</p>
+            <p className="pf-body pf-muted">Bonjour ! Écrivez votre question.</p>
             <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setInfo("reponse")}>
               Déglu · Écouter la réponse
             </Button>
@@ -157,12 +155,12 @@ export default function AideWolof() {
       </div>
 
       <section className="pf-wolof__confidentialite" aria-labelledby="pf-verifier">
-        <h2 id="pf-verifier" className="pf-label">Vérifiez la traduction avant d’acheter</h2>
+        <h2 id="pf-verifier" className="pf-label">Seetal bala ngay jënd · Avant d’acheter</h2>
         <p className="pf-caption pf-muted">
-          Les noms de pièces et les traductions peuvent être imprécis. Confirmez la référence, la
-          compatibilité et le prix avec le vendeur.
+          La traduction peut être imprécise. Vérifiez la référence, la compatibilité et le prix avec
+          le vendeur.
         </p>
-        <p className="pf-caption pf-muted">Si la voix n’est pas disponible, l’écrit reste accessible.</p>
+        <p className="pf-caption pf-muted">Si la voix n’est pas disponible, écrivez votre question.</p>
         <p className="pf-caption pf-muted">Vous gardez le contrôle : relisez le texte avant l’envoi.</p>
       </section>
 

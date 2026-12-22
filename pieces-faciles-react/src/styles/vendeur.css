@@ -1085,3 +1085,78 @@
   .pf-localisation { padding: 16px 14px; }
   .pf-apercu-acheteur { flex-wrap: wrap; gap: 0 12px; }
 }
+/* ===== Mobile : barre d'onglets en bas d'écran et accès rapide « Par photo » ===== */
+.pf-nav-mobile,
+.pf-acces-rapide { display: none; }
+
+@media (max-width: 640px) {
+  .pf-page { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+  .pf-nav-mobile {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: flex;
+    gap: 4px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface-base);
+    border-top: 1px solid var(--border-default);
+  }
+  .pf-nav-mobile__onglet {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pf-nav-mobile__onglet--petit { font-size: 10px; }
+  .pf-nav-mobile__onglet--actif { color: var(--brand-ui-deep); }
+  .pf-nav-mobile__icone {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
+  }
+  .pf-nav-mobile__onglet:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: -2px; border-radius: 8px; }
+
+  .pf-acces-rapide {
+    display: flex;
+    padding: 8px 16px;
+    background: var(--brand-ui-soft);
+  }
+  .pf-acces-rapide button {
+    flex: 1;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 8px;
+    border: 1px solid var(--brand-ui-deep);
+    border-radius: 12px;
+    background: var(--surface-card);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--text-primary);
+  }
+  .pf-acces-rapide button:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+}
+@media (max-width: 360px) {
+  .pf-nav-mobile__onglet { font-size: 10px; }
+}

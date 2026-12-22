@@ -7,6 +7,7 @@ import boutique from "../assets/boutique.png";
 import chevron from "../assets/chevron.svg";
 import searchIcon from "../assets/search.svg";
 import photoDemo from "../assets/photo-plaquettes-demo.jpg";
+import appareilPhoto from "../assets/appareil-photo.svg";
 import Fenetre from "../components/Fenetre.jsx";
 
 export default function Accueil({ section }) {
@@ -40,6 +41,14 @@ export default function Accueil({ section }) {
 
   return (
       <main>
+        {/* Mobile : accès rapide à la recherche par photo */}
+        <div className="pf-acces-rapide">
+          <button type="button" aria-haspopup="dialog" onClick={() => setRecherchePhoto(true)}>
+            <img src={appareilPhoto} alt="" width="28" height="28" />
+            Par photo
+          </button>
+        </div>
+
         {/* Langue : accès à l'aide en wolof */}
         <div className="pf-barre-langue">
           <span>Langue : Français · Aide disponible en wolof</span>

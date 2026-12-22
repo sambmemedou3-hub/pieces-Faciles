@@ -101,7 +101,7 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
       contenu = (
         <>
           <div className="pf-paiement__groupe">
-            {titre("Autorisation du paiement")}
+            {titre("Valider le paiement")}
             <p className="pf-body pf-muted">
               Dans le service réel, vous serez dirigé vers votre portefeuille pour valider le montant.
             </p>
