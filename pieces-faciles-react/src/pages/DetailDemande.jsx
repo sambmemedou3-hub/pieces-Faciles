@@ -31,14 +31,16 @@ export default function DetailDemande() {
   const confirmer = () => {
     majSession({
       demande0241: "confirmee",
+      // Après confirmation, l'acheteur choisit son moyen : Wave, Orange Money ou Espèces
       paiement: null,
+      moyenPaiement: null,
       stocks: { ...stocks, [piece.id]: stock - DEMANDE_DEMO.quantite },
     });
     setReponse("confirmee");
   };
   const refuser = () => {
     setConfirmationRefus(false);
-    majSession({ demande0241: "refusee", paiement: null });
+    majSession({ demande0241: "refusee", paiement: null, moyenPaiement: null });
     setReponse("refusee");
   };
 

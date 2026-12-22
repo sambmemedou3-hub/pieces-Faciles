@@ -17,7 +17,8 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
   const { moyenPaiement } = useSession();
   const [etape, setEtape] = useState(etapeInitiale);
   const piece = PIECES[DEMANDE_DEMO.pieceId];
-  const moyen = moyenPaiement || "Wave";
+  // null : aucun moyen choisi pour cette demande (« À choisir »)
+  const moyen = moyenPaiement || null;
 
   useEffect(() => {
     const d = dialogue.current;
@@ -63,7 +64,7 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
       <p className="pf-carte-piece__nom">{piece.nom}</p>
       <p className="pf-body pf-muted">Quantité : {DEMANDE_DEMO.quantite}</p>
       <p className="pf-paiement__montant">{DEMANDE_DEMO.montant}</p>
-      <PortefeuilleChoisi moyen={moyen} className="pf-paiement__moyen" />
+      <PortefeuilleChoisi moyen={moyen || "À choisir"} className="pf-paiement__moyen" />
       {supplement}
     </div>
   );
@@ -311,7 +312,7 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
             </Button>
             <Button
               className="pf-pleine-largeur"
-              onClick={() => setEtape(moyen === "Espèces" ? "especes" : "autorisation")}
+              onClick={() => setEtape(!moyen ? "moyen" : moyen === "Espèces" ? "especes" : "autorisation")}
             >
               Continuer
             </Button>

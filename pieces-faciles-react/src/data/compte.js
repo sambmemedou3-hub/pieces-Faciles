@@ -34,17 +34,25 @@ export const COMMANDES_HISTORIQUE = ["PF-0243", "PF-0241", "PF-0238"].map((id) =
   COMMANDES.find((c) => c.id === id)
 );
 
-export const PAIEMENTS = [
-  {
-    id: "Wave · PF-0241",
+/**
+ * Paiements de la demande de démonstration, d'après la session : rien tant que
+ * l'acheteur n'a pas choisi et réglé, puis le moyen réellement choisi.
+ */
+export function paiementsSelonEtat({ paiement, moyenPaiement }) {
+  if (!moyenPaiement || !paiement || paiement === "echec") return [];
+  const ligne = {
+    id: `${moyenPaiement} · PF-0241`,
     piece: "Plaquettes de frein avant",
     date: "15 mai 2026 · Date de démo",
     montant: "18 500 FCFA",
-    statut: "paye",
-    action: "Voir la facture",
-    etapePaiement: "facture",
-  },
-];
+  };
+  if (paiement === "valide") return [{ ...ligne, statut: "paye", action: "Voir la facture", etapePaiement: "facture" }];
+  if (paiement === "attente")
+    return [{ ...ligne, statut: "paiementAttente", action: "Vérifier le paiement", etapePaiement: "attente" }];
+  if (paiement === "especes")
+    return [{ ...ligne, statut: "especes", action: "Voir le montant à régler", etapePaiement: "especes" }];
+  return [];
+}
 
 /**
  * Demande de démonstration partagée acheteur ↔ vendeur (#PF0241).

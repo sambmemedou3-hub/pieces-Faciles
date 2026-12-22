@@ -15,8 +15,8 @@ const DEFAUT = {
   stocks: { plaquettes: 3, "filtre-huile": 1 }, // stock vendeur, partagé avec le parcours acheteur
   demandes: [], // demandes envoyées depuis « Commander »
   demande0241: "attente", // décision du vendeur sur la demande de démonstration
-  paiement: null, // résultat du paiement simulé : valide | attente | echec
-  moyenPaiement: "Wave", // Wave | Orange Money | Espèces
+  paiement: null, // résultat du paiement simulé : valide | attente | echec | especes
+  moyenPaiement: null, // null (à choisir) | Wave | Orange Money | Espèces
   admin: null, // décisions de la console de gestion (voir data/admin.js)
 };
 

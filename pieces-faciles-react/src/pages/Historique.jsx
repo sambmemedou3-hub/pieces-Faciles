@@ -3,7 +3,7 @@ import TableauCommandes from "../components/TableauCommandes.jsx";
 import Paiement from "../components/Paiement.jsx";
 import { navigate } from "../router.js";
 import { useSession } from "../session.js";
-import { COMMANDES_HISTORIQUE, PAIEMENTS, commandesSelonEtat } from "../data/compte.js";
+import { COMMANDES_HISTORIQUE, commandesSelonEtat, paiementsSelonEtat } from "../data/compte.js";
 
 export default function Historique() {
   const session = useSession();
@@ -45,12 +45,18 @@ export default function Historique() {
 
         <section className="pf-compte__section">
           <h2 className="pf-h2">Historique des paiements</h2>
-          <TableauCommandes
-            lignes={PAIEMENTS}
-            colonnes={["PAIEMENT", "DATE", "MONTANT", "STATUT", "FACTURE"]}
-            densite="historique"
-            onAction={agir}
-          />
+          {paiementsSelonEtat(session).length > 0 ? (
+            <TableauCommandes
+              lignes={paiementsSelonEtat(session)}
+              colonnes={["PAIEMENT", "DATE", "MONTANT", "STATUT", "FACTURE"]}
+              densite="historique"
+              onAction={agir}
+            />
+          ) : (
+            <p className="pf-body pf-muted">
+              Aucun paiement pour le moment. Le moyen de paiement se choisit après la confirmation du vendeur.
+            </p>
+          )}
           <p className="pf-caption pf-muted">
             Paiement simulé après confirmation du vendeur. Aucun débit réel.
           </p>

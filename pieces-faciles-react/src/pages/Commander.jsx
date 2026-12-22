@@ -44,9 +44,11 @@ export default function Commander({ id }) {
         ...demandes,
         { piece: piece.id, quantite, mode, lieu, date: new Date().toISOString() },
       ],
-      // Nouvelle demande de démonstration : à confirmer par le vendeur, rien de payé
+      // Nouvelle demande de démonstration : à confirmer par le vendeur, rien de payé.
+      // Le moyen de paiement et le statut de la demande précédente ne sont pas repris.
       demande0241: "attente",
       paiement: null,
+      moyenPaiement: null,
     });
     setEnvoyee(true);
   };
