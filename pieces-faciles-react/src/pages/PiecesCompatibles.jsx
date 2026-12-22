@@ -3,6 +3,7 @@ import Button from "../components/Button.jsx";
 import Fenetre from "../components/Fenetre.jsx";
 import { navigate } from "../router.js";
 import { PIECES } from "../data/catalogue.js";
+import { majSession, useSession } from "../session.js";
 import searchIcon from "../assets/search.svg";
 import photoDemo from "../assets/photo-plaquettes-demo.jpg";
 import chevron from "../assets/chevron.svg";
@@ -36,6 +37,17 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
   const [zone, setZone] = useState(false);
   const [requete, setRequete] = useState("");
   const [fenetre, setFenetre] = useState(null); // null | "recherche" | "photo" | "vehicule"
+  const { boutique, apercuAcheteur } = useSession();
+
+  // Seules les adresses que les vendeurs ont choisi de partager servent au filtre de zone.
+  const adresseBoutique = (boutique?.adresse || "").trim();
+  const adressePartagee = boutique?.partage && adresseBoutique ? adresseBoutique : null;
+  const libelleZone = (adressePartagee || "Pikine, Dakar").replace(/\s*,\s*/g, " · ");
+
+  const retourVendeur = () => {
+    majSession({ apercuAcheteur: false });
+    navigate("/espace-vendeur");
+  };
 
   const fermer = () => setFenetre(null);
   // Recherche de démonstration : on applique la famille et on revient aux résultats
@@ -52,16 +64,26 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
     setRequete("");
   };
 
-  // Toutes les pièces de démonstration sont en stock à Pikine : ces deux filtres ne retirent rien.
+  // Toutes les pièces de démonstration sont en stock : le filtre de stock ne retire rien.
+  // Le filtre de zone ne garde que les pièces dont le vendeur a partagé son adresse.
   const q = requete.trim().toLowerCase();
   const pieces = Object.values(PIECES).filter(
     (p) =>
       (famille === "toutes" || p.famille === famille) &&
+      (!zone || adressePartagee !== null) &&
       (!q || p.nom.toLowerCase().includes(q) || p.ref.toLowerCase().includes(q))
   );
 
   return (
     <main className="pf-contenu">
+      {apercuAcheteur && (
+        <div className="pf-apercu-acheteur" role="status">
+          <p>Aperçu acheteur</p>
+          <button type="button" className="pf-localisation__lien" onClick={retourVendeur}>
+            Retour à l’espace vendeur
+          </button>
+        </div>
+      )}
       <p className="pf-fil">
         <a href="#/">Accueil</a> / Pièces compatibles
       </p>
@@ -181,10 +203,13 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
           <Filtre actif={enStock} onClick={() => setEnStock(!enStock)}>
             En stock uniquement
           </Filtre>
-          <p className="pf-label">Votre zone</p>
+          <p className="pf-label">Zone de recherche</p>
           <Filtre actif={zone} onClick={() => setZone(!zone)}>
-            Pikine · Dakar
+            {libelleZone}
           </Filtre>
+          <p className="pf-caption pf-muted pf-affiner__note">
+            Seuls les quartiers ou adresses partagés par les vendeurs sont utilisés pour ce filtre.
+          </p>
           <Button variant="secondary" className="pf-affiner__reset" onClick={reinitialiser}>
             Réinitialiser
           </Button>
@@ -212,7 +237,11 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
               </div>
             ))}
             {pieces.length === 0 && (
-              <p className="pf-body pf-muted">Aucune pièce ne correspond à ces critères.</p>
+              <p className="pf-body pf-muted">
+                {zone && !adressePartagee
+                  ? "Aucun vendeur n’a encore partagé son adresse dans cette zone."
+                  : "Aucune pièce ne correspond à ces critères."}
+              </p>
             )}
           </div>
         </section>

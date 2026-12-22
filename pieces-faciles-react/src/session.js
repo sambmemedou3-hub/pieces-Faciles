@@ -10,7 +10,8 @@ const DEFAUT = {
   vehicule: null,
   theme: "clair",
   langue: "Français",
-  boutique: null, // { nom, adresse } une fois la boutique créée
+  boutique: null, // { nom, adresse, partage } une fois la boutique créée
+  apercuAcheteur: false, // le vendeur consulte les résultats côté acheteur
   stocks: { plaquettes: 3, "filtre-huile": 1 }, // stock vendeur, partagé avec le parcours acheteur
   demandes: [], // demandes envoyées depuis « Commander »
   demande0241: "attente", // décision du vendeur sur la demande de démonstration
@@ -32,7 +33,11 @@ const abonnes = new Set();
 
 export function majSession(partiel) {
   etat = { ...etat, ...partiel };
-  localStorage.setItem(CLE, JSON.stringify(etat));
+  try {
+    localStorage.setItem(CLE, JSON.stringify(etat));
+  } catch {
+    // Stockage indisponible (navigation privée, page intégrée) : la démo continue en mémoire.
+  }
   abonnes.forEach((f) => f(etat));
 }
 

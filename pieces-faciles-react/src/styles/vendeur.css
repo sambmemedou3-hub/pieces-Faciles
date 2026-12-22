@@ -74,8 +74,8 @@
 .pf-champ-boutique input:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; border-color: var(--border-control); }
 
 /* ===== Espace vendeur ===== */
-.pf-vendeur-page__entete { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-24); max-width: 1312px; }
-.pf-vendeur-page__gestion { display: flex; align-items: flex-start; gap: var(--space-32); max-width: 1312px; }
+.pf-vendeur-page__entete { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-24); max-width: 1600px; }
+.pf-vendeur-page__gestion { display: flex; align-items: flex-start; gap: var(--space-32); max-width: 1600px; }
 
 .pf-vendeur-nav { flex: 0 0 240px; gap: var(--space-16); }
 .pf-vendeur-nav .pf-btn { width: 192px; }
@@ -1011,3 +1011,77 @@
 @media (prefers-reduced-motion: reduce) { .pf-carte-famille__photo { transition: none; } }
 @media (max-width: 1100px) { .pf-familles__cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pf-familles__cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .pf-carte-famille { height: 120px; } }
+/* ===== Localisation de la boutique (partage de l'adresse dans la recherche) ===== */
+.pf-localisation {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--brand-ui-soft);
+  min-width: 0;
+}
+.pf-localisation--panneau {
+  flex: 0 0 272px;
+  width: 272px;
+  padding: 16px 14px;
+  background: var(--surface-elevated, var(--surface-card));
+}
+.pf-localisation__titre { margin: 0; font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); }
+.pf-localisation__lien {
+  align-self: flex-start;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  text-align: left;
+  text-decoration: underline;
+  color: var(--brand-ui-deep);
+}
+.pf-localisation__partage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+.pf-localisation__partage img { flex-shrink: 0; width: 48px; height: 28px; }
+.pf-localisation__libelle { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-localisation__nom { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-localisation__etat { font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.pf-localisation__etat--actif { font-weight: 600; color: var(--brand-ui-deep); }
+.pf-localisation__alerte { margin: 0; font-weight: 600; font-size: 12px; line-height: 18px; color: #962130; }
+.pf-localisation__lien:focus-visible,
+.pf-localisation__partage:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; border-radius: 4px; }
+
+/* Aperçu des résultats côté acheteur, ouvert depuis l'espace vendeur */
+.pf-apercu-acheteur {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px;
+  border-radius: 12px;
+  background: var(--brand-ui-soft);
+}
+.pf-apercu-acheteur p { flex: 1; min-width: 0; margin: 0; font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.pf-apercu-acheteur .pf-localisation__lien { min-height: 44px; align-self: center; }
+
+@media (max-width: 1380px) {
+  .pf-vendeur-page__gestion { flex-wrap: wrap; }
+  .pf-localisation--panneau { flex: 1 1 100%; width: 100%; }
+}
+@media (max-width: 640px) {
+  .pf-localisation { padding: 16px 14px; }
+  .pf-apercu-acheteur { flex-wrap: wrap; gap: 0 12px; }
+}

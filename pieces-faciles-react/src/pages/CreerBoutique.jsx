@@ -1,36 +1,29 @@
 import { useState } from "react";
 import Button from "../components/Button.jsx";
+import LocalisationBoutique from "../components/LocalisationBoutique.jsx";
 import { navigate } from "../router.js";
 import { majSession } from "../session.js";
 
-const EXEMPLE = { nom: "Auto Pièces Dakar", adresse: "Pikine, Dakar" };
+const EXEMPLE_NOM = "Auto Pièces Dakar";
 
 export default function CreerBoutique() {
-  const [valeurs, setValeurs] = useState({ nom: "", adresse: "" });
+  const [nom, setNom] = useState("");
+  const [localisation, setLocalisation] = useState({ adresse: "", partage: false });
 
   const enregistrer = (e) => {
     e.preventDefault();
-    // Champs vides : on reprend la boutique de démonstration indiquée en exemple.
+    // Nom vide : on reprend la boutique de démonstration indiquée en exemple.
+    // L’adresse reste facultative et n’est partagée que si le vendeur l’a choisi.
+    const adresse = localisation.adresse.trim();
     majSession({
       boutique: {
-        nom: valeurs.nom.trim() || EXEMPLE.nom,
-        adresse: valeurs.adresse.trim() || EXEMPLE.adresse,
+        nom: nom.trim() || EXEMPLE_NOM,
+        adresse,
+        partage: Boolean(adresse) && localisation.partage,
       },
     });
     navigate("/boutique-enregistree");
   };
-
-  const champ = (id, label) => (
-    <label className="pf-champ-boutique">
-      <span>{label}</span>
-      <input
-        type="text"
-        placeholder={EXEMPLE[id]}
-        value={valeurs[id]}
-        onChange={(e) => setValeurs({ ...valeurs, [id]: e.target.value })}
-      />
-    </label>
-  );
 
   return (
     <main className="pf-vendeur-page">
@@ -45,8 +38,20 @@ export default function CreerBoutique() {
       <div className="pf-vendeur-page__colonnes">
         <form className="pf-carte-vendeur pf-carte-vendeur--large" onSubmit={enregistrer}>
           <h2 className="pf-carte-piece__nom">Informations de la boutique</h2>
-          {champ("nom", "Nom de la boutique *")}
-          {champ("adresse", "Adresse *")}
+          <label className="pf-champ-boutique">
+            <span>Nom de la boutique *</span>
+            <input
+              type="text"
+              placeholder={EXEMPLE_NOM}
+              value={nom}
+              onChange={(e) => setNom(e.target.value)}
+            />
+          </label>
+          <LocalisationBoutique
+            adresse={localisation.adresse}
+            partage={localisation.partage}
+            onChange={setLocalisation}
+          />
           <div className="pf-carte-vendeur__groupe">
             <h3 className="pf-carte-piece__nom">Paiements acceptés en boutique</h3>
             <p className="pf-body pf-muted">Espèces et Mobile Money</p>
@@ -63,8 +68,8 @@ export default function CreerBoutique() {
           <p className="pf-surtitre-vendeur">ÉTAPE 1 SUR 2</p>
           <h2 className="pf-carte-piece__nom">Votre boutique, puis vos annonces</h2>
           <p className="pf-body pf-muted">
-            Enregistrez le nom et l’adresse de votre boutique. Vous pourrez ensuite
-            ajouter votre première pièce au catalogue.
+            Enregistrez le nom de votre boutique. Vous pourrez ensuite ajouter votre première pièce
+            au catalogue. Le partage de votre adresse reste facultatif.
           </p>
           <p className="pf-caption pf-muted">
             Les informations affichées sont des exemples de démonstration.

@@ -186,8 +186,12 @@ export default function AjouterAnnonce() {
           <p className="pf-commande__prix">{prixApercu}</p>
           <p className="pf-body pf-muted">
             {etat} · {b.nom}
-            <br />
-            {b.adresse}
+            {b.adresse && (
+              <>
+                <br />
+                {b.adresse}
+              </>
+            )}
           </p>
           {soumise ? (
             <p className="pf-succes" role="status">ANNONCE ENVOYÉE POUR VALIDATION</p>

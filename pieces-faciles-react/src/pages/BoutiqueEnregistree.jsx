@@ -17,7 +17,10 @@ export default function BoutiqueEnregistree() {
         <section className="pf-carte-vendeur pf-carte-vendeur--large" aria-label="Récapitulatif de la boutique">
           <p className="pf-surtitre-vendeur">VOTRE BOUTIQUE</p>
           <h2 className="pf-carte-piece__nom">{b.nom}</h2>
-          <p className="pf-body pf-muted">{b.adresse}</p>
+          <p className="pf-body pf-muted">
+            {b.adresse || "Adresse non renseignée"}
+            {b.adresse && (b.partage ? " · partagée dans la recherche" : " · non partagée")}
+          </p>
           <p className="pf-caption pf-muted">Paiements acceptés en boutique : espèces et Mobile Money.</p>
           <div className="pf-rangee-boutons">
             <Button as="a" href="#/ajouter-annonce" style={{ width: 280 }}>Ajouter ma première annonce</Button>

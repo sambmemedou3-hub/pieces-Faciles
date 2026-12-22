@@ -1,5 +1,7 @@
 import { useRef } from "react";
 import Button from "../components/Button.jsx";
+import LocalisationBoutique from "../components/LocalisationBoutique.jsx";
+import { navigate } from "../router.js";
 import { majSession, useSession } from "../session.js";
 import { PIECES } from "../data/catalogue.js";
 
@@ -7,11 +9,19 @@ const ANNONCES = [PIECES.plaquettes, PIECES["filtre-huile"]];
 
 export default function EspaceVendeur() {
   const { boutique, stocks, demande0241 } = useSession();
-  const b = boutique || { nom: "Auto Pièces Dakar", adresse: "Pikine, Dakar" };
+  const b = { nom: "Auto Pièces Dakar", adresse: "", partage: false, ...boutique };
   const annoncesRef = useRef(null);
 
   const ajuster = (id, delta) =>
     majSession({ stocks: { ...stocks, [id]: Math.max(0, (stocks[id] ?? 0) + delta) } });
+
+  const majLocalisation = ({ adresse, partage }) =>
+    majSession({ boutique: { ...b, adresse, partage } });
+
+  const apercu = () => {
+    majSession({ apercuAcheteur: true });
+    navigate("/pieces");
+  };
 
   const actives = ANNONCES.filter((p) => (stocks[p.id] ?? 0) > 0).length;
 
@@ -31,8 +41,12 @@ export default function EspaceVendeur() {
           <h2 className="pf-carte-piece__nom">Votre boutique</h2>
           <p className="pf-body pf-muted">
             {b.nom}
-            <br />
-            {b.adresse}
+            {b.adresse && (
+              <>
+                <br />
+                {b.adresse}
+              </>
+            )}
           </p>
           <p className="pf-vendeur-nav__verifie">●&nbsp;&nbsp;Boutique vérifiée</p>
           <Button onClick={() => annoncesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
@@ -114,6 +128,14 @@ export default function EspaceVendeur() {
             </Button>
           </section>
         </div>
+
+        <LocalisationBoutique
+          variante="panneau"
+          adresse={b.adresse}
+          partage={b.partage}
+          onChange={majLocalisation}
+          onApercu={apercu}
+        />
       </div>
     </main>
   );
