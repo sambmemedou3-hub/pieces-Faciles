@@ -38,7 +38,7 @@
   --page-gutter: 64px;
 
   --font-display: "Orbitron", system-ui, sans-serif;
-  --font-ui: "Orbitron", system-ui, sans-serif; /* tout le site en Orbitron */
+  --font-ui: "Inter", system-ui, sans-serif; /* interface : boutons, champs, libellés, prix… */
 }
 
 *,
@@ -55,7 +55,7 @@ body {
   margin: 0;
   background: var(--surface-base);
   color: var(--text-primary);
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -83,5 +83,23 @@ img {
   max-width: 100%;
 }
 
-/* Toutes les écritures en Orbitron, sans exception (champs, boutons, listes, fenêtres…) */
-*, *::before, *::after, input, button, select, textarea, ::placeholder { font-family: "Orbitron", system-ui, sans-serif !important; }
+textarea { font: inherit; color: inherit; }
+
+/* Typographie de la maquette : titres et paragraphes en Orbitron, interface en Inter */
+h1, h2, h3, h4,
+.pf-h1, .pf-h2, .pf-h3,
+.pf-carte-piece__nom,
+.pf-footer__title,
+.pf-paiement__titre,
+.pf-fenetre__titre,
+.pf-fenetre__sous-titre,
+.pf-admin__titre-carte,
+.pf-localisation__titre,
+.pf-exemple__nom,
+.pf-apparence__titre,
+.pf-signature__word,
+.pf-body {
+  font-family: var(--font-display);
+}
+/* Fiches produit : description du véhicule en Inter, comme la maquette */
+.pf-carte-piece .pf-body { font-family: var(--font-ui); }

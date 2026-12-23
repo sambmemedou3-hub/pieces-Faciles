@@ -72,7 +72,7 @@
   background: var(--surface-base);
   border: 1.5px solid var(--border-default);
   border-radius: 20px;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
@@ -160,6 +160,28 @@ a.pf-carte-piece:hover .pf-carte-piece__cta,
 
   .pf-detail__achat { width: 100%; }
   .pf-exemple img { height: 280px; }
+}
+
+/* ===== Tablette (641–1100 px) : maquette « Tablette · Catalogue » ===== */
+.pf-catalogue-titre-tablette,
+.pf-catalogue__note { display: none; }
+@media (min-width: 641px) and (max-width: 1100px) {
+  .pf-catalogue-entete { display: none; }
+  .pf-catalogue-titre-tablette { display: block; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--text-primary); overflow-wrap: anywhere; }
+  .pf-catalogue__note { display: block; font-size: 16px; line-height: 24px; color: var(--text-secondary); margin-bottom: var(--space-8); }
+  .pf-catalogue { gap: var(--space-16); }
+}
+@media (min-width: 820px) and (max-width: 1100px) {
+  /* Filtres en colonne à gauche (222 px), deux fiches côte à côte */
+  .pf-filtres-resultats { flex-direction: row; align-items: flex-start; gap: 20px; }
+  .pf-affiner { width: 222px; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-16); padding: var(--space-24) var(--space-16); }
+  .pf-affiner > h2,
+  .pf-affiner > .pf-label { flex-basis: auto; margin-top: 0; }
+  .pf-filtre { width: 100%; flex: none; }
+  .pf-affiner__reset { width: 100%; margin-top: 0; }
+  .pf-catalogue__grille { flex-wrap: nowrap; gap: var(--space-16); }
+  .pf-produit-carte { flex: 1 0 0; }
+  .pf-produit-carte__photo { height: 168px; object-fit: contain; background: var(--surface-card); }
 }
 
 /* ===== Mobile (≤ 640 px) ===== */

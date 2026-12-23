@@ -19,7 +19,7 @@
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   border: 1.5px solid;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
@@ -121,7 +121,7 @@
   height: 100%;
   border: 0;
   background: transparent;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 16px;
   line-height: 24px;
   color: var(--text-primary);
@@ -158,7 +158,7 @@
 }
 .pf-chip:hover { background: var(--brand-ui-soft); }
 /* Choix du modèle : libellés et coche en Orbitron */
-.pf-chips .pf-chip { font-family: var(--font-display); }
+.pf-chips .pf-chip { font-family: var(--font-ui); }
 .pf-chip__check { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--brand-ui-deep); }
 .pf-text-link {
   min-height: 48px;
@@ -185,7 +185,7 @@
   line-height: 20px;
   color: var(--text-primary);
 }
-.pf-suggestions__entete > span:first-child { font-family: var(--font-display); }
+.pf-suggestions__entete > span:first-child { font-family: var(--font-ui); }
 .pf-suggestions__voir { font-weight: 600; color: var(--brand-ui-deep); }
 .pf-suggestions__liste { display: flex; gap: var(--space-16); }
 .pf-ligne-piece {
@@ -354,7 +354,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 14px;
   line-height: 20px;
@@ -385,26 +385,8 @@
 @media (max-width: 1100px) {
   :root { --page-gutter: 32px; }
 
-  /* En-tête : liens dans un menu déroulant */
-  .pf-header { padding-top: 12px; padding-bottom: 12px; }
-  .pf-header__brand,
-  .pf-header__account { width: auto; }
-  .pf-header__burger { display: flex; }
-  .pf-header__links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px var(--page-gutter) 16px;
-    background: var(--surface-base);
-    border-bottom: 1px solid var(--border-default);
-    box-shadow: 0 12px 24px rgba(23, 23, 36, 0.08);
-  }
-  .pf-header__links--ouvert { display: flex; }
-  .pf-header__links > * { display: flex; align-items: center; min-height: 48px; width: 100%; text-align: left; }
+  /* En-tête tablette (maquette 1024 px) : liens visibles, plus serrés */
+  .pf-header__links { gap: 18px; }
 
   /* Colonnes qui passent en pleine largeur */
   .pf-hero__promesse,
@@ -425,8 +407,34 @@
   .pf-correspondances__choix { flex-wrap: wrap; }
   .pf-famille { flex: 1 1 calc(33.333% - 16px); }
 
+  /* Pied de page tablette : marque puis Explorer et Assistance sur une ligne */
+  .pf-footer__cols { gap: 24px; }
+  .pf-footer__brand { flex: 0 1 650px; }
+}
+
+/* ===== Petite tablette (≤ 900 px) : liens dans un menu déroulant ===== */
+@media (max-width: 900px) {
   .pf-footer__cols { flex-wrap: wrap; gap: 24px 48px; }
   .pf-footer__brand { flex: 1 1 100%; }
+  .pf-header { padding-top: 12px; padding-bottom: 12px; }
+  .pf-header__brand,
+  .pf-header__account { width: auto; }
+  .pf-header__burger { display: flex; }
+  .pf-header__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px var(--page-gutter) 16px;
+    background: var(--surface-base);
+    border-bottom: 1px solid var(--border-default);
+    box-shadow: 0 12px 24px rgba(23, 23, 36, 0.08);
+  }
+  .pf-header__links--ouvert { display: flex; }
+  .pf-header__links > * { display: flex; align-items: center; min-height: 48px; width: 100%; text-align: left; }
 }
 
 /* ===== Mobile (≤ 640 px) ===== */

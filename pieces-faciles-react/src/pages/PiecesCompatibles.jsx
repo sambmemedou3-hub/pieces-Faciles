@@ -88,6 +88,9 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
         <a href="#/">Accueil</a> / Pièces compatibles
       </p>
 
+      {/* Tablette : titre simple, comme la maquette « Tablette · Catalogue » */}
+      <h1 className="pf-catalogue-titre-tablette">Pièces compatibles avec votre Corolla</h1>
+
       <div className="pf-catalogue-entete pf-catalogue-entete--ligne">
         <div className="pf-catalogue-entete__texte">
           <p className="pf-surtitre">CATALOGUE · PAR VÉHICULE</p>
@@ -219,6 +222,7 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
           <h2 className="pf-carte-piece__nom">
             {pieces.length} pièce{pieces.length > 1 ? "s" : ""} disponible{pieces.length > 1 ? "s" : ""}
           </h2>
+          <p className="pf-catalogue__note">Compatibilité à confirmer avec le vendeur avant toute commande.</p>
           <div className="pf-catalogue__grille">
             {pieces.map((p) => (
               <div key={p.id} className="pf-produit-carte">
