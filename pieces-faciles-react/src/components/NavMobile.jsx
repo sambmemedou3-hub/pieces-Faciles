@@ -12,7 +12,10 @@ import demandes from "../assets/onglet-demandes.svg";
 const VENDEUR = ["espace-vendeur", "creer-boutique", "boutique-enregistree", "ajouter-annonce", "demandes", "demande"];
 
 /** Barre d'onglets en bas d'écran, visible uniquement sur mobile (maquettes App). */
-export default function NavMobile({ racine }) {
+// Libellés des onglets sur la page « Aide en wolof » (maquette App en wolof)
+const EN_WOLOF = { Accueil: "Dalal", Recherche: "Wut", Historique: "Li weesu", Compte: "Sama konto" };
+
+export default function NavMobile({ racine, wolof = false }) {
   const { connecte } = useSession();
   const pageCompte = connecte ? "/compte" : "/connexion";
   const vendeur = VENDEUR.includes(racine);
@@ -45,7 +48,7 @@ export default function NavMobile({ racine }) {
             onClick={() => navigate(o.vers)}
           >
             <span className="pf-nav-mobile__icone" style={{ "--icone": `url("${o.icone}")` }} aria-hidden="true" />
-            {o.nom}
+            {(wolof && EN_WOLOF[o.nom]) || o.nom}
           </button>
         );
       })}

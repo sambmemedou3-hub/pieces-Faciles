@@ -1,14 +1,17 @@
 import { useState } from "react";
 import Button from "./Button.jsx";
 import { navigate } from "../router.js";
-import { useSession } from "../session.js";
+import { majSession, useSession } from "../session.js";
 import logo from "../assets/logo.png";
 import userIcon from "../assets/user.svg";
 
-/** En-tête du site : logo officiel en couleurs sur toutes les pages (maquettes v2). */
-export default function Header({ onNavigate, actif }) {
+/**
+ * En-tête du site : logo officiel en couleurs sur toutes les pages (maquettes v2).
+ * wolof : libellés de la page « Aide en wolof » (maquette v2 en wolof).
+ */
+export default function Header({ onNavigate, actif, wolof = false }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
-  const { connecte } = useSession();
+  const { connecte, theme } = useSession();
 
   const aller = (key) => {
     setMenuOuvert(false);
@@ -33,15 +36,15 @@ export default function Header({ onNavigate, actif }) {
           aria-label="Navigation principale"
         >
           <button type="button" onClick={() => aller("recherche")}>
-            Trouver une pièce
+            {wolof ? "Wut pjes" : "Trouver une pièce"}
           </button>
           <button type="button" onClick={() => aller("fonctionnement")}>
-            Comment ça marche
+            {wolof ? "Naka la di doxe?" : "Comment ça marche"}
           </button>
           <button type="button" onClick={() => aller("vendeurs")}>
-            Vendeurs
+            {wolof ? "Jaaykat yi" : "Vendeurs"}
           </button>
-          <button
+          {!wolof && <button
             type="button"
             className={actif === "historique" ? "pf-header__link--actif" : "pf-header__link--regular"}
             aria-current={actif === "historique" ? "page" : undefined}
@@ -51,18 +54,28 @@ export default function Header({ onNavigate, actif }) {
             }}
           >
             Historique
-          </button>
+          </button>}
         </nav>
 
-        <div className="pf-header__account">
+        <div className={`pf-header__account${wolof ? " pf-header__account--wolof" : ""}`}>
+          {wolof && (
+            <Button
+              variant="secondary"
+              className="pf-header__theme"
+              aria-pressed={theme === "sombre"}
+              onClick={() => majSession({ theme: theme === "sombre" ? "clair" : "sombre" })}
+            >
+              Leer ak lëndëm
+            </Button>
+          )}
           <Button
             variant="secondary"
             className="pf-header__account-btn"
-            aria-label="Mon espace"
+            aria-label={wolof ? "Sama konto" : "Mon espace"}
             onClick={() => navigate(connecte ? "/compte" : "/connexion")}
           >
             <img src={userIcon} alt="" width="24" height="24" />
-            <span className="pf-header__account-label">Mon espace</span>
+            <span className="pf-header__account-label">{wolof ? "Sama konto" : "Mon espace"}</span>
           </Button>
           <button
             type="button"

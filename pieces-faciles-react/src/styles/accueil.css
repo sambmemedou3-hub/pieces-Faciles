@@ -53,6 +53,9 @@
 .pf-header__links .pf-header__link--regular { font-weight: 400; line-height: normal; color: var(--text-primary); }
 .pf-header__account { width: 190px; display: flex; justify-content: flex-end; align-items: center; gap: var(--space-8); }
 .pf-header__account-btn { width: 160px; padding: 8px 8px 8px 12px; }
+/* Page « Aide en wolof » : bouton de thème « Leer ak lëndëm » à côté du compte */
+.pf-header__account--wolof { width: auto; }
+.pf-header__theme { flex: none; width: 144px; padding-inline: 12px; }
 .pf-header__burger {
   display: none;
   flex-direction: column;
@@ -443,6 +446,7 @@
 
   .pf-header__brand img { width: 107px; height: 40px; }
   .pf-header__account-btn { width: 48px; padding: 0; }
+  .pf-header__theme { display: none; }
   .pf-header__account-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }

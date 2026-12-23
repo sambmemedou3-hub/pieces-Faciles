@@ -79,12 +79,12 @@ export default function App() {
       {parcours ? (
         <SimpleHeader variante={parcours[1]} retour={parcours[2]} />
       ) : (
-        <Header onNavigate={allerSection} actif={racine === "historique" ? "historique" : null} />
+        <Header onNavigate={allerSection} actif={racine === "historique" ? "historique" : null} wolof={racine === "aide-wolof"} />
       )}
       {["pieces", "piece", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />}
       {page}
-      <Footer onNavigate={allerSection} />
-      <NavMobile racine={racine} />
+      <Footer onNavigate={allerSection} wolof={racine === "aide-wolof"} />
+      <NavMobile racine={racine} wolof={racine === "aide-wolof"} />
     </div>
   );
 }

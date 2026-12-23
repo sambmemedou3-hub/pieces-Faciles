@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "../components/Button.jsx";
 import Fenetre from "../components/Fenetre.jsx";
 import { navigate } from "../router.js";
@@ -10,24 +10,37 @@ import microphone from "../assets/microphone.svg";
 const INFOS = {
   ecran: {
     titre: "Lecture de l’écran · Démo",
-    texte: "Aucun son n’est joué ici. Texte de l’écran : « Lan ngay wut ci sa oto ? » — « Quelle pièce vous faut-il ? »",
+    texte: "Aucun son n’est joué dans cette démonstration. Le texte de l’écran reste affiché en wolof.",
   },
   reponse: {
     titre: "Écoute de la réponse · Démo",
-    texte: "Aucun son n’est joué ici. Réponse affichée : « Salaamaalekum ! Bindal sa laaj. »",
+    texte: "Aucun son n’est joué dans cette démonstration. La réponse reste affichée en wolof.",
   },
   envoi: {
     titre: "Exemple de réponse",
     texte: "Pour des plaquettes de Corolla, ouvrez la catégorie Freinage, puis confirmez la référence avec le vendeur. Aucun message n’a été envoyé.",
   },
-  original: { titre: "Original français", texte: "Bonjour ! Écrivez votre question." },
   voix: {
     titre: "Transcription · Démo",
     texte: "Le micro n’est pas activé. Exemple de transcription : « Je cherche des plaquettes de frein pour une Toyota Corolla. »",
   },
 };
 
+// Vrai sur mobile (≤ 640 px) : certains textes de la maquette diffèrent entre web et mobile
+function useMobile() {
+  const requete = "(max-width: 640px)";
+  const [mobile, setMobile] = useState(() => window.matchMedia(requete).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(requete);
+    const maj = () => setMobile(mq.matches);
+    mq.addEventListener("change", maj);
+    return () => mq.removeEventListener("change", maj);
+  }, []);
+  return mobile;
+}
+
 export default function AideWolof() {
+  const mobile = useMobile();
   const [info, setInfo] = useState(null);
   const [mode, setMode] = useState("ecrire");
   const [question, setQuestion] = useState("");
@@ -43,6 +56,10 @@ export default function AideWolof() {
     setMode("parler");
     voix.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   };
+  const retour = () => {
+    if (window.history.length > 1) window.history.back();
+    else navigate("/");
+  };
   const revenirEnFrancais = () => {
     majSession({ langue: "Français" });
     if (window.history.length > 1) window.history.back();
@@ -52,50 +69,56 @@ export default function AideWolof() {
   const contenu = INFOS[info];
 
   return (
-    <main className="pf-wolof">
+    <main className="pf-wolof" lang="wo">
+      <div className="pf-wolof__barre">
+        <Button variant="secondary" className="pf-wolof__retour" onClick={retour}>Dellusi</Button>
+        <h1 className="pf-carte-piece__nom">Ndimbal ci wolof</h1>
+      </div>
       <div className="pf-wolof__titre">
-        <h1 className="pf-paiement__titre pf-fenetre__titre">Cherchez une pièce en wolof</h1>
-        <p className="pf-body pf-muted">Ndimbal ci Wolof · Écrivez, parlez ou écoutez en wolof.</p>
+        <h1 className="pf-paiement__titre pf-fenetre__titre">Wut sa pjes ci wolof</h1>
+        <p className="pf-body pf-muted">Bindal, waxal walla déglul ci wolof.</p>
       </div>
 
       <section className="pf-wolof__langue" aria-label="Langue">
         <div className="pf-wolof__langue-ligne">
-          <h2 className="pf-fenetre__sous-titre" id="pf-langue">Langue de l’interface et des réponses</h2>
+          <h2 className="pf-fenetre__sous-titre" id="pf-langue">Làkk wi</h2>
           <div className="pf-wolof__duo" role="group" aria-labelledby="pf-langue">
             <Button aria-pressed="true">Wolof</Button>
-            <Button variant="secondary" aria-pressed="false" onClick={revenirEnFrancais}>Français</Button>
+            <Button variant="secondary" aria-pressed="false" lang="fr" onClick={revenirEnFrancais}>Farañse</Button>
           </div>
         </div>
-        <p className="pf-caption pf-muted">Cette aide est bilingue. Le reste de la démo est en français.</p>
+        <p className="pf-caption pf-muted">Ndimbal li ci wolof la.</p>
         <div className="pf-wolof__ecoute">
           <img src={ecouter} alt="" width="24" height="24" />
           <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setInfo("ecran")}>
-            Déglu · Écouter cet écran
+            Déglul xët wi
           </Button>
         </div>
       </section>
 
       <div className="pf-wolof__colonnes">
         <section className="pf-carte-vendeur pf-wolof__conversation" aria-labelledby="pf-question">
-          <h2 id="pf-question" className="pf-paiement__titre pf-fenetre__titre">Lan ngay wut ci sa oto ?</h2>
-          <p className="pf-body pf-muted">Quelle pièce vous faut-il ?</p>
-          <div className="pf-wolof__duo" role="group" aria-label="Écrire ou parler">
+          <h2 id="pf-question" className="pf-paiement__titre pf-fenetre__titre">
+            {mobile ? "Lan ngay wut ci sa oto ?" : "Lan ngay wut ?"}
+          </h2>
+          <div className="pf-wolof__duo" role="group" aria-label="Bindal walla waxal">
             <Button variant={mode === "ecrire" ? "primary" : "secondary"} aria-pressed={mode === "ecrire"} onClick={allerEcrire}>
-              Bind · Écrire
+              Bindal
             </Button>
             <Button variant={mode === "parler" ? "primary" : "secondary"} aria-pressed={mode === "parler"} onClick={allerParler}>
-              Wax · Parler
+              Waxal
             </Button>
           </div>
 
           <div className="pf-wolof__reponse">
-            <p className="pf-caption pf-wolof__marque">Tontu ci wolof · Réponse</p>
+            <p className="pf-caption pf-wolof__marque">Tontu ci wolof</p>
             <p className="pf-fenetre__sous-titre">
-              Salaamaalekum ! Bindal sa laaj.
+              {mobile ? "Salaamaalekum !" : "Salaam aleekum !"}
+              <br />
+              {mobile ? "Bindal sa laaj." : "Lan ngay wut ?"}
             </p>
-            <p className="pf-body pf-muted">Bonjour ! Écrivez votre question.</p>
             <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setInfo("reponse")}>
-              Déglu · Écouter la réponse
+              Déglul tontu bi
             </Button>
           </div>
 
@@ -107,61 +130,60 @@ export default function AideWolof() {
             }}
           >
             <label className="pf-champ-boutique">
-              <span>Bind · Écrire</span>
+              <span>Bindal sa laaj</span>
               <input
                 ref={saisie}
                 type="text"
-                placeholder="Sa laaj… / Votre question…"
+                placeholder={mobile ? "Misaal: pjesu Toyota Corolla" : "Sa laaj…"}
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
               />
             </label>
-            <Button type="submit" className="pf-pleine-largeur">Yónnee · Envoyer</Button>
+            <Button type="submit" className="pf-pleine-largeur">Yónnee</Button>
           </form>
-          <Button variant="secondary" className="pf-pleine-largeur" onClick={() => setInfo("original")}>
-            Voir l’original français
-          </Button>
         </section>
 
         <div className="pf-wolof__cote">
           <section ref={voix} className="pf-wolof__voix" aria-labelledby="pf-voix">
             <div className="pf-wolof__micro">
               <img src={microphone} alt="" width="32" height="32" />
-              <div>
-                <h2 id="pf-voix" className="pf-fenetre__sous-titre pf-wolof__marque">Wax ci Wolof</h2>
-                <p className="pf-caption pf-muted">Parler en wolof</p>
-              </div>
+              <h2 id="pf-voix" className="pf-fenetre__sous-titre pf-wolof__marque">
+                {mobile ? "Waxal ci wolof" : "Wax ci Wolof"}
+              </h2>
             </div>
             <p className="pf-body">
-              Appuyez pour parler. Réécoutez votre message et corrigez sa transcription avant de l’envoyer.
+              {mobile
+                ? "Ci sumb bu mat bi, jàngaatal te jubbanti li ñu bind bala ngay yónnee sa bataaxal."
+                : "Bësal ngir wax. Déglul sa waxaat te jubbanti li ñu bind bala ngay yónnee."}
             </p>
-            <Button className="pf-pleine-largeur" onClick={() => setInfo("voix")}>Wax · Parler</Button>
-            <p className="pf-caption pf-muted">Le micro reste désactivé avant votre accord.</p>
+            <Button className="pf-pleine-largeur" onClick={() => setInfo("voix")}>Waxal</Button>
+            <p className="pf-caption pf-muted">
+              {mobile ? "Mikro bi du dox ci misaal bii." : "Mikro bi du tàkk boo nanguwul."}
+            </p>
             <Button variant="secondary" className="pf-pleine-largeur" onClick={allerEcrire}>
-              Bind · Continuer par écrit
+              Dellul ci mbind mi
             </Button>
           </section>
 
           <section className="pf-carte-vendeur pf-wolof__aide" aria-labelledby="pf-parcours">
-            <h2 id="pf-parcours" className="pf-fenetre__sous-titre">De la recherche au vendeur</h2>
+            <h2 id="pf-parcours" className="pf-fenetre__sous-titre">Wut benn pjes, wax ak jaaykat bi</h2>
             <ul>
-              <li>Comprendre les menus et les annonces</li>
-              <li>Décrire une pièce en wolof</li>
-              <li>Préparer un message au vendeur</li>
-              <li>Écouter une réponse au lieu de la lire</li>
+              <li>Xam ni menï yi ak yégle yi di doxe</li>
+              <li>Leeral pjes bi ci wolof</li>
+              <li>Waajal bataaxal bu jëm ci jaaykat bi</li>
+              <li>Déglu tontu bi ci lu dul jàng ko</li>
             </ul>
           </section>
         </div>
       </div>
 
       <section className="pf-wolof__confidentialite" aria-labelledby="pf-verifier">
-        <h2 id="pf-verifier" className="pf-label">Seetal bala ngay jënd · Avant d’acheter</h2>
+        <h2 id="pf-verifier" className="pf-label">Seetal bala ngay jënd</h2>
         <p className="pf-caption pf-muted">
-          La traduction peut être imprécise. Vérifiez la référence, la compatibilité et le prix avec
-          le vendeur.
+          Tekki bi mën na am njuumte. Seetal nimero, méngoo ak njëg wi ak jaaykat bi.
         </p>
-        <p className="pf-caption pf-muted">Si la voix n’est pas disponible, écrivez votre question.</p>
-        <p className="pf-caption pf-muted">Vous gardez le contrôle : relisez le texte avant l’envoi.</p>
+        <p className="pf-caption pf-muted">Bu baat bi doxul, bindal sa laaj.</p>
+        <p className="pf-caption pf-muted">Jàngaatal sa bataaxal bala ngay yónnee.</p>
       </section>
 
       <Fenetre ouvert={!!contenu} compacte ton="marque" titre={contenu?.titre || "Information"} onFermer={() => setInfo(null)}>

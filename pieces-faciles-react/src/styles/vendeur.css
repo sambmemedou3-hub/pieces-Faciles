@@ -287,6 +287,10 @@
 
 /* ===== Aide en wolof ===== */
 .pf-wolof { display: flex; flex-direction: column; background: var(--surface-base); }
+/* Barre « Dellusi · Ndimbal ci wolof » : mobile uniquement (maquette App) */
+.pf-wolof__barre { display: none; align-items: center; gap: var(--space-12); padding: 16px var(--page-gutter); background: var(--surface-elevated, var(--surface-base)); }
+.pf-wolof__barre > h1 { flex: 1; min-width: 0; margin: 0; }
+.pf-wolof__retour { flex: none; width: 92px; padding-inline: 12px; }
 .pf-wolof__titre { display: flex; flex-direction: column; gap: var(--space-8); padding: 32px var(--page-gutter); background: var(--surface-card); }
 .pf-wolof__langue {
   display: flex; flex-direction: column; gap: var(--space-12);
@@ -479,10 +483,13 @@
   .pf-wolof__conversation { flex: none; }
 }
 @media (max-width: 640px) {
+  .pf-wolof__barre { display: flex; }
   .pf-wolof__titre,
+  .pf-wolof__langue-ligne > h2,
+  .pf-wolof__aide { display: none; }
   .pf-wolof__langue,
   .pf-wolof__colonnes,
-  .pf-wolof__confidentialite { padding: 24px var(--page-gutter); }
+  .pf-wolof__confidentialite { padding: 16px var(--page-gutter); }
   .pf-wolof__langue-ligne { flex-direction: column; align-items: stretch; }
   .pf-wolof__conversation,
   .pf-wolof__voix { padding: 16px; }
