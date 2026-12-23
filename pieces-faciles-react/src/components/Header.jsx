@@ -8,8 +8,9 @@ import userIcon from "../assets/user.svg";
 /**
  * En-tête du site : logo officiel en couleurs sur toutes les pages (maquettes v2).
  * wolof : libellés de la page « Aide en wolof » (maquette v2 en wolof).
+ * boutonTheme : bouton « Mode sombre / Mode clair » à droite de l'en-tête (accueil des maquettes).
  */
-export default function Header({ onNavigate, actif, wolof = false }) {
+export default function Header({ onNavigate, actif, wolof = false, boutonTheme = false }) {
   const [menuOuvert, setMenuOuvert] = useState(false);
   const { connecte, theme } = useSession();
 
@@ -19,7 +20,7 @@ export default function Header({ onNavigate, actif, wolof = false }) {
   };
 
   return (
-    <header className="pf-header">
+    <header className={`pf-header${boutonTheme ? " pf-header--theme" : ""}`}>
       <div className="pf-header__inner">
         <button
           type="button"
@@ -57,17 +58,7 @@ export default function Header({ onNavigate, actif, wolof = false }) {
           </button>}
         </nav>
 
-        <div className={`pf-header__account${wolof ? " pf-header__account--wolof" : ""}`}>
-          {wolof && (
-            <Button
-              variant="secondary"
-              className="pf-header__theme"
-              aria-pressed={theme === "sombre"}
-              onClick={() => majSession({ theme: theme === "sombre" ? "clair" : "sombre" })}
-            >
-              Leer ak lëndëm
-            </Button>
-          )}
+        <div className="pf-header__account">
           <Button
             variant="secondary"
             className="pf-header__account-btn"
@@ -90,6 +81,17 @@ export default function Header({ onNavigate, actif, wolof = false }) {
             <span />
           </button>
         </div>
+
+        {(boutonTheme || wolof) && (
+          <Button
+            variant="secondary"
+            className={`pf-header__theme${wolof ? " pf-header__theme--wolof" : ""}`}
+            aria-pressed={theme === "sombre"}
+            onClick={() => majSession({ theme: theme === "sombre" ? "clair" : "sombre" })}
+          >
+            {wolof ? "Leer ak lëndëm" : theme === "sombre" ? "Mode clair" : "Mode sombre"}
+          </Button>
+        )}
       </div>
     </header>
   );

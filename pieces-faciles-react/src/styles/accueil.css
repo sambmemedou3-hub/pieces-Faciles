@@ -53,9 +53,8 @@
 .pf-header__links .pf-header__link--regular { font-weight: 400; line-height: normal; color: var(--text-primary); }
 .pf-header__account { width: 190px; display: flex; justify-content: flex-end; align-items: center; gap: var(--space-8); }
 .pf-header__account-btn { width: 160px; padding: 8px 8px 8px 12px; }
-/* Page « Aide en wolof » : bouton de thème « Leer ak lëndëm » à côté du compte */
-.pf-header__account--wolof { width: auto; }
-.pf-header__theme { flex: none; width: 144px; padding-inline: 12px; }
+/* Bouton de thème de l'en-tête (accueil, aide en wolof) : à droite, après le compte */
+.pf-header__theme { flex: none; width: 144px; padding-inline: 12px; border-color: var(--border-default); }
 .pf-header__burger {
   display: none;
   flex-direction: column;
@@ -423,6 +422,11 @@
   .pf-header__brand,
   .pf-header__account { width: auto; }
   .pf-header__burger { display: flex; }
+  /* Bouton de thème avant le compte et le menu */
+  .pf-header__inner { gap: var(--space-8); }
+  .pf-header__brand { margin-right: auto; }
+  .pf-header__theme { order: 1; }
+  .pf-header__account { order: 2; }
   .pf-header__links {
     display: none;
     position: absolute;
@@ -446,7 +450,10 @@
 
   .pf-header__brand img { width: 107px; height: 40px; }
   .pf-header__account-btn { width: 48px; padding: 0; }
-  .pf-header__theme { display: none; }
+  /* Accueil mobile : logo, bouton de thème et menu ; le compte reste dans les onglets du bas */
+  .pf-header__theme { width: 120px; padding-inline: 4px; }
+  .pf-header__theme--wolof,
+  .pf-header--theme .pf-header__account-btn { display: none; }
   .pf-header__account-label {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
@@ -481,3 +488,28 @@
   .pf-footer__cols { flex-direction: column; }
   .pf-footer__col { flex: none; }
 }
+
+/* Très petits écrans : le bouton de thème se resserre pour tenir à côté du logo et du menu */
+@media (max-width: 360px) {
+  .pf-header__theme { width: 112px; font-size: 13px; }
+}
+
+/* Accueil (bouton de thème dans l'en-tête) entre 901 et 1200 px : les liens passent dans le menu
+   pour que le logo, le bouton de thème et « Mon espace » tiennent sur une ligne. */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .pf-header--theme { padding-top: 12px; padding-bottom: 12px; }
+  .pf-header--theme .pf-header__inner { gap: var(--space-8); }
+  .pf-header--theme .pf-header__brand { width: auto; margin-right: auto; }
+  .pf-header--theme .pf-header__account { width: auto; order: 2; }
+  .pf-header--theme .pf-header__theme { order: 1; }
+  .pf-header--theme .pf-header__burger { display: flex; }
+  .pf-header--theme .pf-header__links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 8px var(--page-gutter) 16px;
+    background: var(--surface-base); border-bottom: 1px solid var(--border-default);
+    box-shadow: 0 12px 24px rgba(23, 23, 36, 0.08);
+  }
+  .pf-header--theme .pf-header__links--ouvert { display: flex; }
+  .pf-header--theme .pf-header__links > * { display: flex; align-items: center; min-height: 48px; width: 100%; text-align: left; }
+}
+.pf-header__links button { white-space: nowrap; }
