@@ -336,6 +336,21 @@
 .pf-visionneuse__navigation { display: flex; align-items: center; gap: var(--space-16); min-height: 100px; }
 .pf-visionneuse__navigation .pf-btn { width: 160px; flex: none; }
 .pf-visionneuse__compteur { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 600; font-size: 14px; line-height: 20px; }
+/* Visionneuse 3D : scène sur podium, rendue par Three.js */
+.pf-visionneuse--3d { width: min(880px, calc(100vw - 32px)); }
+.pf-visionneuse__scene {
+  position: relative; height: 440px; border-radius: var(--radius-card); overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 15%, var(--surface-base), var(--brand-ui-soft));
+  cursor: grab; touch-action: none;
+}
+.pf-visionneuse__scene:active { cursor: grabbing; }
+.pf-visionneuse__scene:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+.pf-visionneuse__canvas { display: block; width: 100%; height: 100%; }
+.pf-visionneuse__etat {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-16); padding: 24px; text-align: center; font-size: 14px; line-height: 20px; color: var(--text-secondary);
+}
+.pf-visionneuse--3d .pf-visionneuse__navigation { min-height: 0; justify-content: space-between; }
 .pf-detail__visuels .pf-detail__ouvrir-360 {
   display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius-card);
 }
@@ -500,6 +515,7 @@
   .pf-visionneuse__entete,
   .pf-visionneuse__navigation { min-height: 0; }
   .pf-visionneuse__image { height: 240px; }
+  .pf-visionneuse__scene { height: min(62vh, 380px); }
   .pf-visionneuse__navigation { gap: var(--space-8); }
   .pf-visionneuse__navigation .pf-btn { width: auto; flex: 1 1 0; min-width: 0; padding-inline: 8px; }
   .pf-visionneuse__compteur { flex: none; }

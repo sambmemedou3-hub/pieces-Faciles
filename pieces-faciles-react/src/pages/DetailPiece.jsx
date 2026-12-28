@@ -2,6 +2,10 @@ import { useState } from "react";
 import Button from "../components/Button.jsx";
 import { FenetreContact } from "../components/Fenetre.jsx";
 import Visionneuse360 from "../components/Visionneuse360.jsx";
+import Visionneuse3D from "../components/Visionneuse3D.jsx";
+
+// Pièces qui disposent d'un modèle 3D illustratif (voir three/scenePiece.js)
+const AVEC_3D = ["plaquettes", "filtre-huile"];
 import { PIECES, VENDEUR } from "../data/catalogue.js";
 import { navigate } from "../router.js";
 
@@ -9,6 +13,9 @@ export default function DetailPiece({ id }) {
   const piece = PIECES[id] || PIECES.plaquettes;
   const [contact, setContact] = useState(false);
   const [vue360, setVue360] = useState(false);
+  const [vue3d, setVue3d] = useState(false);
+  const en3D = AVEC_3D.includes(piece.id);
+  const ouvrirVue = () => (en3D ? setVue3d(true) : setVue360(true));
 
   return (
     <main className="pf-contenu pf-contenu--detail">
@@ -27,13 +34,13 @@ export default function DetailPiece({ id }) {
               type="button"
               className="pf-detail__ouvrir-360"
               aria-haspopup="dialog"
-              aria-label={`Explorer ${piece.nom} à 360°`}
-              onClick={() => setVue360(true)}
+              aria-label={en3D ? `Voir ${piece.nom} en 3D` : `Explorer ${piece.nom} à 360°`}
+              onClick={ouvrirVue}
             >
               <img src={piece.visuel} alt="" />
             </button>
-            <Button className="pf-detail__vues" aria-haspopup="dialog" onClick={() => setVue360(true)}>
-              3 vues simulées
+            <Button className="pf-detail__vues" aria-haspopup="dialog" onClick={ouvrirVue}>
+              {en3D ? "Voir en 3D" : "3 vues simulées"}
             </Button>
           </div>
 
@@ -98,6 +105,17 @@ export default function DetailPiece({ id }) {
       </div>
 
       <Visionneuse360 ouvert={vue360} piece={piece} onFermer={() => setVue360(false)} />
+      {en3D && (
+        <Visionneuse3D
+          ouvert={vue3d}
+          piece={piece}
+          onFermer={() => setVue3d(false)}
+          onPhotos={() => {
+            setVue3d(false);
+            setVue360(true);
+          }}
+        />
+      )}
 
       <FenetreContact
         ouvert={contact}
