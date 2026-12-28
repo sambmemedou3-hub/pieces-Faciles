@@ -5,11 +5,18 @@ import Fenetre from "../components/Fenetre.jsx";
 import { navigate } from "../router.js";
 import { useSession } from "../session.js";
 import { PIECES } from "../data/catalogue.js";
+import vuePlaquettes2 from "../assets/vue-plaquettes-2.jpg";
 
 const EXEMPLE = { nom: "Plaquettes de frein avant", ref: "04465-0D150", prix: "18 500" };
 // Montants de démonstration proposés selon l'état de la pièce
 const MONTANTS = { Neuve: ["18 500", "20 000"], "D’occasion": ["12 000", "14 000"] };
-const VEHICULES = ["Toyota Corolla · 2014–2018", "Toyota Corolla · 2019–2023"];
+const VEHICULES = ["Toyota Corolla · 2014–2018"];
+// Modes de vente : à l'unité par défaut
+const MODES = {
+  "À l’unité": "Vente à la pièce · Prix et stock affichés par unité.",
+  "En gros": "Vente en quantité · Prix et stock affichés par lot, à préciser dans l’annonce.",
+  "Par carton ou lot": "Vente par carton ou lot · Précisez le contenu du lot dans l’annonce.",
+};
 
 const formaterPrix = (v) => {
   const n = parseInt(String(v).replace(/\D/g, ""), 10);
@@ -23,6 +30,8 @@ export default function AjouterAnnonce() {
   const [valeurs, setValeurs] = useState({ nom: "", ref: "", prix: "" });
   const [etat, setEtat] = useState("Neuve");
   const [quantite, setQuantite] = useState(3);
+  const [mode, setMode] = useState("À l’unité");
+  const [numeroOE, setNumeroOE] = useState("");
   const [compatibles, setCompatibles] = useState([VEHICULES[0]]);
   const [photo, setPhoto] = useState(null);
   const [soumise, setSoumise] = useState(false);
@@ -38,6 +47,8 @@ export default function AjouterAnnonce() {
     setValeurs({ nom: "", ref: "", prix: "" });
     setEtat("Neuve");
     setQuantite(3);
+    setMode("À l’unité");
+    setNumeroOE("");
     setCompatibles([VEHICULES[0]]);
     setPhoto(null);
     setSoumise(false);
@@ -72,7 +83,7 @@ export default function AjouterAnnonce() {
         <p className="pf-surtitre-vendeur">VENDEUR / ANNONCES</p>
         <h1 className="pf-h2">Ajouter une annonce</h1>
         <p className="pf-body pf-muted">
-          Photos, référence, prix et stock : préparez votre nouvelle annonce en quelques étapes.
+          Renseignez la pièce, le prix et le stock, puis déclarez les véhicules à vérifier.
         </p>
       </div>
 
@@ -91,6 +102,7 @@ export default function AjouterAnnonce() {
           <h2 className="pf-carte-piece__nom">1. Photos et informations de la pièce</h2>
           <div className="pf-annonce-form__photos">
             <img src={visuel} alt="Photo de la pièce" />
+            {!photo && <img src={vuePlaquettes2} alt="Photo complémentaire de la pièce" className="pf-annonce-form__photo-2" />}
             <label className="pf-btn pf-btn--secondary pf-annonce-form__ajout">
               Ajouter des photos
               <input
@@ -104,6 +116,31 @@ export default function AjouterAnnonce() {
               />
             </label>
           </div>
+
+          <fieldset className="pf-mode-vente">
+            <legend className="pf-mode-vente__titre">Mode de vente</legend>
+            <p className="pf-caption pf-muted">
+              À l’unité par défaut. Choisissez un autre format pour adapter le prix et le stock.
+            </p>
+            <div className="pf-mode-vente__choix">
+              {Object.keys(MODES).map((m) => (
+                <Button
+                  key={m}
+                  variant="marque"
+                  aria-pressed={mode === m}
+                  className={mode === m ? "pf-btn--choisi-marque" : ""}
+                  onClick={() => {
+                    setMode(m);
+                    setSoumise(false);
+                  }}
+                >
+                  {m}
+                </Button>
+              ))}
+            </div>
+            <p className="pf-mode-vente__libelle" aria-live="polite">{mode}</p>
+            <p className="pf-mode-vente__detail">{MODES[mode]}</p>
+          </fieldset>
 
           <label className="pf-champ-boutique">
             <span>Nom de la pièce *</span>
@@ -122,7 +159,7 @@ export default function AjouterAnnonce() {
 
           <div className="pf-annonce-form__duo">
             <label className="pf-champ-boutique">
-              <span>Référence fabricant</span>
+              <span>Référence de la pièce</span>
               <input type="text" placeholder={EXEMPLE.ref} value={valeurs.ref} onChange={maj("ref")} />
             </label>
             <label className="pf-champ-boutique">
@@ -159,16 +196,47 @@ export default function AjouterAnnonce() {
           </div>
 
           <h2 className="pf-carte-piece__nom" id="pf-vehicules-compatibles" tabIndex={-1}>
-            3. Véhicules compatibles
+            3. Déclarer les véhicules
           </h2>
           {VEHICULES.map((v) => (
             <label key={v} className="pf-case">
               <input type="checkbox" checked={compatibles.includes(v)} onChange={() => basculer(v)} />
-              <span>{v}</span>
+              <span>{v} (déclaré)</span>
             </label>
           ))}
+
+          <div className="pf-table-ref">
+            <p className="pf-table-ref__titre">Table référence ↔ véhicule</p>
+            <p className="pf-table-ref__etat">Correspondance déclarée · Non validée</p>
+            <dl>
+              <dt>Référence de la pièce</dt>
+              <dd>{valeurs.ref.trim() || EXEMPLE.ref}</dd>
+              <dt>Marque et modèle</dt>
+              <dd>{compatibles.length ? "Toyota Corolla" : "Aucun véhicule déclaré"}</dd>
+              <dt>Année et motorisation</dt>
+              <dd>À compléter</dd>
+              <dt>Numéro OE et source</dt>
+              <dd>{numeroOE.trim() ? `${numeroOE.trim()} · catalogue constructeur` : "À renseigner depuis le catalogue constructeur"}</dd>
+            </dl>
+            <label className="pf-champ-boutique">
+              <span>Numéro OE du catalogue constructeur</span>
+              <input
+                type="text"
+                placeholder="Non renseigné"
+                value={numeroOE}
+                onChange={(e) => {
+                  setNumeroOE(e.target.value);
+                  setSoumise(false);
+                }}
+              />
+            </label>
+            <p className="pf-table-ref__note">
+              Si la pièce est un équivalent, rattachez sa référence au numéro OE du véhicule.
+            </p>
+          </div>
           <p className="pf-caption pf-muted">
-            Vérifiez la référence et les véhicules compatibles avant de soumettre votre annonce.
+            Une déclaration vendeur n’est pas une preuve de compatibilité. Un mécanicien partenaire contrôle
+            chaque lien avant l’attribution du badge.
           </p>
 
           <div className="pf-rangee-boutons pf-annonce-form__actions">
@@ -197,7 +265,7 @@ export default function AjouterAnnonce() {
             <p className="pf-succes" role="status">ANNONCE ENVOYÉE POUR VALIDATION</p>
           ) : (
             <p className="pf-caption pf-muted">
-              Exemple de saisie pour une nouvelle annonce. La publication sera soumise à validation.
+              Après publication, le badge reste « Compatibilité à confirmer » tant que le lien n’est pas validé.
             </p>
           )}
         </aside>
@@ -208,14 +276,23 @@ export default function AjouterAnnonce() {
         avecFermer={false}
         petitTitre
         ton="danger"
-        titre="Confirmez la compatibilité"
+        titre="Compatibilité à confirmer"
         onFermer={revenirAuFormulaire}
       >
         <p className="pf-body">
-          Confirmez les véhicules compatibles avant de soumettre votre nouvelle annonce. Vérifiez
-          toujours la référence exacte.
+          Vous pouvez envoyer une annonce sans lien vérifié. Elle ne figurera pas parmi les pièces
+          compatibles tant que la référence n’aura pas été validée pour ce véhicule.
         </p>
-        <Button className="pf-pleine-largeur" onClick={revenirAuFormulaire}>
+        <Button
+          className="pf-pleine-largeur"
+          onClick={() => {
+            setAlerteCompatibilite(false);
+            setFenetre("verifier");
+          }}
+        >
+          Continuer sans véhicule
+        </Button>
+        <Button variant="secondary" className="pf-pleine-largeur" onClick={revenirAuFormulaire}>
           Revenir au formulaire
         </Button>
       </Fenetre>
@@ -264,9 +341,15 @@ export default function AjouterAnnonce() {
           <span>Stock après publication</span>
           <strong className="pf-fenetre__sous-titre">{quantite}</strong>
         </p>
+        <div className="pf-encart">
+          <p className="pf-encart__note">Conditionnement</p>
+          <p className="pf-mode-vente__libelle">{mode}</p>
+          <p className="pf-encart__note">{MODES[mode]}</p>
+        </div>
         <p className="pf-body pf-muted">
-          {compatibles.join(" ; ")}. Vérifiez les informations avant d’envoyer votre nouvelle
-          annonce à la modération.
+          {compatibles.length ? `Véhicule déclaré : ${compatibles.join(" ; ")} (à confirmer). ` : ""}
+          Compatibilité à confirmer · Sans correspondance validée, la pièce est exclue des résultats
+          compatibles. Les déclarations sont envoyées au mécanicien partenaire pour contrôle.
         </p>
         <div className="pf-fenetre__decision">
           <Button variant="secondary" onClick={() => setFenetre(null)}>
@@ -284,8 +367,8 @@ export default function AjouterAnnonce() {
         onFermer={() => setFenetre(null)}
       >
         <p className="pf-body">
-          Votre annonce est en attente de validation. Elle apparaîtra dans vos annonces après
-          approbation. Démonstration uniquement.
+          Annonce envoyée. Le mécanicien partenaire contrôle les correspondances déclarées. Tant que le
+          lien n’est pas validé, la pièce ne figure pas parmi les résultats compatibles.
         </p>
         <Button className="pf-pleine-largeur" onClick={() => navigate("/espace-vendeur")}>
           Retour à mes annonces

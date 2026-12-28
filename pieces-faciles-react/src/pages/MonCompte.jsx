@@ -124,6 +124,7 @@ export default function MonCompte() {
           {vehicule && (
             <p className="pf-note-discrete">
               Véhicule enregistré : {vehicule.marque} {vehicule.modele} · {vehicule.annee}
+              {vehicule.motorisation ? ` · ${vehicule.motorisation}` : ""}
             </p>
           )}
           <div className="pf-rangee-boutons">

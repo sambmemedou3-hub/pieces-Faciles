@@ -32,6 +32,9 @@ export default function Accueil({ section }) {
   const [vehicule, setVehicule] = useState("");
   const [requete, setRequete] = useState("");
   const [recherchePhoto, setRecherchePhoto] = useState(false);
+  // Recherche assistée : null | "suggestions" | "assistant"
+  const [aide, setAide] = useState(null);
+  const basculerAide = (v) => setAide((a) => (a === v ? null : v));
 
   const modele = MODELES.find((m) => m.id === modeleId);
 
@@ -129,6 +132,83 @@ export default function Accueil({ section }) {
               Voir les pièces disponibles
             </Button>
           </form>
+
+          <div className="pf-recherche-assistee">
+            <div className="pf-raccourcis">
+              <button
+                type="button"
+                className="pf-raccourci"
+                aria-expanded={aide === "suggestions"}
+                aria-controls="pf-aide-recherche"
+                onClick={() => basculerAide("suggestions")}
+              >
+                <span className="pf-bureau-texte">Suggestions de recherche</span>
+                <span className="pf-mobile-texte">Suggestions</span>
+              </button>
+              <button
+                type="button"
+                className="pf-raccourci"
+                aria-expanded={aide === "assistant"}
+                aria-controls="pf-aide-recherche"
+                onClick={() => basculerAide("assistant")}
+              >
+                <span className="pf-bureau-texte">Assistant pièces</span>
+                <span className="pf-mobile-texte">Assistant</span>
+              </button>
+              <button type="button" className="pf-raccourci" onClick={() => navigate("/historique")}>
+                Notifications
+              </button>
+            </div>
+            <p className="pf-recherche-assistee__aide">
+              <span className="pf-bureau-texte">
+                Recherchez par nom, référence, marque ou catégorie ou utilisez l’assistant pour préciser votre besoin.
+              </span>
+              <span className="pf-mobile-texte">Nom, référence, marque ou catégorie</span>
+            </p>
+
+            {aide === "suggestions" && (
+              <div className="pf-recherche-assistee__panneau" id="pf-aide-recherche">
+                <p className="pf-recherche-assistee__titre">Suggestions · Nom, référence, marque ou catégorie</p>
+                <div className="pf-raccourcis">
+                  <button type="button" className="pf-raccourci" onClick={() => navigate("/piece/plaquettes")}>
+                    Plaquettes de frein · 04465-0D150
+                  </button>
+                  <button type="button" className="pf-raccourci" onClick={() => navigate("/pieces/freinage")}>
+                    Toyota Corolla · Freinage
+                  </button>
+                  <button type="button" className="pf-raccourci" onClick={() => navigate("/piece/filtre-huile")}>
+                    Filtre à huile · HU7019z
+                  </button>
+                </div>
+                <button type="button" className="pf-raccourci pf-raccourci--lien" onClick={() => setAide(null)}>
+                  Masquer les suggestions
+                </button>
+              </div>
+            )}
+
+            {aide === "assistant" && (
+              <div className="pf-recherche-assistee__panneau" id="pf-aide-recherche" role="group" aria-label="Assistant pièces">
+                <p className="pf-recherche-assistee__question">Quelle pièce cherchez-vous ?</p>
+                <p className="pf-recherche-assistee__texte">
+                  Exemple : « Je cherche des plaquettes de frein pour une Toyota Corolla. »
+                </p>
+                <p className="pf-recherche-assistee__note">
+                  Pour vérifier la compatibilité, précisez le modèle, l’année et la motorisation.
+                </p>
+                <div className="pf-raccourcis">
+                  <button type="button" className="pf-raccourci" onClick={() => navigate("/enregistrer-vehicule")}>
+                    Préciser mon véhicule
+                  </button>
+                  <button type="button" className="pf-raccourci" onClick={() => navigate("/pieces")}>
+                    Voir les pièces proposées
+                  </button>
+                </div>
+                <button type="button" className="pf-raccourci pf-raccourci--lien" onClick={() => setAide(null)}>
+                  Fermer l’assistant
+                </button>
+              </div>
+            )}
+          </div>
 
           <div className="pf-correspondances">
             <h3 className="pf-h3">Pièces correspondantes</h3>

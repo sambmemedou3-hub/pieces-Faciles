@@ -6,6 +6,7 @@ import "./styles/accueil.css";
 import "./styles/pages.css";
 import "./styles/compte.css";
 import "./styles/vendeur.css";
+import "./styles/parcours.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

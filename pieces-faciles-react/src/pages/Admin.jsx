@@ -795,6 +795,23 @@ function Dossier({ id, admin, enregistrer, setInfo }) {
       <section className="pf-admin__carte pf-admin__carte--large" aria-labelledby="pf-admin-checklist">
         <h2 id="pf-admin-checklist" className="pf-admin__titre-carte">Checklist avant validation</h2>
         <p className="pf-body">Confirmez les trois points. La décision reste une simulation.</p>
+        <div className="pf-controle-meca">
+          <p className="pf-controle-meca__titre">Contrôle par le mécanicien partenaire</p>
+          <p>
+            Réf. {d.ref} ↔ Toyota Corolla déclarée. Année exacte, motorisation et preuve catalogue OE à compléter.
+          </p>
+          <p>
+            Vérifier le numéro OE du véhicule dans le catalogue constructeur. Si la référence est un équivalent,
+            contrôler son rattachement au numéro OE.
+          </p>
+          <span className="pf-badge-etat pf-badge-etat--attention">Compatibilité à confirmer</span>
+          <p>État actuel : contrôle incomplet. Ne pas afficher cette pièce parmi les résultats compatibles.</p>
+          <span className="pf-badge-etat pf-badge-etat--valide">Compatibilité vérifiée</span>
+          <p>
+            Aperçu du badge réservé à une correspondance exacte validée par le mécanicien partenaire : référence (ou
+            équivalent rattaché au numéro OE) et véhicule complet.
+          </p>
+        </div>
         <div className="pf-admin__points">
           {POINTS.map(([k, libelle]) => (
             <Button
@@ -955,6 +972,19 @@ function Vendeurs({ admin, setInfo }) {
         <p className="pf-body pf-muted">
           {statut === "attente" ? "Dossier reçu · en attente de décision" : "Décision enregistrée · dossier de démonstration"}
         </p>
+
+        <div className="pf-controle-meca">
+          <p className="pf-controle-meca__titre">Boutique {v.nom}</p>
+          <span className={`pf-badge-etat ${verifie ? "pf-badge-etat--valide" : "pf-badge-etat--neutre"}`}>
+            {verifie ? "Publiée" : "Non publiée"}
+          </span>
+          <p>{v.ville} · Vente de pièces automobiles</p>
+          <p>
+            {verifie
+              ? "Catalogue public : aucune annonce publiée pour le moment."
+              : "Catalogue public : aucune annonce affichée. La boutique reste privée tant que le dossier vendeur n’est pas approuvé."}
+          </p>
+        </div>
 
         <div className="pf-admin__infos-dossier">
           <div className="pf-admin__infos-boutique">

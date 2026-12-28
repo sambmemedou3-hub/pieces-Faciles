@@ -22,6 +22,7 @@ export const VENDEUR = {
   ville: "Pikine, Dakar",
   // Numéro de démonstration repris de la maquette
   telephone: "773001712",
+  telephoneAffiche: "+221 77 300 17 12",
   telephoneLien: "tel:+221773001712",
   carte: "https://www.google.com/maps/search/?api=1&query=Pikine%2C%20Dakar%2C%20S%C3%A9n%C3%A9gal",
 };
@@ -31,6 +32,7 @@ export const PIECES = {
   plaquettes: {
     id: "plaquettes",
     nom: "Plaquettes de frein avant",
+    nomCourt: "Plaquettes avant",
     famille: "freinage",
     ref: "04465-0D150",
     etat: "Neuf",

@@ -66,7 +66,9 @@ export default function DetailDemande() {
               <div className="pf-detail-demande__description">
                 <p className="pf-carte-piece__nom">{piece.nom}</p>
                 <p className="pf-body pf-muted">Réf. {piece.ref}</p>
-                <p className="pf-body pf-muted">{piece.vehicule}</p>
+                <p className="pf-body pf-muted">
+                  Véhicule déclaré : {piece.vehicule.replace(/ • /g, " · ")} (à confirmer)
+                </p>
                 <p className="pf-label">Quantité : {DEMANDE_DEMO.quantite}</p>
               </div>
             </div>
@@ -95,7 +97,7 @@ export default function DetailDemande() {
             <div className="pf-detail-demande__actions">
               <p className="pf-body">
                 {suffisant
-                  ? "Vérifiez la référence et la quantité avant de confirmer."
+                  ? "Avant toute confirmation, vérifiez la disponibilité et le lien entre la référence, le numéro OE et le véhicule de l’acheteur. Si le lien manque, demandez un complément."
                   : "Stock insuffisant : ajoutez des unités dans « Mes annonces » avant de confirmer."}
               </p>
               <Button className="pf-pleine-largeur" disabled={!suffisant} onClick={confirmer}>

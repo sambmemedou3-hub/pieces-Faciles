@@ -1,5 +1,8 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Button from "../components/Button.jsx";
+import Fenetre, { FenetreBoutique } from "../components/Fenetre.jsx";
+import { erreurTelephone, formaterTelephone } from "./CreerBoutique.jsx";
+import { VENDEUR } from "../data/catalogue.js";
 import LocalisationBoutique from "../components/LocalisationBoutique.jsx";
 import { navigate } from "../router.js";
 import { majSession, useSession } from "../session.js";
@@ -11,6 +14,21 @@ export default function EspaceVendeur() {
   const { boutique, stocks, demande0241 } = useSession();
   const b = { nom: "Auto Pièces Dakar", adresse: "", partage: false, ...boutique };
   const annoncesRef = useRef(null);
+  const [vitrine, setVitrine] = useState(false);
+  // Modification du numéro public : null (fermée) | { valeur, erreur }
+  const [numero, setNumero] = useState(null);
+  const [numeroMaj, setNumeroMaj] = useState(false);
+  const telephone = b.telephone || VENDEUR.telephoneAffiche;
+  const enStock = Object.values(stocks).reduce((s, n) => s + (n || 0), 0);
+
+  const enregistrerNumero = (e) => {
+    e.preventDefault();
+    const erreur = erreurTelephone(numero.valeur);
+    if (erreur) return setNumero({ ...numero, erreur });
+    majSession({ boutique: { ...b, telephone: formaterTelephone(numero.valeur) } });
+    setNumero(null);
+    setNumeroMaj(true);
+  };
 
   const ajuster = (id, delta) =>
     majSession({ stocks: { ...stocks, [id]: Math.max(0, (stocks[id] ?? 0) + delta) } });
@@ -49,6 +67,30 @@ export default function EspaceVendeur() {
             )}
           </p>
           <p className="pf-vendeur-nav__verifie">●&nbsp;&nbsp;Boutique vérifiée</p>
+          <div className="pf-boutique-acces">
+            <Button variant="marque" aria-haspopup="dialog" onClick={() => setVitrine(true)}>
+              Voir ma vitrine
+            </Button>
+            <p className="pf-boutique-acces__stats">
+              {enStock} pièce{enStock > 1 ? "s" : ""} disponible{enStock > 1 ? "s" : ""} · 128 vues (démo, 30 j)
+            </p>
+            <Button
+              variant="marque"
+              aria-haspopup="dialog"
+              onClick={() => {
+                setNumeroMaj(false);
+                setNumero({ valeur: "", erreur: "" });
+              }}
+            >
+              Modifier le numéro
+            </Button>
+            {numeroMaj && (
+              <p className="pf-boutique-acces__maj" role="status">
+                Numéro public mis à jour.
+              </p>
+            )}
+            <p className="pf-caption pf-muted">{telephone}</p>
+          </div>
           <Button onClick={() => annoncesRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })}>
             Mes annonces
           </Button>
@@ -137,6 +179,41 @@ export default function EspaceVendeur() {
           onApercu={apercu}
         />
       </div>
+
+      <FenetreBoutique ouvert={vitrine} onFermer={() => setVitrine(false)} />
+
+      <Fenetre ouvert={numero !== null} compacte titre="Modifier le numéro" onFermer={() => setNumero(null)} avecFermer={false}>
+        {numero && (
+          <form className="pf-champ-boutique" onSubmit={enregistrerNumero} noValidate>
+            <label htmlFor="pf-nouveau-tel">Téléphone de la boutique *</label>
+            <input
+              id="pf-nouveau-tel"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="+221 77 300 17 12"
+              value={numero.valeur}
+              aria-invalid={numero.erreur ? "true" : undefined}
+              aria-describedby="pf-nouveau-tel-aide"
+              onChange={(e) => setNumero({ valeur: e.target.value, erreur: "" })}
+            />
+            <p id="pf-nouveau-tel-aide" className="pf-caption pf-muted">
+              Ce numéro sera visible sur votre boutique pour que les acheteurs puissent vous appeler.
+            </p>
+            {numero.erreur && (
+              <p className="pf-champ-erreur" role="alert">
+                {numero.erreur}
+              </p>
+            )}
+            <div className="pf-rangee-boutons">
+              <Button type="submit">Enregistrer</Button>
+              <Button variant="secondary" onClick={() => setNumero(null)}>
+                Annuler
+              </Button>
+            </div>
+          </form>
+        )}
+      </Fenetre>
     </main>
   );
 }

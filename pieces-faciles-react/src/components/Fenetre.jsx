@@ -1,7 +1,10 @@
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Button from "./Button.jsx";
+import { OptionsPartage } from "./Partage.jsx";
 import { navigate } from "../router.js";
-import { VENDEUR } from "../data/catalogue.js";
+import { useSession } from "../session.js";
+import { PIECES, VENDEUR } from "../data/catalogue.js";
+import photoBoutique from "../assets/rencontre-boutique.jpg";
 
 /**
  * Fenêtre superposée simple (recherche, véhicule, stock, démonstration…).
@@ -13,6 +16,7 @@ import { VENDEUR } from "../data/catalogue.js";
  *   fermerPrincipal : « Fermer » en bouton principal (fenêtre de simple information)
  *   large     : fenêtre de 1000 px (tableaux)
  *   surtitre  : petite mention au-dessus du titre (ex. « SUPER ADMIN »)
+ *   avantTitre: contenu placé avant le titre (ex. photos de couverture d'une boutique)
  */
 export default function Fenetre({
   ouvert,
@@ -25,6 +29,7 @@ export default function Fenetre({
   fermerPrincipal = false,
   large = false,
   surtitre,
+  avantTitre,
   children,
 }) {
   const dialogue = useRef(null);
@@ -68,6 +73,7 @@ export default function Fenetre({
     >
       {ouvert && (
         <div className="pf-paiement__contenu">
+          {avantTitre}
           {surtitre && <p className="pf-caption pf-fenetre__surtitre">{surtitre}</p>}
           <h2 id={idTitre} tabIndex={-1} className={classesTitre}>
             {titre}
@@ -88,13 +94,13 @@ export default function Fenetre({
  * « Coordonnées du vendeur ». action : bouton principal propre au contexte
  * (ex. « Préparer une demande » sur la fiche pièce) ; par défaut, les pièces de la boutique.
  */
-export function FenetreContact({ ouvert, onFermer, compacte = true, action }) {
+export function FenetreContact({ ouvert, onFermer, compacte = true, action, partage }) {
   return (
     <Fenetre ouvert={ouvert} onFermer={onFermer} compacte={compacte} titre="Coordonnées du vendeur">
       <p className="pf-body">
         {VENDEUR.nom} · {VENDEUR.ville}
       </p>
-      <p className="pf-body pf-muted">Téléphone : {VENDEUR.telephone}</p>
+      <p className="pf-body pf-muted">{VENDEUR.telephoneAffiche}</p>
       <Button as="a" href={VENDEUR.telephoneLien} variant="secondary" className="pf-pleine-largeur">
         Appeler le vendeur
       </Button>
@@ -109,6 +115,81 @@ export function FenetreContact({ ouvert, onFermer, compacte = true, action }) {
           Voir les pièces de la boutique
         </Button>
       )}
+      {partage && <OptionsPartage elements={partage} />}
+    </Fenetre>
+  );
+}
+
+/** Éléments partageables de la boutique de démonstration. */
+const PARTAGE_BOUTIQUE = [{ titre: `Boutique ${VENDEUR.nom}`, chemin: "/pieces" }];
+
+/**
+ * « Boutique Auto Pièces Dakar » : couverture, profil, coordonnées et catalogue public.
+ *   onContacter : bouton « Contacter le vendeur » du catalogue (version mobile de la maquette)
+ */
+export function FenetreBoutique({ ouvert, onFermer, onContacter }) {
+  const { boutique } = useSession();
+  const telephone = boutique?.telephone || VENDEUR.telephoneAffiche;
+  const lienTel = `tel:${telephone.replace(/[^\d+]/g, "")}`;
+  const [partager, setPartager] = useState(false);
+  useEffect(() => {
+    if (!ouvert) setPartager(false);
+  }, [ouvert]);
+
+  const aller = (chemin) => {
+    onFermer();
+    navigate(chemin);
+  };
+
+  return (
+    <Fenetre
+      ouvert={ouvert}
+      onFermer={onFermer}
+      compacte
+      titre={`Boutique ${VENDEUR.nom}`}
+      avantTitre={
+        <div className="pf-boutique-publique__photos">
+          <img className="pf-boutique-publique__profil" src={photoBoutique} alt="Photo de profil de la boutique" />
+          <img className="pf-boutique-publique__couverture" src={photoBoutique} alt="" />
+        </div>
+      }
+    >
+      <p className="pf-body">Pièces auto et moto · {VENDEUR.ville}</p>
+      <p className="pf-body pf-muted">{telephone}</p>
+      <Button as="a" href={lienTel} variant="secondary" className="pf-pleine-largeur">
+        Appeler le vendeur
+      </Button>
+      <div className="pf-boutique-publique__catalogue">
+        <p className="pf-boutique-publique__titre">Catalogue · {Object.keys(PIECES).length} pièces</p>
+        <p className="pf-boutique-publique__statut">Vendeur vérifié · Pièces auto et moto · {VENDEUR.ville}</p>
+        {Object.values(PIECES).map((p) => (
+          <button key={p.id} type="button" className="pf-boutique-publique__piece" onClick={() => aller(`/piece/${p.id}`)}>
+            <img src={p.photo} alt="" />
+            <span>
+              {p.nomCourt || p.nom} · {p.prix}
+            </span>
+          </button>
+        ))}
+        <div className="pf-boutique-publique__actions">
+          <button
+            type="button"
+            className="pf-btn-mini"
+            aria-expanded={partager}
+            onClick={() => setPartager((v) => !v)}
+          >
+            ↗ Partager la boutique
+          </button>
+          {onContacter && (
+            <button type="button" className="pf-btn-mini pf-mobile-seulement" onClick={onContacter}>
+              Contacter le vendeur
+            </button>
+          )}
+        </div>
+        {partager && <OptionsPartage elements={PARTAGE_BOUTIQUE} />}
+      </div>
+      <Button className="pf-pleine-largeur" onClick={() => aller("/pieces")}>
+        Voir les pièces de la boutique
+      </Button>
     </Fenetre>
   );
 }

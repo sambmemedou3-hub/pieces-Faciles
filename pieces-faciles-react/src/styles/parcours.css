@@ -1,0 +1,358 @@
+/* ===== Parcours de confiance : recherche assistée, partage, boutique publique,
+   compatibilité à confirmer, retours et notifications (maquettes v9) ===== */
+:root { --border-partage: #dedde8; }
+[data-theme="sombre"] { --border-partage: var(--border-default); }
+
+/* --- Contours de boutons repris de la maquette --- */
+/* Bouton contour violet 1,5 px (« Vérifier mon véhicule », « Voir la boutique »…) */
+.pf-btn--marque {
+  background: var(--surface-card);
+  border-color: var(--brand-ui-deep);
+  color: var(--brand-ui-deep);
+  padding: 12px;
+}
+.pf-btn--marque:hover { background: var(--brand-ui-soft); }
+
+/* Raccourci doux, sans contour (« Suggestions de recherche », « Comparer les offres »…) */
+.pf-raccourci {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--brand-ui-soft);
+  color: var(--brand-ui-deep);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-raccourci:hover { filter: brightness(0.97); }
+.pf-raccourcis { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* « Partager » : contour fin #dedde8, coins 9 px, icône 18 px */
+.pf-partager {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--border-partage);
+  border-radius: 9px;
+  background: var(--surface-card);
+  color: var(--brand-ui-deep);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-partager:hover { background: var(--brand-ui-soft); }
+.pf-partager svg { flex: none; }
+
+/* Canal de partage (WhatsApp, Facebook, E-mail, Copier le lien) : fond blanc, sans contour */
+.pf-canal {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-card);
+  color: var(--brand-ui-deep);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-canal:hover { box-shadow: inset 0 0 0 1px var(--border-partage); }
+
+/* Petit bouton pilule à contour gris 1,5 px (« ↗ Partager la boutique ») */
+.pf-btn-mini {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  height: 48px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--border-control);
+  border-radius: 40px;
+  background: var(--surface-card);
+  color: var(--brand-ui-deep);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 17px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-btn-mini:hover { background: var(--brand-ui-soft); }
+
+.pf-raccourci:focus-visible,
+.pf-partager:focus-visible,
+.pf-canal:focus-visible,
+.pf-btn-mini:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+
+/* --- Encart doux (comparatif, options de partage, catalogue public) --- */
+.pf-encart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--brand-ui-soft);
+}
+.pf-encart__titre { font-family: var(--font-ui); font-weight: 600; font-size: 17px; line-height: 23px; color: var(--brand-ui-deep); }
+.pf-encart__ligne { font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--text-primary); }
+.pf-encart__note { font-family: var(--font-ui); font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+
+/* Options de partage */
+.pf-options-partage {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  width: 100%;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--brand-ui-soft);
+}
+.pf-options-partage__titre { font-family: var(--font-ui); font-weight: 600; font-size: 16px; line-height: 21px; color: var(--brand-ui-deep); }
+.pf-options-partage__element { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.pf-options-partage__nom { font-family: var(--font-ui); font-weight: 600; font-size: 13px; line-height: 17px; color: var(--text-primary); }
+.pf-options-partage__canaux { display: flex; flex-wrap: wrap; gap: 5px; }
+.pf-options-partage__copie { font-family: var(--font-ui); font-size: 12px; line-height: 16px; color: var(--state-success); }
+
+/* Badge « Compatibilité à confirmer » / « Vérifiée » / « Non publiée » */
+.pf-badge-etat {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+.pf-badge-etat--attention { background: var(--state-warning-soft); color: var(--state-warning); }
+.pf-badge-etat--valide { background: var(--state-success-soft); color: var(--state-success); }
+.pf-badge-etat--neutre { background: var(--brand-ui-soft); color: var(--brand-ui-deep); }
+
+/* --- Fenêtre « Boutique Auto Pièces Dakar » --- */
+.pf-boutique-publique__photos { display: flex; gap: 8px; width: 100%; }
+.pf-boutique-publique__profil { width: 64px; height: 78px; flex: none; border-radius: 6px; object-fit: cover; }
+.pf-boutique-publique__couverture { flex: 1 1 auto; min-width: 0; height: 78px; border-radius: 6px; object-fit: cover; }
+.pf-boutique-publique__catalogue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--brand-ui-soft);
+}
+.pf-boutique-publique__titre { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 19px; color: var(--brand-ui-deep); }
+.pf-boutique-publique__statut { font-family: var(--font-ui); font-size: 13px; line-height: 17px; color: var(--text-secondary); }
+.pf-boutique-publique__piece {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.pf-boutique-publique__piece img { width: 36px; height: 36px; flex: none; border-radius: 6px; object-fit: cover; background: var(--surface-card); }
+.pf-boutique-publique__piece:hover span { text-decoration: underline; }
+.pf-boutique-publique__actions { display: flex; flex-wrap: wrap; gap: 4px; }
+.pf-boutique-publique__catalogue .pf-options-partage { background: var(--surface-base); }
+.pf-mobile-seulement { display: none; }
+
+/* --- Accueil : recherche assistée --- */
+.pf-recherche-assistee { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.pf-recherche-assistee__aide { font-family: var(--font-ui); font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.pf-recherche-assistee__panneau {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--brand-ui-soft);
+}
+.pf-recherche-assistee__titre { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 19px; color: var(--brand-ui-deep); }
+.pf-recherche-assistee__question { font-family: var(--font-ui); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-recherche-assistee__texte { font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--text-primary); }
+.pf-recherche-assistee__note { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-recherche-assistee__panneau .pf-raccourci { background: var(--surface-card); }
+.pf-recherche-assistee__panneau .pf-raccourci--lien {
+  background: none;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Catalogue : comparer et partager --- */
+.pf-produit-carte__actions { display: flex; align-items: center; padding: 4px 14px; }
+.pf-catalogue > .pf-encart { margin-top: var(--space-8); scroll-margin-top: 96px; }
+
+/* --- Fiche pièce : contrôle de la compatibilité --- */
+.pf-detail__actions-boutique { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+.pf-bloc .pf-btn--marque { align-self: flex-start; }
+
+/* --- Historique : notifications --- */
+.pf-notifications {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+}
+.pf-notifications__titre { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); }
+.pf-notifications__sous-titre { font-family: var(--font-ui); font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+.pf-notification {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-height: 55px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--brand-ui-soft);
+  text-align: left;
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+.pf-notification:hover { box-shadow: inset 0 0 0 1px var(--border-partage); }
+.pf-notification__titre { font-weight: 600; font-size: 13px; line-height: 18px; color: var(--brand-ui-deep); }
+.pf-notification__texte { font-size: 13px; line-height: 18px; color: var(--text-primary); }
+
+/* Détail d'une commande et demande de retour */
+.pf-retour {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--brand-ui-soft);
+}
+.pf-retour__surtitre { font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 18px; letter-spacing: 0.04em; color: var(--brand-ui-deep); }
+.pf-retour__titre { font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); }
+.pf-statut-retour { font-family: var(--font-ui); font-size: 12px; line-height: 18px; color: var(--state-warning); }
+
+/* --- Vendeur : mode de vente, table référence ↔ véhicule, boutique publique --- */
+.pf-mode-vente {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--brand-ui-soft);
+}
+.pf-mode-vente__titre { float: left; width: 100%; padding: 0; font-family: var(--font-ui); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-mode-vente__titre + * { clear: both; }
+.pf-btn--choisi-marque { background: var(--brand-ui-deep); color: var(--surface-card); }
+.pf-btn--choisi-marque:hover { background: var(--brand-ui-deep); filter: brightness(1.15); }
+.pf-mode-vente__choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-mode-vente__choix .pf-btn { width: auto; }
+.pf-mode-vente__libelle { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 19px; color: var(--brand-ui-deep); }
+.pf-mode-vente__detail { font-family: var(--font-ui); font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+
+:root { --table-ref-fond: #fff2d9; --table-ref-titre: #5c380f; }
+[data-theme="sombre"] { --table-ref-fond: var(--state-warning-soft); --table-ref-titre: var(--state-warning); }
+.pf-table-ref {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--table-ref-fond);
+}
+.pf-table-ref__titre { font-family: var(--font-ui); font-weight: 600; font-size: 16px; line-height: 22px; color: var(--table-ref-titre); }
+.pf-table-ref__etat { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-table-ref dl { display: grid; grid-template-columns: 180px 1fr; gap: 7px 12px; margin: 0; }
+.pf-table-ref dt { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 22px; color: var(--text-primary); }
+.pf-table-ref dt { font-size: 13px; }
+.pf-table-ref dd { margin: 0; font-family: var(--font-ui); font-size: 13px; line-height: 22px; color: var(--text-secondary); overflow-wrap: anywhere; }
+.pf-table-ref__note { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-table-ref .pf-champ-boutique input { background: var(--surface-input); }
+
+.pf-boutique-acces { display: flex; flex-direction: column; gap: 8px; }
+.pf-boutique-acces__stats { font-family: var(--font-ui); font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+.pf-boutique-acces__maj { font-family: var(--font-ui); font-size: 12px; line-height: 18px; color: var(--state-success); }
+
+/* Administration : décision du mécanicien, vitrine privée */
+.pf-controle-meca {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-default);
+  background: var(--surface-card);
+}
+.pf-controle-meca__titre { font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-controle-meca p:not(.pf-controle-meca__titre) { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+
+@media (max-width: 640px) {
+  .pf-mobile-seulement { display: inline-flex; }
+  .pf-raccourcis { gap: 8px; }
+  .pf-recherche-assistee__panneau .pf-raccourcis { flex-direction: column; align-items: flex-start; }
+  .pf-produit-carte__actions { padding: 4px 0; }
+  .pf-table-ref dl { grid-template-columns: 1fr; gap: 2px; }
+  .pf-table-ref dd { margin-bottom: 7px; }
+  .pf-boutique-publique__profil { width: 48px; height: 62px; }
+  .pf-boutique-publique__couverture { height: 62px; }
+  .pf-detail__actions-boutique .pf-btn--marque { flex: 0 0 auto; }
+}
+
+/* Libellés courts sur mobile (maquette App : « Suggestions », « Assistant ») */
+.pf-mobile-texte { display: none; }
+@media (max-width: 640px) {
+  .pf-bureau-texte { display: none; }
+  .pf-mobile-texte { display: inline; }
+}
+
+/* Créer ma boutique : nom et téléphone côte à côte */
+.pf-champs-duo { display: flex; gap: 16px; width: 100%; align-items: flex-start; }
+.pf-champs-duo > * { flex: 1 1 0; min-width: 0; }
+.pf-champ-boutique > label { font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-champ-boutique input[aria-invalid="true"] { border-color: var(--state-danger); }
+.pf-champ-erreur { font-family: var(--font-ui); font-size: 12px; line-height: 18px; color: var(--state-danger); }
+@media (max-width: 760px) {
+  .pf-champs-duo { flex-direction: column; }
+}
+
+/* Ajouter une annonce : seconde photo de démonstration */
+.pf-annonce-form__photos img.pf-annonce-form__photo-2 { width: 102px; height: 78px; object-fit: cover; }
+@media (max-width: 640px) {
+  .pf-annonce-form__photos img.pf-annonce-form__photo-2 { width: 100%; height: 160px; }
+}
+
+/* Encadrés pleine largeur dans les formulaires vendeur */
+.pf-mode-vente,
+.pf-table-ref,
+.pf-controle-meca { width: 100%; align-self: stretch; }

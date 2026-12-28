@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Button from "../components/Button.jsx";
 import Fenetre from "../components/Fenetre.jsx";
 import { navigate } from "../router.js";
@@ -8,6 +8,8 @@ import searchIcon from "../assets/search.svg";
 import photoDemo from "../assets/photo-plaquettes-demo.jpg";
 import chevron from "../assets/chevron.svg";
 import selectionIcon from "../assets/selection.svg";
+import { FenetreContact } from "../components/Fenetre.jsx";
+import { BoutonPartager } from "../components/Partage.jsx";
 
 const FAMILLES = [
   { id: "toutes", nom: "Toutes les pièces" },
@@ -37,6 +39,8 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
   const [zone, setZone] = useState(false);
   const [requete, setRequete] = useState("");
   const [fenetre, setFenetre] = useState(null); // null | "recherche" | "photo" | "vehicule"
+  const [partage, setPartage] = useState(null); // pièce à partager
+  const comparatif = useRef(null);
   const { boutique, apercuAcheteur } = useSession();
 
   // Seules les adresses que les vendeurs ont choisi de partager servent au filtre de zone.
@@ -85,18 +89,19 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
         </div>
       )}
       <p className="pf-fil">
-        <a href="#/">Accueil</a> / Pièces compatibles
+        <a href="#/">Accueil</a> / Résultats par véhicule
       </p>
 
       {/* Tablette : titre simple, comme la maquette « Tablette · Catalogue » */}
-      <h1 className="pf-catalogue-titre-tablette">Pièces compatibles avec votre Corolla</h1>
+      <h1 className="pf-catalogue-titre-tablette">Résultats pour votre Corolla</h1>
 
       <div className="pf-catalogue-entete pf-catalogue-entete--ligne">
         <div className="pf-catalogue-entete__texte">
           <p className="pf-surtitre">CATALOGUE · PAR VÉHICULE</p>
-          <h1 className="pf-h1">Pièces compatibles</h1>
+          <h1 className="pf-h1">Résultats par véhicule</h1>
           <p className="pf-body pf-muted">
-            Compatibilité à confirmer avec le vendeur avant toute commande.
+            Aucun lien référence ↔ véhicule validé pour le moment. Les pistes ci-dessous restent à confirmer
+            auprès du vendeur.
           </p>
         </div>
         <div className="pf-catalogue-entete__actions">
@@ -220,9 +225,24 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
 
         <section className="pf-catalogue">
           <h2 className="pf-carte-piece__nom">
-            {pieces.length} pièce{pieces.length > 1 ? "s" : ""} disponible{pieces.length > 1 ? "s" : ""}
+            {pieces.length} piste{pieces.length > 1 ? "s" : ""} à confirmer
           </h2>
-          <p className="pf-catalogue__note">Compatibilité à confirmer avec le vendeur avant toute commande.</p>
+          <div className="pf-raccourcis">
+            <button
+              type="button"
+              className="pf-raccourci"
+              onClick={() => comparatif.current?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            >
+              Comparer les offres
+            </button>
+            <button type="button" className="pf-raccourci" onClick={() => navigate("/enregistrer-vehicule")}>
+              Vérifier mon véhicule
+            </button>
+          </div>
+          <p className="pf-catalogue__note">
+            Aucun lien référence ↔ véhicule validé pour le moment. Les pistes ci-dessous restent à confirmer
+            auprès du vendeur.
+          </p>
           <div className="pf-catalogue__grille">
             {pieces.map((p) => (
               <div key={p.id} className="pf-produit-carte">
@@ -230,7 +250,7 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
                 <a href={`#/piece/${p.id}`} className="pf-carte-piece">
                   <span className="pf-badge pf-badge--success">En stock</span>
                   <h3 className="pf-carte-piece__nom">{p.nom}</h3>
-                  <p className="pf-body pf-muted">{p.vehicule}</p>
+                  <p className="pf-body pf-muted">Compatibilité à confirmer</p>
                   <p className="pf-caption pf-muted">
                     Réf. {p.ref} • {p.etat}
                   </p>
@@ -238,6 +258,9 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
                   <p className="pf-label">{p.vendeur}</p>
                   <span className="pf-btn pf-btn--secondary pf-carte-piece__cta">Voir la pièce</span>
                 </a>
+                <div className="pf-produit-carte__actions">
+                  <BoutonPartager aria-label={`Partager ${p.nom}`} onClick={() => setPartage(p)} />
+                </div>
               </div>
             ))}
             {pieces.length === 0 && (
@@ -248,8 +271,35 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
               </p>
             )}
           </div>
+          {pieces.length > 0 && (
+            <div className="pf-encart" ref={comparatif} id="comparer-les-pieces">
+              <h3 className="pf-encart__titre">Comparer les pièces disponibles</h3>
+              {pieces.map((p) => (
+                <p key={p.id} className="pf-encart__ligne">
+                  {p.nomCourt || p.nom} · {p.prix} · Compatibilité à confirmer
+                </p>
+              ))}
+              <p className="pf-encart__note">
+                Ces pièces répondent à des besoins différents. Vérifiez la référence exacte avant de contacter le
+                vendeur.
+              </p>
+            </div>
+          )}
         </section>
       </div>
+
+      <FenetreContact
+        ouvert={partage !== null}
+        onFermer={() => setPartage(null)}
+        partage={partage ? [{ titre: partage.nom, chemin: `/piece/${partage.id}` }] : null}
+        action={
+          partage && (
+            <Button className="pf-pleine-largeur" onClick={() => navigate(`/commander/${partage.id}`)}>
+              Préparer une demande
+            </Button>
+          )
+        }
+      />
     </main>
   );
 }

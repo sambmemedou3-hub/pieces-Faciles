@@ -21,6 +21,7 @@ export default function TableauCommandes({ lignes, colonnes, densite = "compte",
             <div className="pf-tableau__cellule pf-tableau__ref" role="cell">
               <span className="pf-tableau__id">{l.id}</span>
               <span className="pf-tableau__piece">{l.piece}</span>
+              {l.note && <span className="pf-statut-retour">{l.note}</span>}
             </div>
             <div className="pf-tableau__cellule pf-tableau__date" role="cell" data-label={colonnes[1]}>
               {densite === "compte" ? (

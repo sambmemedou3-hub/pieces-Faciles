@@ -7,10 +7,11 @@ const CHAMPS = [
   { id: "marque", label: "Marque", exemple: "Toyota" },
   { id: "modele", label: "Modèle", exemple: "Corolla" },
   { id: "annee", label: "Année", exemple: "2016", type: "number" },
+  { id: "motorisation", label: "Motorisation", exemple: "1.6 L · Essence" },
 ];
 
 export default function EnregistrerVehicule() {
-  const [valeurs, setValeurs] = useState({ marque: "", modele: "", annee: "" });
+  const [valeurs, setValeurs] = useState({ marque: "", modele: "", annee: "", motorisation: "" });
 
   const enregistrer = (e) => {
     e.preventDefault();

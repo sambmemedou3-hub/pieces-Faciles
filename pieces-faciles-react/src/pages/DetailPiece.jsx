@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Button from "../components/Button.jsx";
-import { FenetreContact } from "../components/Fenetre.jsx";
+import { FenetreBoutique, FenetreContact } from "../components/Fenetre.jsx";
+import { BoutonPartager } from "../components/Partage.jsx";
 import Visionneuse360 from "../components/Visionneuse360.jsx";
 import Visionneuse3D from "../components/Visionneuse3D.jsx";
 
@@ -8,10 +9,12 @@ import Visionneuse3D from "../components/Visionneuse3D.jsx";
 const AVEC_3D = ["plaquettes", "filtre-huile"];
 import { PIECES, VENDEUR } from "../data/catalogue.js";
 import { navigate } from "../router.js";
+import { majSession } from "../session.js";
 
 export default function DetailPiece({ id }) {
   const piece = PIECES[id] || PIECES.plaquettes;
   const [contact, setContact] = useState(false);
+  const [boutique, setBoutique] = useState(false);
   const [vue360, setVue360] = useState(false);
   const [vue3d, setVue3d] = useState(false);
   const en3D = AVEC_3D.includes(piece.id);
@@ -45,15 +48,29 @@ export default function DetailPiece({ id }) {
           </div>
 
           <div className="pf-bloc">
-            <h2 className="pf-carte-piece__nom">Vérifiez la compatibilité</h2>
-            <p className="pf-body">{piece.vehicule}</p>
-            <p className="pf-body pf-muted">
-              Réf. {piece.ref} • {piece.etat}
+            <h2 className="pf-carte-piece__nom">Contrôle de la compatibilité</h2>
+            <span className="pf-badge-etat pf-badge-etat--attention">Compatibilité à confirmer</span>
+            <p className="pf-body pf-detail__declare">
+              Véhicule déclaré par le vendeur : {piece.vehicule.replace(/ • /g, " · ")}. Motorisation et numéro OE à
+              confirmer.
             </p>
+            <p className="pf-body pf-muted pf-detail__declare">Référence de la pièce : {piece.ref}</p>
             <p className="pf-body pf-muted">
-              Vérifiez la référence de votre ancienne pièce avec le vendeur. Les
-              photos présentent la pièce de démonstration.
+              Avant de commander, faites confirmer la référence et la disponibilité par le vendeur. Si la pièce
+              reçue ne convient pas, vous pouvez demander un retour depuis vos commandes.
             </p>
+            <Button variant="marque" onClick={() => navigate("/enregistrer-vehicule")}>
+              Vérifier mon véhicule
+            </Button>
+            <Button
+              variant="marque"
+              onClick={() => {
+                majSession({ commandeOuverte: "PF-0238" });
+                navigate("/historique");
+              }}
+            >
+              Ouvrir mes commandes
+            </Button>
           </div>
         </div>
 
@@ -80,12 +97,19 @@ export default function DetailPiece({ id }) {
             <span className="pf-badge pf-badge--brand">Vérifié</span>
           </div>
 
+          <div className="pf-detail__actions-boutique">
+            <Button variant="marque" aria-haspopup="dialog" onClick={() => setBoutique(true)}>
+              Voir la boutique
+            </Button>
+            <BoutonPartager onClick={() => setContact(true)} />
+          </div>
+
           <div className="pf-detail__contact">
             <Button
               variant="secondary"
               className="pf-pleine-largeur"
               aria-haspopup="dialog"
-              onClick={() => setContact(true)}
+              onClick={() => setBoutique(true)}
             >
               Voir le numéro
             </Button>
@@ -121,11 +145,20 @@ export default function DetailPiece({ id }) {
         ouvert={contact}
         compacte={false}
         onFermer={() => setContact(false)}
+        partage={[{ titre: piece.nom, chemin: `/piece/${piece.id}` }]}
         action={
           <Button className="pf-pleine-largeur" onClick={() => navigate(`/commander/${piece.id}`)}>
             Préparer une demande
           </Button>
         }
+      />
+      <FenetreBoutique
+        ouvert={boutique}
+        onFermer={() => setBoutique(false)}
+        onContacter={() => {
+          setBoutique(false);
+          setContact(true);
+        }}
       />
     </main>
   );
