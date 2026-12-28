@@ -1,0 +1,194 @@
+/* Dimbali · Assistant IA — maquettes web (464 px) et mobile (382 px) */
+.pf-dimbali {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none;
+  font-family: var(--font-ui);
+}
+.pf-dimbali > * { pointer-events: auto; }
+
+/* Bouton flottant : rond 64 px, fond marque, liseré blanc 2 px */
+.pf-dimbali__ouvrir {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  border: 2px solid var(--surface-base);
+  background: var(--action-ui-fill);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 6px 18px rgba(23, 23, 36, 0.18);
+}
+.pf-dimbali__ouvrir img { width: 29px; height: 29px; display: block; }
+.pf-dimbali__ouvrir:focus-visible,
+.pf-dimbali__btn:focus-visible,
+.pf-dimbali__croix:focus-visible,
+.pf-dimbali__ecouter:focus-visible,
+.pf-dimbali__champ:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Invitation (accueil) : à gauche du bouton, alignée en bas */
+.pf-dimbali__invitation {
+  position: absolute;
+  right: 76px;
+  bottom: 0;
+  width: 348px;
+  box-sizing: border-box;
+  background: var(--surface-base);
+  border: 1px solid var(--action-ui-fill);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: 0 6px 18px rgba(23, 23, 36, 0.12);
+}
+.pf-dimbali__accueil { display: flex; gap: 8px; align-items: flex-start; }
+.pf-dimbali__pastille {
+  flex: 0 0 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--brand-ui-soft);
+  display: grid;
+  place-items: center;
+}
+.pf-dimbali__pastille img { width: 21px; height: 21px; display: block; }
+.pf-dimbali__bienvenue { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 19px; color: var(--text-primary); }
+.pf-dimbali__bienvenue p { margin: 0; }
+.pf-dimbali__bienvenue-titre { font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__croix {
+  flex: 0 0 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: 600 24px/29px var(--font-ui);
+  color: var(--action-ui-fill);
+}
+.pf-dimbali__pointe { position: absolute; right: -9px; bottom: 19px; width: 9px; height: 16px; }
+
+/* Panneau */
+.pf-dimbali__panneau {
+  width: 464px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--surface-base);
+  border: 1px solid var(--border-control);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 12px 32px rgba(23, 23, 36, 0.18);
+  color: var(--text-primary);
+}
+.pf-dimbali__panneau p { margin: 0; }
+.pf-dimbali__entete { display: flex; align-items: center; gap: 8px; }
+.pf-dimbali__identite { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-dimbali__entete > .pf-dimbali__nom { flex: 1 1 0; min-width: 0; }
+.pf-dimbali__nom { font: 700 22px/28px var(--font-display); color: var(--text-primary); }
+.pf-dimbali__petit { font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+.pf-dimbali__etiquette { font-size: 12px; line-height: 17px; font-weight: 600; color: var(--text-secondary); }
+.pf-dimbali__intro { font-size: 14px; line-height: 19px; color: var(--text-secondary); }
+
+/* Boutons : contour marque 1.5 px, pilule 44 px */
+.pf-dimbali__btn {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--brand-primary);
+  background: var(--surface-base);
+  color: var(--brand-primary);
+  font: 600 14px/20px var(--font-ui);
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+}
+.pf-dimbali__btn:hover { background: var(--brand-ui-soft); }
+.pf-dimbali__btn--plein { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--text-inverse); }
+.pf-dimbali__btn--plein:hover { background: var(--action-ui-fill); }
+.pf-dimbali__btn--neutre { border-color: var(--border-control); color: var(--action-ui-fill); }
+.pf-dimbali__btn--fermer { width: auto; flex: 0 0 auto; min-width: 52px; padding-inline: 16px; }
+.pf-dimbali__btn--titre { font-family: var(--font-display); }
+.pf-dimbali__btn--micro { width: auto; flex: 0 0 auto; min-width: 69px; border-color: var(--action-ui-fill); color: var(--action-ui-fill); }
+.pf-dimbali__btn--micro[aria-pressed="true"] { background: var(--brand-ui-soft); }
+
+.pf-dimbali__duo { display: flex; gap: 8px; }
+.pf-dimbali__duo > .pf-dimbali__btn { flex: 1 1 0; min-width: 0; }
+.pf-dimbali__suggestions { display: flex; flex-direction: column; gap: 6px; }
+
+.pf-dimbali__contexte { border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 19px; display: flex; flex-direction: column; gap: 3px; }
+.pf-dimbali__contexte-titre { font-weight: 600; color: var(--action-ui-fill); }
+
+.pf-dimbali__reponse {
+  background: var(--brand-ui-soft);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 14px;
+  line-height: 19px;
+}
+.pf-dimbali__reponse-titre { font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__reponse .pf-dimbali__btn { margin-top: 4px; }
+.pf-dimbali__ecouter {
+  min-height: 44px;
+  padding: 12px 2px;
+  border: 0;
+  background: none;
+  border-radius: var(--radius-pill);
+  font: 600 14px/20px var(--font-ui);
+  color: var(--action-ui-fill);
+  cursor: pointer;
+}
+.pf-dimbali__ecouter:hover { text-decoration: underline; }
+
+.pf-dimbali__saisie { display: flex; gap: 8px; }
+.pf-dimbali__champ {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 12px 12px 12px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--action-ui-fill);
+  background: var(--brand-ui-soft);
+  color: var(--text-primary);
+  font: 400 14px/20px var(--font-ui);
+}
+.pf-dimbali__champ::placeholder { color: var(--action-ui-fill); opacity: 1; }
+
+.pf-dimbali__resume { background: var(--brand-ui-soft); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 19px; }
+.pf-dimbali__resume-titre { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__succes { font-size: 13px; line-height: 18px; color: var(--state-success); }
+.pf-dimbali__panneau:has(.pf-dimbali__resume) { gap: 12px; }
+
+/* Mobile : bouton 54 px au-dessus de la barre d'onglets, panneau pleine largeur */
+@media (max-width: 640px) {
+  .pf-dimbali { right: 16px; bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .pf-dimbali__ouvrir { width: 54px; height: 54px; border-radius: 27px; }
+  .pf-dimbali__invitation { right: 66px; width: min(278px, calc(100vw - 98px)); }
+  .pf-dimbali__panneau { width: calc(100vw - 32px); max-height: calc(100dvh - 170px); }
+}
+@media (max-width: 380px) {
+  .pf-dimbali__duo { flex-wrap: wrap; }
+  .pf-dimbali__duo > .pf-dimbali__btn { flex-basis: 100%; }
+}
+@media print { .pf-dimbali { display: none; } }

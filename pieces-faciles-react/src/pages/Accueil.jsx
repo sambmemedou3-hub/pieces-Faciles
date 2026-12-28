@@ -10,6 +10,7 @@ import photoDemo from "../assets/photo-plaquettes-demo.jpg";
 import appareilPhoto from "../assets/appareil-photo.svg";
 import Fenetre from "../components/Fenetre.jsx";
 import BarreLangue from "../components/BarreLangue.jsx";
+import { ouvrirDimbali } from "../components/Dimbali.jsx";
 
 export default function Accueil({ section }) {
   const sections = {
@@ -145,15 +146,8 @@ export default function Accueil({ section }) {
                 <span className="pf-bureau-texte">Suggestions de recherche</span>
                 <span className="pf-mobile-texte">Suggestions</span>
               </button>
-              <button
-                type="button"
-                className="pf-raccourci"
-                aria-expanded={aide === "assistant"}
-                aria-controls="pf-aide-recherche"
-                onClick={() => basculerAide("assistant")}
-              >
-                <span className="pf-bureau-texte">Assistant pièces</span>
-                <span className="pf-mobile-texte">Assistant</span>
+              <button type="button" className="pf-raccourci" onClick={ouvrirDimbali}>
+                Dimbali
               </button>
               <button type="button" className="pf-raccourci" onClick={() => navigate("/historique")}>
                 Notifications
@@ -186,28 +180,6 @@ export default function Accueil({ section }) {
               </div>
             )}
 
-            {aide === "assistant" && (
-              <div className="pf-recherche-assistee__panneau" id="pf-aide-recherche" role="group" aria-label="Assistant pièces">
-                <p className="pf-recherche-assistee__question">Quelle pièce cherchez-vous ?</p>
-                <p className="pf-recherche-assistee__texte">
-                  Exemple : « Je cherche des plaquettes de frein pour une Toyota Corolla. »
-                </p>
-                <p className="pf-recherche-assistee__note">
-                  Pour vérifier la compatibilité, précisez le modèle, l’année et la motorisation.
-                </p>
-                <div className="pf-raccourcis">
-                  <button type="button" className="pf-raccourci" onClick={() => navigate("/enregistrer-vehicule")}>
-                    Préciser mon véhicule
-                  </button>
-                  <button type="button" className="pf-raccourci" onClick={() => navigate("/pieces")}>
-                    Voir les pièces proposées
-                  </button>
-                </div>
-                <button type="button" className="pf-raccourci pf-raccourci--lien" onClick={() => setAide(null)}>
-                  Fermer l’assistant
-                </button>
-              </div>
-            )}
           </div>
 
           <div className="pf-correspondances">

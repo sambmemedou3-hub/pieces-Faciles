@@ -24,6 +24,7 @@ import DetailDemande from "./pages/DetailDemande.jsx";
 import ConnexionTelephone from "./pages/ConnexionTelephone.jsx";
 import AideWolof from "./pages/AideWolof.jsx";
 import Admin, { AdminAcces } from "./pages/Admin.jsx";
+import Dimbali from "./components/Dimbali.jsx";
 
 export default function App() {
   const path = useRoute();
@@ -85,6 +86,7 @@ export default function App() {
       {page}
       <Footer onNavigate={allerSection} wolof={racine === "aide-wolof"} />
       <NavMobile racine={racine} wolof={racine === "aide-wolof"} />
+      <Dimbali racine={racine} param={param} />
     </div>
   );
 }
