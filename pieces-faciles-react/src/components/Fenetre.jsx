@@ -17,6 +17,7 @@ import photoBoutique from "../assets/rencontre-boutique.jpg";
  *   large     : fenêtre de 1000 px (tableaux)
  *   surtitre  : petite mention au-dessus du titre (ex. « SUPER ADMIN »)
  *   avantTitre: contenu placé avant le titre (ex. photos de couverture d'une boutique)
+ *   libelleFermer : texte du bouton de fermeture (ex. « Tëj » en wolof)
  */
 export default function Fenetre({
   ouvert,
@@ -30,6 +31,8 @@ export default function Fenetre({
   large = false,
   surtitre,
   avantTitre,
+  libelleFermer = "Fermer",
+  classeFermer = "",
   children,
 }) {
   const dialogue = useRef(null);
@@ -80,8 +83,12 @@ export default function Fenetre({
           </h2>
           {children}
           {avecFermer && (
-            <Button variant={fermerPrincipal ? "primary" : "secondary"} className="pf-pleine-largeur" onClick={onFermer}>
-              Fermer
+            <Button
+              variant={fermerPrincipal ? "primary" : "secondary"}
+              className={`pf-pleine-largeur ${classeFermer}`.trim()}
+              onClick={onFermer}
+            >
+              {libelleFermer}
             </Button>
           )}
         </div>

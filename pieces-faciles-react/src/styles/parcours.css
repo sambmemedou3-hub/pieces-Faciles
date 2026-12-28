@@ -356,3 +356,6 @@
 .pf-mode-vente,
 .pf-table-ref,
 .pf-controle-meca { width: 100%; align-self: stretch; }
+
+/* « Tëj » sur mobile : contour gris clair 1,5 px (maquette Mobile · Xibaar) */
+.pf-btn--secondary.pf-btn--contour-doux { border-color: var(--border-default); }

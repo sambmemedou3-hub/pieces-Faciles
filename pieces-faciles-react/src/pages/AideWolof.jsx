@@ -6,25 +6,9 @@ import { majSession } from "../session.js";
 import ecouter from "../assets/ecouter.svg";
 import microphone from "../assets/microphone.svg";
 
-// Fenêtres d'information de démonstration (textes de la maquette)
-const INFOS = {
-  ecran: {
-    titre: "Lecture de l’écran · Démo",
-    texte: "Aucun son n’est joué dans cette démonstration. Le texte de l’écran reste affiché en wolof.",
-  },
-  reponse: {
-    titre: "Écoute de la réponse · Démo",
-    texte: "Aucun son n’est joué dans cette démonstration. La réponse reste affichée en wolof.",
-  },
-  envoi: {
-    titre: "Exemple de réponse",
-    texte: "Pour des plaquettes de Corolla, ouvrez la catégorie Freinage, puis confirmez la référence avec le vendeur. Aucun message n’a été envoyé.",
-  },
-  voix: {
-    titre: "Transcription · Démo",
-    texte: "Le micro n’est pas activé. Exemple de transcription : « Je cherche des plaquettes de frein pour une Toyota Corolla. »",
-  },
-};
+// Fenêtre « Xibaar » de la maquette (Web et Mobile · Ndimbal ci wolof · Xibaar) :
+// ouverte par Déglul xët wi, Déglul tontu bi, Yónnee et Waxal.
+const XIBAAR = { titre: "Xibaar", texte: "Mën nga wéy ci sa gëstu." };
 
 // Vrai sur mobile (≤ 640 px) : certains textes de la maquette diffèrent entre web et mobile
 function useMobile() {
@@ -66,7 +50,6 @@ export default function AideWolof() {
     else navigate("/");
   };
 
-  const contenu = INFOS[info];
 
   return (
     <main className="pf-wolof" lang="wo">
@@ -186,8 +169,16 @@ export default function AideWolof() {
         <p className="pf-caption pf-muted">Jàngaatal sa bataaxal bala ngay yónnee.</p>
       </section>
 
-      <Fenetre ouvert={!!contenu} compacte ton="marque" titre={contenu?.titre || "Information"} onFermer={() => setInfo(null)}>
-        <p className="pf-body pf-muted">{contenu?.texte}</p>
+      <Fenetre
+        ouvert={info !== null}
+        compacte
+        ton={mobile ? "" : "marque"}
+        titre={XIBAAR.titre}
+        libelleFermer="Tëj"
+        classeFermer={mobile ? "pf-btn--contour-doux" : ""}
+        onFermer={() => setInfo(null)}
+      >
+        <p className="pf-body pf-muted">{XIBAAR.texte}</p>
       </Fenetre>
     </main>
   );
