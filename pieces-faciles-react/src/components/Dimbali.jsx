@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { navigate } from "../router.js";
 import iconeBlanche from "../assets/dimbali-blanc.svg";
 import iconeMarque from "../assets/dimbali-marque.svg";
 import pointe from "../assets/dimbali-pointe.svg";
@@ -21,12 +20,23 @@ const TEXTES = {
     question: "Écrire votre question…",
     micro: "Micro",
     microAide: "Appuyez pour parler. Votre voix n'est pas enregistrée.",
+    choix: {
+      titre: "Choisissez un véhicule de démonstration",
+      texte: "Touchez un véhicule pour le confirmer et reprendre votre demande.",
+      vehicules: ["Utiliser la Toyota Corolla 2016", "Utiliser le Jeep Wrangler"],
+      annuler: "Annuler",
+    },
+    confirme: {
+      etiquette: "Véhicule sélectionné",
+      texte: "Votre demande est toujours ouverte. Compatibilité à confirmer.",
+      changer: "Changer de véhicule",
+    },
     microActif: "Micro de démonstration : écrivez votre question dans le champ.",
     humain: "Parler à un humain",
     limites: "Je ne fais ni diagnostic, ni commande, ni paiement.",
     ecouter: "Écouter la réponse",
     lecture: "Lecture par la voix de votre appareil.",
-    lectureIndispo: "La lecture à voix haute n’est pas disponible sur cet appareil.",
+    lectureIndispo: "Audio non disponible dans cet aperçu.",
     contexteTitre: "Compatibilité à confirmer",
     contexte: ["Référence de la pièce : 04465-0D150", "Véhicule : non indiqué sur la fiche."],
     reponses: {
@@ -37,7 +47,7 @@ const TEXTES = {
       },
       unknown: {
         titre: "→ Je ne sais pas encore",
-        texte: "Sans référence, je ne peux pas confirmer la compatibilité. Je peux vous mettre en relation avec un vendeur ou un mécanicien partenaire.",
+        texte: "Sans référence, choisissez votre véhicule pour affiner la recherche. Vous reprendrez ensuite votre demande ici.",
         action: "Choisir mon véhicule",
       },
       glossary: {
@@ -62,12 +72,23 @@ const TEXTES = {
     question: "Bindal sa laaj…",
     micro: "Waxal",
     microAide: "Bësal ngir wax. Duñu denc sa baat.",
+    choix: {
+      titre: "Tànnal benn oto ci misaal bii",
+      texte: "Bësal ci oto bi nga tànn, te dellu ci sa laaj.",
+      vehicules: ["Tànn Toyota Corolla 2016", "Tànn Jeep Wrangler"],
+      annuler: "Neenal",
+    },
+    confirme: {
+      etiquette: "Oto bi nga tànn",
+      texte: "Sa laaj ubbeeku na ba tey. War nañu wóor ne pjes bi dëppoo na.",
+      changer: "Soppi oto bi",
+    },
     microActif: "Micro bu misaal la : bindal sa laaj ci biir.",
     humain: "Wax ak nit",
     limites: "Du ma saytu sa oto, du ma jënd walla fey ci sa tur.",
     ecouter: "Déglul tontu bi",
     lecture: "Baatu sa téléphone moo koy jàng.",
-    lectureIndispo: "Jàng ak baat amul ci bii téléphone.",
+    lectureIndispo: "Amul audio ci misaal bii.",
     contexteTitre: "War nañu wóor ne dëppoo na",
     contexte: ["Referaas : 04465-0D150", "Oto bi : kenn waxu ko ci fiche bi."],
     reponses: {
@@ -78,7 +99,7 @@ const TEXTES = {
       },
       unknown: {
         titre: "→ Xawma ko léegi",
-        texte: "Su ma amul referaas bi, manuma wax ne dëppoo na. Man naa la jokkoo ak jaaykat walla mekaniseŋ.",
+        texte: "Soo xamul referaas bi, tànnal sa oto ngir wut pjes bi. Su ko defee, dinga dellusi ci sa laaj fii.",
         action: "Tànnal sa oto",
       },
       glossary: {
@@ -102,6 +123,14 @@ export function ouvrirDimbali() {
 /** Pages où les maquettes placent le bouton flottant. */
 const PAGES = ["", "pieces", "piece", "vehicule", "enregistrer-vehicule", "vehicule-enregistre"];
 const CLE_INVITATION = "pf-dimbali-invitation-fermee";
+const VEHICULES_DEMO = ["Toyota Corolla 2016", "Jeep Wrangler"];
+
+/** Voix de l'appareil pour la langue du panneau (wolof : « wo », sinon aucune). */
+function voixPour(langue) {
+  const voix = window.speechSynthesis?.getVoices?.() || [];
+  const code = langue === "Wolof" ? "wo" : "fr";
+  return voix.find((v) => v.lang?.toLowerCase().replace("_", "-").startsWith(code)) || null;
+}
 
 /** Réponse écrite à l'avance selon les mots de la question (démonstration). */
 function reponsePour(question) {
@@ -120,6 +149,7 @@ export default function Dimbali({ racine, param }) {
   const [lecture, setLecture] = useState(null); // null | ok | indispo
   const [micro, setMicro] = useState(false);
   const [relais, setRelais] = useState(false);
+  const [vehiculeDemo, setVehiculeDemo] = useState(null); // null | "choix" | nom du véhicule
   const [invitation, setInvitation] = useState(() => {
     try {
       return sessionStorage.getItem(CLE_INVITATION) !== "1";
@@ -177,19 +207,28 @@ export default function Dimbali({ racine, param }) {
 
   const repondre = (cle) => {
     setReponse(cle);
+    setVehiculeDemo(null);
     setLecture(null);
     setMicro(false);
   };
 
   const ecouter = () => {
     const synthese = typeof window !== "undefined" && window.speechSynthesis;
-    if (!synthese || typeof SpeechSynthesisUtterance === "undefined") {
+    // Pas de voix pour la langue choisie (souvent le cas du wolof) : message de la maquette,
+    // plutôt qu'une lecture du wolof avec une voix française.
+    const voix = synthese && typeof SpeechSynthesisUtterance !== "undefined" ? voixPour(langue) : null;
+    if (!voix) {
       setLecture("indispo");
       return;
     }
+    const morceaux = [r.titre?.replace(/^[?→i✓]\s*/, "")];
+    if (reponse === "unknown" && vehiculeDemo === "choix") morceaux.push(t.choix.titre, t.choix.texte);
+    else if (reponse === "unknown" && vehiculeDemo) morceaux.push(t.confirme.etiquette, vehiculeDemo, t.confirme.texte);
+    else morceaux.push(r.texte);
     synthese.cancel();
-    const u = new SpeechSynthesisUtterance([r.titre?.replace(/^[?→i✓]\s*/, ""), r.texte].filter(Boolean).join(". "));
-    u.lang = langue === "Wolof" ? "wo-SN" : "fr-FR";
+    const u = new SpeechSynthesisUtterance(morceaux.filter(Boolean).join(". "));
+    u.voice = voix;
+    u.lang = voix.lang;
     synthese.speak(u);
     setLecture("ok");
   };
@@ -258,15 +297,39 @@ export default function Dimbali({ racine, param }) {
 
               <div className="pf-dimbali__reponse" aria-live="polite">
                 {r.titre && <p className="pf-dimbali__reponse-titre">{r.titre}</p>}
-                <p className="pf-dimbali__reponse-texte">{r.texte}</p>
-                {r.action && (
+                {reponse === "unknown" && vehiculeDemo === "choix" ? (
+                  <div className="pf-dimbali__choix">
+                    <p className="pf-dimbali__reponse-titre">{t.choix.titre}</p>
+                    <p className="pf-dimbali__reponse-texte">{t.choix.texte}</p>
+                    {t.choix.vehicules.map((libelle, i) => (
+                      <button key={libelle} type="button" className="pf-dimbali__btn" onClick={() => { setVehiculeDemo(VEHICULES_DEMO[i]); setLecture(null); }}>
+                        {libelle}
+                      </button>
+                    ))}
+                    <button type="button" className="pf-dimbali__btn pf-dimbali__btn--sans-contour" onClick={() => setVehiculeDemo(null)}>
+                      {t.choix.annuler}
+                    </button>
+                  </div>
+                ) : reponse === "unknown" && vehiculeDemo ? (
+                  <div className="pf-dimbali__confirme">
+                    <p className="pf-dimbali__confirme-etiquette">{t.confirme.etiquette}</p>
+                    <p className="pf-dimbali__confirme-nom">{vehiculeDemo}</p>
+                    <p className="pf-dimbali__confirme-texte">{t.confirme.texte}</p>
+                    <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => setVehiculeDemo("choix")}>
+                      {t.confirme.changer}
+                    </button>
+                  </div>
+                ) : (
+                  <p className="pf-dimbali__reponse-texte">{r.texte}</p>
+                )}
+                {r.action && !(reponse === "unknown" && vehiculeDemo) && (
                   <button
                     type="button"
                     className="pf-dimbali__btn"
                     onClick={() => {
                       if (reponse === "unknown") {
-                        fermer();
-                        navigate("/enregistrer-vehicule");
+                        setVehiculeDemo("choix");
+                        setLecture(null);
                       } else repondre("valid");
                     }}
                   >
@@ -340,7 +403,7 @@ export default function Dimbali({ racine, param }) {
               <div className="pf-dimbali__resume">
                 <p className="pf-dimbali__resume-titre">Résumé de la demande</p>
                 <p>
-                  Véhicule : à préciser
+                  Véhicule : {reponse === "unknown" && vehiculeDemo && vehiculeDemo !== "choix" ? vehiculeDemo : "à préciser"}
                   <br />
                   Référence : {contexte ? "04465-0D150" : "non renseignée"}
                   <br />

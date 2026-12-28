@@ -64,7 +64,7 @@
 .pf-dimbali__pastille img { width: 21px; height: 21px; display: block; }
 .pf-dimbali__bienvenue { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 19px; color: var(--text-primary); }
 .pf-dimbali__bienvenue p { margin: 0; }
-.pf-dimbali__bienvenue-titre { font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__bienvenue-titre { font-weight: 600; color: var(--brand-primary); }
 .pf-dimbali__croix {
   flex: 0 0 44px;
   height: 44px;
@@ -74,7 +74,7 @@
   background: none;
   cursor: pointer;
   font: 600 24px/29px var(--font-ui);
-  color: var(--action-ui-fill);
+  color: var(--brand-primary);
 }
 .pf-dimbali__pointe { position: absolute; right: -9px; bottom: 19px; width: 9px; height: 16px; }
 
@@ -122,10 +122,10 @@
 .pf-dimbali__btn:hover { background: var(--brand-ui-soft); }
 .pf-dimbali__btn--plein { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--text-inverse); }
 .pf-dimbali__btn--plein:hover { background: var(--action-ui-fill); }
-.pf-dimbali__btn--neutre { border-color: var(--border-control); color: var(--action-ui-fill); }
+.pf-dimbali__btn--neutre { border-color: var(--border-control); color: var(--brand-primary); }
 .pf-dimbali__btn--fermer { width: auto; flex: 0 0 auto; min-width: 52px; padding-inline: 16px; }
 .pf-dimbali__btn--titre { font-family: var(--font-display); }
-.pf-dimbali__btn--micro { width: auto; flex: 0 0 auto; min-width: 69px; border-color: var(--action-ui-fill); color: var(--action-ui-fill); }
+.pf-dimbali__btn--micro { width: auto; flex: 0 0 auto; min-width: 69px; border-color: var(--brand-primary); color: var(--brand-primary); }
 .pf-dimbali__btn--micro[aria-pressed="true"] { background: var(--brand-ui-soft); }
 
 .pf-dimbali__duo { display: flex; gap: 8px; }
@@ -133,7 +133,7 @@
 .pf-dimbali__suggestions { display: flex; flex-direction: column; gap: 6px; }
 
 .pf-dimbali__contexte { border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 19px; display: flex; flex-direction: column; gap: 3px; }
-.pf-dimbali__contexte-titre { font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__contexte-titre { font-weight: 600; color: var(--brand-primary); }
 
 .pf-dimbali__reponse {
   background: var(--brand-ui-soft);
@@ -146,7 +146,7 @@
   font-size: 14px;
   line-height: 19px;
 }
-.pf-dimbali__reponse-titre { font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__reponse-titre { font-weight: 600; color: var(--brand-primary); }
 .pf-dimbali__reponse .pf-dimbali__btn { margin-top: 4px; }
 .pf-dimbali__ecouter {
   min-height: 44px;
@@ -155,7 +155,7 @@
   background: none;
   border-radius: var(--radius-pill);
   font: 600 14px/20px var(--font-ui);
-  color: var(--action-ui-fill);
+  color: var(--brand-primary);
   cursor: pointer;
 }
 .pf-dimbali__ecouter:hover { text-decoration: underline; }
@@ -168,15 +168,15 @@
   box-sizing: border-box;
   padding: 12px 12px 12px 14px;
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--action-ui-fill);
+  border: 1.5px solid var(--brand-primary);
   background: var(--brand-ui-soft);
   color: var(--text-primary);
   font: 400 14px/20px var(--font-ui);
 }
-.pf-dimbali__champ::placeholder { color: var(--action-ui-fill); opacity: 1; }
+.pf-dimbali__champ::placeholder { color: var(--brand-primary); opacity: 1; }
 
 .pf-dimbali__resume { background: var(--brand-ui-soft); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 19px; }
-.pf-dimbali__resume-titre { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--action-ui-fill); }
+.pf-dimbali__resume-titre { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--brand-primary); }
 .pf-dimbali__succes { font-size: 13px; line-height: 18px; color: var(--state-success); }
 .pf-dimbali__panneau:has(.pf-dimbali__resume) { gap: 12px; }
 
@@ -192,3 +192,31 @@
   .pf-dimbali__duo > .pf-dimbali__btn { flex-basis: 100%; }
 }
 @media print { .pf-dimbali { display: none; } }
+
+/* Réponse « Je ne sais pas encore » : choix du véhicule de démonstration, puis demande reprise */
+.pf-dimbali__choix { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.pf-dimbali__btn--sans-contour { border-color: transparent; background: none; }
+.pf-dimbali__btn--sans-contour:hover { background: none; text-decoration: underline; }
+.pf-dimbali__confirme { width: 100%; box-sizing: border-box; background: var(--surface-base); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+.pf-dimbali__confirme-etiquette { font-size: 12px; line-height: 17px; font-weight: 600; color: var(--brand-primary); }
+.pf-dimbali__confirme-nom { font-size: 14px; line-height: 19px; font-weight: 600; color: var(--brand-primary); }
+.pf-dimbali__confirme-texte { font-size: 13px; line-height: 18px; color: var(--text-primary); }
+
+/* Mode sombre : textes et contours en violet clair, pointe et icône lisibles sur fond sombre */
+[data-theme="sombre"] .pf-dimbali__invitation { border-color: var(--brand-primary); }
+[data-theme="sombre"] .pf-dimbali__pastille img { filter: brightness(0) invert(1); opacity: 0.9; }
+[data-theme="sombre"] .pf-dimbali__pointe { visibility: hidden; }
+[data-theme="sombre"] .pf-dimbali__invitation::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: 20px;
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 8px solid var(--brand-primary);
+}
+[data-theme="sombre"] .pf-dimbali__ouvrir { border-color: var(--brand-primary); }
+[data-theme="sombre"] .pf-dimbali__panneau { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
+[data-theme="sombre"] .pf-dimbali__confirme { background: var(--surface-card); }
