@@ -327,18 +327,24 @@ export function monterScene(canvas, pieceId, { sombre = false, mouvementReduit =
   let image = 0;
   let enMouvement = false;
   let premiere = true;
+  // Une seule image programmée à la fois : pendant le rendu, l'événement « change »
+  // émis par controles.update() ne doit pas en programmer une seconde (sinon le
+  // nombre de rendus double à chaque image et la page se fige).
+  let dansLeRendu = false;
+  const demander = () => {
+    if (!image && !dansLeRendu) image = requestAnimationFrame(dessiner);
+  };
   const dessiner = () => {
     image = 0;
     if (premiere) {
       renderer.shadowMap.needsUpdate = true; // ombre portée calculée une fois : le décor ne bouge pas
       premiere = false;
     }
+    dansLeRendu = true;
     const change = controles.update();
+    dansLeRendu = false;
     renderer.render(scene, camera);
-    if (change || controles.autoRotate || enMouvement) image = requestAnimationFrame(dessiner);
-  };
-  const demander = () => {
-    if (!image) image = requestAnimationFrame(dessiner);
+    if (change || controles.autoRotate || enMouvement) demander();
   };
   controles.addEventListener("start", () => {
     enMouvement = true;
