@@ -25,6 +25,7 @@ import ConnexionTelephone from "./pages/ConnexionTelephone.jsx";
 import AideWolof from "./pages/AideWolof.jsx";
 import Admin, { AdminAcces } from "./pages/Admin.jsx";
 import Dimbali from "./components/Dimbali.jsx";
+import ArticleCatalogue from "./pages/ArticleCatalogue.jsx";
 
 export default function App() {
   const path = useRoute();
@@ -73,6 +74,7 @@ export default function App() {
   else if (racine === "demandes") page = <DemandesClients />;
   else if (racine === "demande") page = <DetailDemande />;
   else if (racine === "aide-wolof") page = <AideWolof />;
+  else if (racine === "article") page = <ArticleCatalogue key={param} id={param} />;
   else page = <Accueil section={section} />;
 
   return (

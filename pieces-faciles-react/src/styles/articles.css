@@ -1,0 +1,85 @@
+/* Recherche par nom · exemples + Autres articles du catalogue (maquette App • 03 Rechercher) */
+.pf-exemples-nom { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; width: 100%; }
+.pf-exemples-nom__titre { margin: 0; font: 600 13px/18px var(--font-ui); color: var(--brand-primary); }
+.pf-exemples-nom__liste { display: flex; gap: 8px; max-width: 520px; }
+.pf-exemple-nom {
+  flex: 1 1 0; min-width: 0; min-height: 44px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; padding: 10px 12px;
+  background: var(--surface-base); border: 1px solid var(--border-control); border-radius: var(--radius-pill);
+  font: 600 14px/20px var(--font-ui); color: var(--brand-primary); text-decoration: none; text-align: center;
+}
+.pf-exemple-nom:hover { background: var(--brand-ui-soft); }
+
+.pf-autres-articles { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; width: 100%; max-width: 640px; }
+.pf-autres-articles__titre { margin: 0; font: 600 17px/21px var(--font-ui); color: var(--text-primary); }
+.pf-autres-articles__texte { margin: 0 0 2px; font: 400 12px/16px var(--font-ui); color: var(--text-secondary); }
+.pf-article-ligne {
+  display: flex; align-items: center; gap: 10px; min-height: 54px; box-sizing: border-box; padding: 8px;
+  background: var(--surface-base); border: 1px solid var(--border-default); border-radius: 12px; text-decoration: none;
+}
+.pf-article-ligne:hover { border-color: var(--border-control); }
+.pf-article-ligne__photo { width: 44px; height: 36px; object-fit: contain; border-radius: 4px; flex: 0 0 auto; background: #fff; }
+.pf-article-ligne__infos { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-article-ligne__nom { font: 600 14px/18px var(--font-ui); color: var(--text-primary); }
+.pf-article-ligne__statut { font: 400 12px/16px var(--font-ui); color: var(--text-secondary); }
+.pf-article-ligne__chevron { font: 600 22px/26px var(--font-ui); color: var(--brand-primary); }
+
+/* Fiche article (maquette App · Fiche article) */
+.pf-article { background: var(--surface-subtle); min-height: 60vh; }
+.pf-article__entete { display: flex; align-items: center; gap: 12px; padding: 6px var(--page-gutter); background: var(--surface-base); }
+.pf-article__retour {
+  flex: 0 0 auto; min-height: 44px; padding: 10px 16px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border-control); background: var(--surface-base); cursor: pointer;
+  font: 600 14px/20px var(--font-ui); color: var(--brand-primary); white-space: pre;
+}
+.pf-article__retour:hover { background: var(--brand-ui-soft); }
+.pf-article__titre-page { margin: 0; font: 700 18px/24px var(--font-display); color: var(--text-primary); }
+.pf-article__corps { max-width: 640px; box-sizing: border-box; padding: 16px var(--page-gutter) 32px; display: flex; flex-direction: column; gap: 14px; }
+.pf-article__nom-bloc { display: flex; flex-direction: column; gap: 4px; }
+.pf-article__categorie { margin: 0; font: 600 12px/18px var(--font-ui); color: var(--brand-primary); }
+.pf-article__nom { margin: 0; font: 700 23px/29px var(--font-display); color: var(--text-primary); }
+.pf-article__photo { margin: 0; background: #fff; border-radius: 12px; overflow: hidden; }
+.pf-article__photo img { display: block; width: 100%; height: 276px; object-fit: contain; }
+.pf-article__photo figcaption { padding: 8px 10px; border: 0.5px solid var(--border-control); background: var(--surface-base); font: 400 12px/18px var(--font-ui); color: var(--text-secondary); border-radius: 0 0 12px 12px; }
+.pf-article__description { margin: 0; font: 400 14px/20px var(--font-ui); color: var(--text-secondary); }
+.pf-article__infos { margin: 0; padding: 12px; background: var(--surface-base); border-radius: 12px; display: flex; flex-direction: column; gap: 8px; font: 13px/19px var(--font-ui); }
+.pf-article__infos > div { display: flex; gap: 12px; align-items: center; }
+.pf-article__infos dt { flex: 1 1 0; font-weight: 600; color: var(--text-primary); }
+.pf-article__infos dd { margin: 0; color: var(--text-secondary); white-space: nowrap; }
+.pf-article__point { padding: 12px; background: var(--brand-ui-soft); border-radius: 12px; display: flex; flex-direction: column; gap: 4px; font: 400 13px/19px var(--font-ui); color: var(--text-primary); }
+.pf-article__point p { margin: 0; }
+.pf-article__point .pf-article__point-titre { font: 600 14px/20px var(--font-ui); color: var(--brand-primary); }
+@media (max-width: 640px) {
+  .pf-article__entete { padding: 6px 16px; }
+  .pf-article__corps { padding: 16px; }
+}
+
+/* Type de véhicule : Voiture / Moto (maquette App • 01 Mon véhicule) */
+.pf-type-vehicule { border: 0; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pf-type-vehicule legend { padding: 0; margin-bottom: 8px; font: 600 14px/19px var(--font-ui); color: var(--text-primary); }
+.pf-type-vehicule__choix { display: flex; gap: 8px; }
+.pf-type-vehicule__option {
+  flex: 1 1 0; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 0 12px;
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  background: var(--surface-base); border: 1px solid var(--border-control); border-radius: 10px;
+  font: 600 14px/19px var(--font-ui); color: var(--text-primary); text-align: left;
+}
+.pf-type-vehicule__option img { width: 24px; height: 24px; flex: 0 0 auto; padding: 3px 2px; box-sizing: border-box; }
+.pf-type-vehicule__option span { flex: 1 1 0; min-width: 0; }
+.pf-type-vehicule__check { flex: 0 0 auto; font: 600 15px/20px var(--font-ui); color: var(--brand-ui-deep); }
+.pf-type-vehicule__moto { padding: 12px; border-radius: 10px; background: var(--brand-ui-soft); display: flex; flex-direction: column; gap: 4px; }
+.pf-type-vehicule__moto p { margin: 0; font: 400 14px/19px var(--font-ui); color: var(--text-primary); }
+.pf-type-vehicule__moto .pf-type-vehicule__moto-titre { font: 600 15px/20px var(--font-ui); color: var(--brand-ui-deep); }
+[data-theme="sombre"] .pf-type-vehicule__option img { filter: brightness(0) invert(1); }
+
+/* Où trouver la référence ? (fenêtre « Essayez une référence ») */
+.pf-ou-reference { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; max-width: 420px; }
+.pf-ou-reference__titre { margin: 0; font: 700 15px/21px var(--font-display); color: var(--text-primary); }
+.pf-ou-reference img { width: 100%; height: 172px; object-fit: cover; border-radius: 10px; display: block; }
+.pf-ou-reference__texte { margin: 0; font: 400 13px/19px var(--font-ui); color: var(--text-primary); }
+.pf-ou-reference__legende { margin: 0; font: 400 12px/18px var(--font-ui); color: var(--text-secondary); }
+
+/* Provenance de la photo (fiche pièce) */
+.pf-provenance-photo { margin: 8px 0 0; font: 400 12px/17px var(--font-ui); color: var(--text-secondary); }
+.pf-detail__visuels .pf-provenance-photo { min-height: 48px; display: flex; align-items: center; padding-right: 200px; }
+@media (max-width: 640px) { .pf-detail__visuels .pf-provenance-photo { padding-right: 120px; } }

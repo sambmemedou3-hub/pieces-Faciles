@@ -2,6 +2,8 @@ import { useState } from "react";
 import Button from "../components/Button.jsx";
 import { navigate } from "../router.js";
 import { majSession } from "../session.js";
+import iconeVoiture from "../assets/type-voiture.svg";
+import iconeMoto from "../assets/type-moto.svg";
 
 const CHAMPS = [
   { id: "marque", label: "Marque", exemple: "Toyota" },
@@ -12,6 +14,7 @@ const CHAMPS = [
 
 export default function EnregistrerVehicule() {
   const [valeurs, setValeurs] = useState({ marque: "", modele: "", annee: "", motorisation: "" });
+  const [type, setType] = useState("voiture");
 
   const enregistrer = (e) => {
     e.preventDefault();
@@ -32,7 +35,39 @@ export default function EnregistrerVehicule() {
           Vérifiez les informations du véhicule de démonstration avant de l’enregistrer.
         </p>
 
-        {CHAMPS.map((c) => (
+        <fieldset className="pf-type-vehicule">
+          <legend>Type de véhicule</legend>
+          <div className="pf-type-vehicule__choix">
+            {[
+              ["voiture", "Voiture", iconeVoiture],
+              ["moto", "Moto", iconeMoto],
+            ].map(([id, libelle, icone]) => (
+              <button
+                key={id}
+                type="button"
+                className="pf-type-vehicule__option"
+                aria-pressed={type === id}
+                onClick={() => setType(id)}
+              >
+                <img src={icone} alt="" width="24" height="24" />
+                <span>{libelle}</span>
+                {type === id && (
+                  <span className="pf-type-vehicule__check" aria-label="Catégorie sélectionnée">
+                    ✓
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+          {type === "moto" && (
+            <div className="pf-type-vehicule__moto" role="status">
+              <p className="pf-type-vehicule__moto-titre">Moto</p>
+              <p>Aucun modèle moto n’est disponible dans cette démonstration. Vous pouvez revenir à Voiture.</p>
+            </div>
+          )}
+        </fieldset>
+
+        {type === "voiture" && CHAMPS.map((c) => (
           <label key={c.id} className="pf-champ-vehicule">
             <span>{c.label}</span>
             <input
@@ -47,7 +82,7 @@ export default function EnregistrerVehicule() {
           </label>
         ))}
 
-        <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta">
+        <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta" disabled={type === "moto"}>
           Enregistrer mon véhicule
         </Button>
       </form>

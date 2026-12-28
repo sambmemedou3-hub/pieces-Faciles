@@ -11,6 +11,8 @@ import appareilPhoto from "../assets/appareil-photo.svg";
 import Fenetre from "../components/Fenetre.jsx";
 import BarreLangue from "../components/BarreLangue.jsx";
 import { ouvrirDimbali } from "../components/Dimbali.jsx";
+import { AutresArticles } from "./ArticleCatalogue.jsx";
+import dosPlaquette from "../assets/reference-dos-plaquette.jpg";
 
 export default function Accueil({ section }) {
   const sections = {
@@ -220,6 +222,14 @@ export default function Accueil({ section }) {
                     Revenir aux pièces par modèle
                   </button>
                 </div>
+                <div className="pf-ou-reference">
+                  <p className="pf-ou-reference__titre">Où trouver la référence ?</p>
+                  <img src={dosPlaquette} alt="Dos d’une plaquette de frein portant la référence 04465-0D150" />
+                  <p className="pf-ou-reference__texte">
+                    Sur une plaquette, regardez au dos, côté métal. La référence peut aussi figurer sur une étiquette ou sur l’emballage.
+                  </p>
+                  <p className="pf-ou-reference__legende">Exemple illustré · 04465-0D150</p>
+                </div>
               </div>
             ) : (
               <div className="pf-suggestions">
@@ -248,6 +258,8 @@ export default function Accueil({ section }) {
               </div>
             )}
           </div>
+
+          <AutresArticles />
 
           <Button as="a" href="#/enregistrer-vehicule" variant="secondary" style={{ width: 256 }}>
             Enregistrer un véhicule

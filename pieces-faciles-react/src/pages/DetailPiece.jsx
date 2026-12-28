@@ -45,6 +45,7 @@ export default function DetailPiece({ id }) {
             <Button className="pf-detail__vues" aria-haspopup="dialog" onClick={ouvrirVue}>
               {en3D ? "Voir en 3D" : "3 vues simulées"}
             </Button>
+            <p className="pf-provenance-photo">Photo de démonstration · photo du vendeur non fournie</p>
           </div>
 
           <div className="pf-bloc">
