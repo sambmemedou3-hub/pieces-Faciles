@@ -10,11 +10,8 @@ import amortisseur from "../assets/amortisseur.jpg";
 import disqueFrein from "../assets/disque-frein.jpg";
 import filtreHabitacle from "../assets/filtre-habitacle.jpg";
 import optiquePhare from "../assets/optique-phare.jpg";
-import catFreinage from "../assets/cat-freinage.png";
-import catMoteur from "../assets/cat-moteur.png";
-import catElectricite from "../assets/cat-electricite.png";
-import catSuspension from "../assets/cat-suspension.png";
-import catCarrosserie from "../assets/cat-carrosserie.png";
+import photoRadiateur from "../assets/article-radiateur.jpg";
+import photoExtracteurs from "../assets/article-extracteurs.jpg";
 
 export const VENDEUR = {
   nom: "Auto Pièces Dakar",
@@ -94,13 +91,17 @@ export const MODELES = [
   },
 ];
 
+/**
+ * Catégories de l'accueil : chaque carte montre la photo de la pièce que l'on retrouve
+ * en cliquant (même produit, même image). Pas de catégorie sans pièce dans la démo.
+ */
 export const CATEGORIES = [
-  { nom: "Freinage", image: catFreinage, famille: "freinage" },
-  { nom: "Filtres", image: filtreHuile, famille: "filtres" },
-  { nom: "Moteur", image: catMoteur },
-  { nom: "Électricité", image: catElectricite },
-  { nom: "Suspension", image: catSuspension },
-  { nom: "Carrosserie", image: catCarrosserie },
+  { nom: "Freinage", image: plaquettes, lien: "/pieces/freinage", piece: "Plaquettes de frein avant" },
+  { nom: "Filtres", image: filtreHuile, lien: "/pieces/filtres", piece: "Filtre à huile" },
+  { nom: "Moteur", image: photoRadiateur, lien: "/article/radiateur", piece: "Radiateur" },
+  { nom: "Électricité", image: optiquePhare, lien: "/vehicule/classe-c", piece: "Optique de phare avant" },
+  { nom: "Suspension", image: amortisseur, lien: "/vehicule/wrangler", piece: "Amortisseur avant" },
+  { nom: "Outillage", image: photoExtracteurs, lien: "/article/extracteurs-volant", piece: "Coffret d’extracteurs de volant" },
 ];
 
 export const EN_STOCK = [

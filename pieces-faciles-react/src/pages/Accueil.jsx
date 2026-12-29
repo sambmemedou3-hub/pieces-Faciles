@@ -279,7 +279,7 @@ export default function Accueil({ section }) {
           <h2 className="pf-h2">Pièces par catégorie</h2>
           <div className="pf-familles__cartes">
             {CATEGORIES.map((c) => (
-              <a key={c.nom} href={c.famille ? `#/pieces/${c.famille}` : "#/pieces"} className="pf-carte-famille">
+              <a key={c.nom} href={`#${c.lien}`} className="pf-carte-famille">
                 <img src={c.image} alt="" className="pf-carte-famille__photo" />
                 <span className="pf-carte-famille__nom">{c.nom}</span>
               </a>
