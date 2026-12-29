@@ -74,6 +74,7 @@ const TEXTES = {
     merciNon: "Merci, c’est noté. Un humain peut reprendre votre demande.",
     consentement: "J’accepte que mes questions servent à améliorer Dimbali (numéros et carte grise masqués).",
     vieprivee: "N’écrivez ni votre numéro ni votre carte grise ici.",
+    sutura: "Confidentialité",
   },
   Wolof: {
     sousTitre: "Ndimbal otomatik bu Pièces Faciles",
@@ -131,6 +132,7 @@ const TEXTES = {
     merciNon: "Jërëjëf, bind naa ko. Nit mën na jël sa laaj.",
     consentement: "Nangu naa ñu jëfandikoo samay laaj ngir gëna baaxal Dimbali (nimero ak kart gris dañuy nëbbu).",
     vieprivee: "Bul bind fii sa nimero walla sa kart gris.",
+    sutura: "Sutura",
   },
 };
 
@@ -579,21 +581,54 @@ export default function Dimbali({ racine, param }) {
               <p className="pf-dimbali__petit" aria-live="polite">{{ ecoute: t.microActif, indispo: t.microIndispo, refus: t.microRefus, erreur: t.microErreur }[micro] || t.microAide}</p>
               <p className="pf-dimbali__petit">{t.vieprivee}</p>
 
-              <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => allerHumain(raisonDepuisReponse())}>
-                {t.humain}
-              </button>
+              <div className="pf-dimbali__duo">
+                <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => allerHumain(raisonDepuisReponse())}>
+                  {t.humain}
+                </button>
+                <button type="button" className="pf-dimbali__btn pf-dimbali__btn--titre pf-dimbali__btn--sutura" onClick={() => setVue("confidentialite")}>
+                  {t.sutura}
+                </button>
+              </div>
               <p className="pf-dimbali__petit">{t.limites}</p>
-              <label className="pf-dimbali__accord">
-                <input
-                  type="checkbox"
-                  checked={accord}
-                  onChange={(e) => {
-                    setAccord(e.target.checked);
-                    definirConsentement(e.target.checked);
-                  }}
-                />
-                <span>{t.consentement}</span>
-              </label>
+            </>
+          ) : vue === "confidentialite" ? (
+            <>
+              <p className="pf-dimbali__nom" id="pf-dimbali-titre">Confidentialité · Sutura</p>
+              <p className="pf-dimbali__texte">
+                Autorisez-vous la réutilisation de cette conversation pour améliorer Dimbali ? Votre choix ne change pas l’accès à l’aide.
+              </p>
+              <p className="pf-dimbali__texte" lang="wo">
+                Ndax nangu nga ñu jëfandikoo waxtaan bii ngir gën a baaxal Dimbali ? Soo bañee, mën nga am ndimbal.
+              </p>
+              <p className="pf-dimbali__petit">
+                N’envoyez ni numéro de téléphone ni carte grise. Aucun échange réel n’est enregistré dans cette démo.
+              </p>
+              <p className="pf-dimbali__choix-actuel" aria-live="polite">
+                {accord ? "Avec autorisation · " : "Sans autorisation · "}
+                <span lang="wo">{accord ? "Nangu nga." : "Ñu amul sa ndigal."}</span>
+              </p>
+              <div className="pf-dimbali__duo pf-dimbali__duo--egal">
+                {[
+                  [false, "Ne pas autoriser"],
+                  [true, "Autoriser"],
+                ].map(([valeur, libelle]) => (
+                  <button
+                    key={libelle}
+                    type="button"
+                    className={`pf-dimbali__btn pf-dimbali__btn--titre${accord === valeur ? " pf-dimbali__btn--choisi" : ""}`}
+                    aria-pressed={accord === valeur}
+                    onClick={() => {
+                      setAccord(valeur);
+                      definirConsentement(valeur);
+                    }}
+                  >
+                    {libelle}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="pf-dimbali__btn pf-dimbali__btn--titre" onClick={() => setVue("assistant")}>
+                Terminer · <span lang="wo">Jeexal</span>
+              </button>
             </>
           ) : (
             <>
@@ -604,6 +639,9 @@ export default function Dimbali({ racine, param }) {
                 </button>
               </div>
               <p className="pf-dimbali__intro">Relisez le résumé avant de choisir un contact.</p>
+              <p className="pf-dimbali__petit">
+                Le résumé doit se limiter à la demande, au véhicule et à la référence. N’ajoutez ni téléphone ni carte grise.
+              </p>
               <div className="pf-dimbali__resume">
                 <p className="pf-dimbali__resume-titre">Résumé de la demande</p>
                 <p>

@@ -91,16 +91,18 @@ function source(ligne) {
 const T = {
   Français: {
     compatible: (l, v) => ({
-      titre: `✓ Compatible vérifiée`,
-      texte: `${l.piece} (${l.ref}) convient à ${v}. Lien contrôlé par un mécanicien partenaire.${l.fictif ? " Exemple fictif de démonstration." : ""}`,
+      titre: l.fictif ? "Exemple fictif · Compatible" : "✓ Compatible vérifiée",
+      texte: l.fictif
+        ? `${l.ref} est compatible avec le véhicule fictif ${v}. Cet exemple ne permet pas de vérifier une vraie pièce.`
+        : `${l.piece} (${l.ref}) convient à ${v}. Lien contrôlé par un mécanicien partenaire.`,
     }),
     aConfirmer: (l, v) => ({
       titre: "? À confirmer",
-      texte: `La table relie ${l.piece} (${l.ref}) à ${v}, mais c’est une déclaration du vendeur, pas encore vérifiée. Demandez confirmation au vendeur avant d’acheter.`,
+      texte: `Le véhicule est choisi, mais la compatibilité n’est pas confirmée : le lien entre ${l.piece} (${l.ref}) et ${v} est déclaré par le vendeur, pas encore vérifié. Vous pouvez parler à un humain.`,
     }),
     sansLigne: (p, v) => ({
       titre: "→ Pas de donnée",
-      texte: `Ma table ne relie pas ${p} à ${v}. Je ne peux pas dire si cette pièce convient. Un humain peut vérifier pour vous.`,
+      texte: `Je n’ai trouvé aucun lien validé pour ${p} et ${v}. Vérifiez la marque, le modèle, l’année et le moteur, ou parlez à un humain.`,
     }),
     refInconnue: (r) => ({
       titre: "→ Référence inconnue",
@@ -114,7 +116,7 @@ const T = {
       titre: "? Quelle pièce ?",
       texte: `Quelle pièce cherchez-vous pour votre ${v} ? Par exemple : plaquettes de frein, filtre à huile.`,
     }),
-    accueil: { titre: null, texte: "Bonjour, je suis Dimbali, une IA. Je réponds à partir de la table de compatibilité, du glossaire et des questions fréquentes." },
+    accueil: { titre: null, texte: "Bonjour, je suis Dimbali, une IA. Je peux vous aider à trouver une pièce ou à comprendre sa compatibilité." },
     humain: { titre: "→ Mise en relation", texte: "D’accord. Je prépare un résumé pour un humain." },
     inconnu: {
       titre: "→ Je ne sais pas",
@@ -123,16 +125,18 @@ const T = {
   },
   Wolof: {
     compatible: (l, v) => ({
-      titre: "✓ Dëppoo na · seetal nañu ko",
-      texte: `${l.piece} (${l.ref}) dëppoo na ak ${v}. Mekanisiyeŋ bu nuy liggéeyandoo moo ko seetal.${l.fictif ? " Misaal rekk la." : ""}`,
+      titre: l.fictif ? "Misaal rekk · Dëppoo na" : "✓ Dëppoo na · seetal nañu ko",
+      texte: l.fictif
+        ? `Ci misaal bii, ${l.ref} dëppoo na ak ${v}. Misaal bii du firnde ci pjes bu dëgg.`
+        : `${l.piece} (${l.ref}) dëppoo na ak ${v}. Mekanisiyeŋ bu nuy liggéeyandoo moo ko seetal.`,
     }),
     aConfirmer: (l, v) => ({
       titre: "? Dëggalagul",
-      texte: `Table bi lëkkale na ${l.piece} (${l.ref}) ak ${v}, waaye jaaykat bi moo ko wax, seetaluñu ko ba tey. Laajal jaaykat bi laata ngay jënd.`,
+      texte: `Tànn nga oto bi waaye wóorul ne ${l.piece} (${l.ref}) dëppoo na ak ${v} : jaaykat bi moo ko wax, seetaluñu ko ba tey. Mën nga wax ak nit.`,
     }),
     sansLigne: (p, v) => ({
       titre: "→ Amuma xibaar",
-      texte: `Sama table lëkkalewul ${p} ak ${v}. Manuma wax ndax pjes bi dëppoo na. Nit mën na la ko seetal.`,
+      texte: `Gisuma firnde ne ${p} dëppoo na ak ${v}. Seetal mark, model, at ak moteer bi, walla wax ak nit.`,
     }),
     refInconnue: (r) => ({
       titre: "→ Referaas bu ma xamul",

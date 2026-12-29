@@ -113,7 +113,7 @@ export const DICO = {
   "Trouver ma pièce": "Wut sama pjes",
   "Comment utiliser Pièces Faciles ?": "Naka lañuy jëfandikoo Pièces Faciles ?",
   "Indiquez votre véhicule, vérifiez la référence puis envoyez une demande au vendeur. Les formulaires proposent des exemples pour cette démonstration.":
-    "Wax sa oto, seetal référence bi, te yónnee laaj jaaykat bi. Formulaire yi am nañu ay misaal ngir wone bii.",
+    "Wax sa oto, seetal referaas bi, te yónnee laaj jaaykat bi. Formulaire yi am nañu ay misaal ngir wone bii.",
   "Cette maquette ne collecte aucune coordonnée réelle et n’effectue aucune transaction.":
     "Misaal bii du dajale benn xibaar bu dëgg te du def benn jënd-jaay.",
   "PIÈCES": "PJES",
@@ -254,7 +254,7 @@ export const DICO = {
     "Wëndeelal sa baaraam ngir wëlbati pjes bi, tëgg ñaari baaraam walla molette bi ngir yokk walla wàññi. Ak klawiye bi : fetal yi ngir wëlbati, + ak − ngir yokk walla wàññi.",
   "Recentrer": "Delloo ko ci digg bi",
   "Modèle 3D illustratif construit d’après les photos de démonstration. Il ne remplace pas la pièce réelle : confirmez la référence avec le vendeur.":
-    "Misaal 3D bu ñu defar ci nataal yi. Du wuutu pjes bu dëgg bi : dëggalal référence bi ak jaaykat bi.",
+    "Misaal 3D bu ñu defar ci nataal yi. Du wuutu pjes bu dëgg bi : dëggalal referaas bi ak jaaykat bi.",
 
   // ===== Données de démonstration (catalogue, compte) =====
   "Pikine, Dakar • Pièces auto et moto": "Pikine, Dakar • Pjesu oto ak moto",
@@ -289,7 +289,7 @@ export const DICO = {
   "par véhicule.": "ci sa oto.",
   "Trouvez votre pièce": "Wutal sa pjes",
   "Cherchez par véhicule ou par référence. Contactez le vendeur pour confirmer que la pièce convient.":
-    "Wutal ci sa oto walla ci référence bi. Jokkool ak jaaykat bi ngir dëggal ne pjes bi dëppoo na.",
+    "Wutal ci sa oto walla ci referaas bi. Jokkool ak jaaykat bi ngir dëggal ne pjes bi dëppoo na.",
   "Rechercher par photo": "Wut ak nataal",
   "Chercher par photo : version de démonstration.": "Wut ak nataal : misaal rekk la.",
   "Chercher par véhicule ou par référence": "Wut ci oto walla ci referaas",
@@ -300,7 +300,7 @@ export const DICO = {
   "Voir les pièces disponibles": "Xool pjes yi am",
   "Suggestions de recherche": "Digle ngir wut",
   "Recherchez par nom, référence, marque ou catégorie ou utilisez l’assistant pour préciser votre besoin.":
-    "Wutal ci tur, référence, mark walla xeet, walla jëfandikool ndimbal bi ngir leeral li ngay soxla.",
+    "Wutal ci tur, referaas, mark walla xeet, walla jëfandikool ndimbal bi ngir leeral li ngay soxla.",
   "Nom, référence, marque ou catégorie": "Tur, referaas, mark walla xeet",
   "Suggestions · Nom, référence, marque ou catégorie": "Digle · Tur, referaas, mark walla xeet",
   "Masquer les suggestions": "Nëbb digle yi",
@@ -315,7 +315,7 @@ export const DICO = {
   "Où trouver la référence ?": "Fan lañuy gis referaas bi ?",
   "Dos d’une plaquette de frein portant la référence 04465-0D150": "Ginnaaw plaquette bu am referaas 04465-0D150",
   "Sur une plaquette, regardez au dos, côté métal. La référence peut aussi figurer sur une étiquette ou sur l’emballage.":
-    "Ci plaquette, xoolal ginnaaw gi, fa weñ wi nekk. Référence bi mën na nekk itam ci étiquette walla ci paket bi.",
+    "Ci plaquette, xoolal ginnaaw gi, fa weñ wi nekk. Referaas bi mën na nekk itam ci étiquette walla ci paket bi.",
   "Exemple illustré · 04465-0D150": "Misaal · 04465-0D150",
   "Voir les résultats ›": "Xool li ñu gis ›",
   "Enregistrer un véhicule": "Denc benn oto",
@@ -327,7 +327,7 @@ export const DICO = {
   "Une pièce.": "Benn pjes.",
   "Pas une devinette.": "Du lu ñuy xalaat rekk.",
   "Avant de vous déplacer, partagez votre référence ou une photo avec le vendeur. Il pourra vérifier avec vous.":
-    "Laata ngay dem, yónneel jaaykat bi référence bi walla nataal. Mu mën a seetal ak yaw.",
+    "Laata ngay dem, yónneel jaaykat bi referaas bi walla nataal. Mu mën a seetal ak yaw.",
   "Précisez votre véhicule": "Leeralal sa oto",
   "Comparez la référence": "Méngaleel referaas bi",
   "Parlez au vendeur": "Waxal ak jaaykat bi",
@@ -337,7 +337,7 @@ export const DICO = {
   "Derrière chaque pièce,": "Ginnaaw pjes bu nekk,",
   "un interlocuteur.": "am na nit ku ngay waxal.",
   "Une question sur la compatibilité ? Un doute sur la référence ? Le plus simple reste d’en parler.":
-    "Am nga laaj ci dëppoo bi ? Wóorul la ci référence bi ? Li gën a yomb mooy waxtaan ci.",
+    "Am nga laaj ci dëppoo bi ? Wóorul la ci referaas bi ? Li gën a yomb mooy waxtaan ci.",
   "Vendeur vérifié": "Jaaykat bu ñu seetal",
   "Moins de détours. Plus de contact.": "Wër-wër bu néew. Jokkoo bu bare.",
   "Vos pièces méritent d’être trouvées.": "Say pjes war nañu leen a gis.",
@@ -409,7 +409,7 @@ export const DICO = {
   "Après publication, le badge reste « Compatibilité à confirmer » tant que le lien n’est pas validé.":
     "Su ñu ko génnee, badge bi dina des « Dëppoo bi dëggalagul » ba ñu seetal ko.",
   "Vous pouvez envoyer une annonce sans lien vérifié. Elle ne figurera pas parmi les pièces compatibles tant que la référence n’aura pas été validée pour ce véhicule.":
-    "Mën nga yónnee yégle te seetaluñu ko. Du feeñ ci pjes yi dëppoo ba ñu seetal référence bi ak oto bii.",
+    "Mën nga yónnee yégle te seetaluñu ko. Du feeñ ci pjes yi dëppoo ba ñu seetal referaas bi ak oto bii.",
   "Continuer sans véhicule": "Wéy te amul oto",
   "Revenir au formulaire": "Dellu ci formulaire bi",
   "Où trouver le code moteur ?": "Fan lañuy gis kod motëer bi ?",
@@ -438,7 +438,7 @@ export const DICO = {
   "Refroidissement · compatibilité à confirmer": "Refroidissement · dëppoo bi dëggalagul",
   "Le type exact de radiateur reste à préciser.": "Xeetu radiateur bi leeralaguñu ko.",
   "Comparez la référence, les raccords et les points de fixation avec la pièce à remplacer.":
-    "Méngaleel référence bi, raccord yi ak fi ñuy takke ak pjes bi ngay wuutu.",
+    "Méngaleel referaas bi, raccord yi ak fi ñuy takke ak pjes bi ngay wuutu.",
   "Outillage · dimensions à vérifier": "Outillage · seetal dimension yi",
   "Coffret avec plusieurs embouts filetés.": "Kofar bu am ay embout yu bare.",
   "Dimensions à vérifier": "Seetal dimension yi",
@@ -496,7 +496,7 @@ export const DICO = {
   "2 · Confirmation du vendeur": "2 · Dëggalu jaaykat bi",
   "Comment souhaitez-vous recevoir la pièce ?": "Naka nga bëgg a jote pjes bi ?",
   "Votre téléphone est prérempli. La référence et la quantité sont déjà reprises.":
-    "Sa telefon, bind nañu ko ba noppi. Référence bi ak lim bi am nañu fi.",
+    "Sa telefon, bind nañu ko ba noppi. Referaas bi ak lim bi am nañu fi.",
   "Téléphone du compte · modifiable": "Telefonu konto bi · mën nga ko soppi",
   "Utiliser ma position": "Jëfandikoo fi ma nekk",
   "Avec votre autorisation uniquement. Vous pouvez aussi saisir votre adresse.":
@@ -589,7 +589,7 @@ export const DICO = {
   "Votre réponse": "Sa tontu",
   "Stock disponible :": "Stock bi am :",
   "Avant toute confirmation, vérifiez la disponibilité et le lien entre la référence, le numéro OE et le véhicule de l’acheteur. Si le lien manque, demandez un complément.":
-    "Laata ngay dëggal, seetal ndax am na, ak lëkkaloo référence bi, nimero OE bi ak otou jëndkat bi. Su lëkkaloo bi amul, laajal leneen.",
+    "Laata ngay dëggal, seetal ndax am na, ak lëkkaloo referaas bi, nimero OE bi ak otou jëndkat bi. Su lëkkaloo bi amul, laajal leneen.",
   "Stock insuffisant : ajoutez des unités dans « Mes annonces » avant de confirmer.":
     "Stock bi doyul : yokkal ci « Samay yégle » laata ngay dëggal.",
   "Confirmer la disponibilité": "Dëggal ne am na",
@@ -621,7 +621,7 @@ export const DICO = {
   ". Motorisation et numéro OE à confirmer.": ". Motëer bi ak nimero OE bi dëggalaguñu.",
   "Référence de la pièce :": "Referaas pjes bi :",
   "Avant de commander, faites confirmer la référence et la disponibilité par le vendeur. Si la pièce reçue ne convient pas, vous pouvez demander un retour depuis vos commandes.":
-    "Laata ngay komande, na jaaykat bi dëggal référence bi ak ndax am na. Su pjes bi nga jot dëppoowul, mën nga laaj delloo ko ci say komand.",
+    "Laata ngay komande, na jaaykat bi dëggal referaas bi ak ndax am na. Su pjes bi nga jot dëppoowul, mën nga laaj delloo ko ci say komand.",
   "Vérifier mon véhicule": "Seetal sama oto",
   "Ouvrir mes commandes": "Ubbi samay komand",
   "Frais de livraison à confirmer avec le vendeur.": "Njëgu yobbante, dëggal ko ak jaaykat bi.",
@@ -652,7 +652,7 @@ export const DICO = {
   "ENREGISTREMENT RÉUSSI": "DENC NAÑU KO",
   "Véhicule enregistré": "Oto bi, denc nañu ko",
   "Vous pouvez rechercher par référence OE ou voir les résultats pour ce véhicule.":
-    "Mën nga wut ci référence OE walla xool li ñu gis ngir oto bii.",
+    "Mën nga wut ci referaas OE walla xool li ñu gis ngir oto bii.",
   "Redirection automatique après 5 s": "Dinañu la yobbu ci 5 s",
   "Continuer maintenant": "Wéy léegi",
   "CATALOGUE DE DÉMONSTRATION": "KATALOG BU MISAAL",
@@ -712,7 +712,7 @@ export const DICO = {
   "Langue préférée :": "Làkk bi nga tànn :",
   "Ouvrir l’aide en wolof": "Ubbi ndimbal ci wolof",
   "Wolof enregistré comme langue préférée. Tout le site s’affiche en wolof ; les noms des pièces et les références restent en français.":
-    "Wolof la nga tànn. Xët yépp ci wolof lañuy feeñ ; turu pjes yi ak référence yi, ci farañse lañuy des.",
+    "Wolof la nga tànn. Xët yépp ci wolof lañuy feeñ ; turu pjes yi ak referaas yi, ci farañse lañuy des.",
   "Véhicule enregistré :": "Oto bi ñu denc :",
 
   // ===== Résultats =====
@@ -723,7 +723,7 @@ export const DICO = {
   "CATALOGUE · PAR VÉHICULE": "KATALOG · CI OTO",
   "Résultats par véhicule": "Li ñu gis ci oto",
   "Aucun lien référence ↔ véhicule validé pour le moment. Les pistes ci-dessous restent à confirmer auprès du vendeur.":
-    "Ba tey, seetaluñu benn lëkkaloo référence ak oto. Pjes yii ci suuf, dëggal leen ak jaaykat bi.",
+    "Ba tey, seetaluñu benn lëkkaloo referaas ak oto. Pjes yii ci suuf, dëggal leen ak jaaykat bi.",
   "Recherches de démonstration": "Wut yu misaal",
   "Pièces compatibles": "Pjes yu dëppoo",
   "Mon véhicule": "Sama oto",
@@ -737,10 +737,10 @@ export const DICO = {
   "Plaquettes de frein de démonstration": "Plaquettes de frein yu misaal",
   "Voir la pièce suggérée": "Xool pjes bi ñu digle",
   "Véhicule de démonstration sélectionné. Confirmez toujours la référence exacte avec le vendeur.":
-    "Oto bu misaal bi lañu tànn. Dëggalal saa su nekk référence bi ak jaaykat bi.",
+    "Oto bu misaal bi lañu tànn. Dëggalal saa su nekk referaas bi ak jaaykat bi.",
   "Où trouver l’année ?": "Fan lañuy gis at mi ?",
   "Retrouvez-la sur votre carte grise. Le vendeur confirmera la référence exacte.":
-    "Ci sa kart gris lay nekk. Jaaykat bi dina dëggal référence bi.",
+    "Ci sa kart gris lay nekk. Jaaykat bi dina dëggal referaas bi.",
   "Affiner les résultats": "Leeral li ñu gis",
   "Affiner": "Leeral",
   "Famille de pièces": "Xeetu pjes",
@@ -756,7 +756,30 @@ export const DICO = {
   "Comparer les pièces disponibles": "Méngale pjes yi am",
   "· Compatibilité à confirmer": "· Dëppoo bi dëggalagul",
   "Ces pièces répondent à des besoins différents. Vérifiez la référence exacte avant de contacter le vendeur.":
-    "Pjes yii, soxla yu wuute lañuy faj. Seetal référence bi laata ngay jokkoo ak jaaykat bi.",
+    "Pjes yii, soxla yu wuute lañuy faj. Seetal referaas bi laata ngay jokkoo ak jaaykat bi.",
+  // Annonce vendeur · code moteur par véhicule (maquette v15)
+  "Indiquez le moteur avant de cocher un véhicule.": "Waxal moteer bi laata ngay tànn benn oto.",
+  "Les codes proposés sont des exemples pour la démo. Vérifiez toujours le code exact du véhicule.":
+    "Kod yi ñu la dígal, misaal yu demo lañu. Saytul saa su nekk kodu oto bi bu wóor.",
+  "Rechercher un véhicule": "Wut benn oto",
+  "Marque ou modèle": "Mark walla modeel",
+  "Aucun code choisi": "Tànnoo benn kod",
+  "Code moteur *": "Kodu moteer *",
+  "Aucun véhicule sélectionné": "Tànnoo benn oto",
+  "Exemple de déclaration": "Misaalu li jaaykat bi wax",
+  "Cette pièce va avec : Toyota Corolla 2014-2018": "Pjes bii dëppoo na ak : Toyota Corolla 2014-2018",
+  "Marque et modèle": "Mark ak modeel",
+  "Numéro d’origine (OE)": "Nimero bu njëkk (OE)",
+  "Les trois états de compatibilité": "Ñetti xaalu dëppoo yi",
+  "Vous confirmerez l’envoi à l’étape suivante.": "Dinga dëggal yónnee bi ci tappu bi ci topp.",
+  "Véhicules compatibles": "Oto yi mu dëppoo",
+  "Aucun véhicule déclaré.": "Waxuloo benn oto.",
+  "Vérification prévue : le badge est attribué après contrôle par un mécanicien partenaire.":
+    "Seetlu bi dina am : ginnaaw bu mekanisiyeŋ bu ñuy liggéeyandoo seetee lañuy joxe badge bi.",
+  "Étape prévue : le badge « Compatible vérifiée » sera attribué après contrôle par un mécanicien partenaire. Aucun contrôle réel dans cette démo.":
+    "Li ñuy def ci topp : ginnaaw bu mekanisiyeŋ bu ñuy liggéeyandoo seetee lañuy joxe badge « Dëppoo na, seetal nañu ko ». Amul benn seetlu bu dëgg ci demo bii.",
+  "Exemples pour la démo : 1ZR-FE ou 1ZR-FAE (Toyota Corolla). Vérifiez toujours le code exact du véhicule.":
+    "Misaal yu demo : 1ZR-FE walla 1ZR-FAE (Toyota Corolla). Saytul saa su nekk kodu oto bi bu wóor.",
 };
 
 /** Textes construits avec une valeur (nombre, nom de pièce, numéro). */
@@ -785,4 +808,7 @@ export const MOTIFS = [
   [/^Boutique (.+)$/, "Bitig $1"],
   [/^Véhicule déclaré : (.+) \(à confirmer\)\.$/, "Oto bi nga wax : $1 (dëggalagul)."],
   [/^Toyota Corolla 2014-2018 · (.+)$/, "Toyota Corolla 2014-2018 · $1"],
+  [/^Code moteur : (.+)$/, "Kodu moteer : $1"],
+  [/^Codes moteur · (.+)$/, "Kodu moteer · $1"],
+  [/^(\d+) véhicules? sélectionnés? : (.+)$/, "$1 oto yu ñu tànn : $2"],
 ];

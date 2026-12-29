@@ -11,9 +11,13 @@ import referenceDos from "../assets/reference-dos-plaquette.jpg";
 const EXEMPLE = { nom: "Plaquettes de frein avant", ref: "04465-0D150", prix: "18 500" };
 // Montants de démonstration proposés selon l'état de la pièce
 const MONTANTS = { Neuve: ["18 500", "20 000"], "D’occasion": ["12 000", "14 000"] };
-const VEHICULES = ["Toyota Corolla · 2014–2018"];
-// Codes moteur proposés pour la démonstration (Toyota Corolla 2014–2018)
-const MOTORISATIONS = ["1ZR-FE · 1.6 L essence", "2ZR-FE · 1.8 L essence", "1ND-TV · 1.4 L diesel"];
+// Véhicules proposés et codes moteur d'exemple (démo : à vérifier sur chaque véhicule)
+const VEHICULES = [
+  { nom: "Toyota Corolla · 2014–2018", codes: ["1ZR-FE", "1ZR-FAE"] },
+  { nom: "Toyota Yaris · 2012–2016", codes: ["1KR-FE", "1NR-FE"] },
+  { nom: "Renault Clio · 2013–2019", codes: ["H4Bt", "K9K"] },
+];
+const sansAccent = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 // Modes de vente : à l'unité par défaut
 const MODES = {
   "À l’unité": "Vente à la pièce · Prix et stock affichés par unité.",
@@ -36,7 +40,9 @@ export default function AjouterAnnonce() {
   const [mode, setMode] = useState("À l’unité");
   const [numeroOE, setNumeroOE] = useState("");
   const [compatibles, setCompatibles] = useState([]);
-  const [motorisation, setMotorisation] = useState("");
+  const [codes, setCodes] = useState({}); // code moteur choisi par véhicule
+  const [listeCodes, setListeCodes] = useState(null); // véhicule dont la liste de codes est ouverte
+  const [filtre, setFiltre] = useState("");
   const [photo, setPhoto] = useState(null);
   const [soumise, setSoumise] = useState(false);
   const [alerteCompatibilite, setAlerteCompatibilite] = useState(false);
@@ -54,7 +60,9 @@ export default function AjouterAnnonce() {
     setMode("À l’unité");
     setNumeroOE("");
     setCompatibles([]);
-    setMotorisation("");
+    setCodes({});
+    setListeCodes(null);
+    setFiltre("");
     setPhoto(null);
     setSoumise(false);
     setFenetre(null);
@@ -203,58 +211,88 @@ export default function AjouterAnnonce() {
           <h2 className="pf-carte-piece__nom" id="pf-vehicules-compatibles" tabIndex={-1}>
             3. Indiquer les véhicules
           </h2>
+          <div className="pf-choix-moteur">
+            <p className="pf-choix-moteur__titre">Indiquez le moteur avant de cocher un véhicule.</p>
+            <p className="pf-body pf-muted">
+              Les codes proposés sont des exemples pour la démo. Vérifiez toujours le code exact du véhicule.
+            </p>
+            <Button variant="secondary" className="pf-pleine-largeur" aria-haspopup="dialog" onClick={() => setFenetre("moteur")}>
+              Où trouver le code moteur ?
+            </Button>
+          </div>
           <label className="pf-champ-boutique">
-            <span>Motorisation (code moteur) *</span>
-            <select
-              required
-              value={motorisation}
-              onChange={(e) => {
-                setMotorisation(e.target.value);
-                if (!e.target.value) setCompatibles([]);
-                setSoumise(false);
-              }}
-            >
-              <option value="">Choisissez le code moteur</option>
-              {MOTORISATIONS.map((m) => (
-                <option key={m} value={m}>{m}</option>
-              ))}
-            </select>
-            <button type="button" className="pf-text-link pf-prix-suggere" aria-haspopup="dialog" onClick={() => setFenetre("moteur")}>
-              Où trouver ?
-            </button>
+            <span>Rechercher un véhicule</span>
+            <input type="search" placeholder="Marque ou modèle" value={filtre} onChange={(e) => setFiltre(e.target.value)} />
           </label>
-          {VEHICULES.map((v) => (
-            <label key={v} className={`pf-case${motorisation ? "" : " pf-case--inactive"}`}>
-              <input
-                type="checkbox"
-                disabled={!motorisation}
-                checked={compatibles.includes(v)}
-                onChange={() => basculer(v)}
-              />
-              <span>
-                {v}
-                {motorisation ? ` · ${motorisation}` : " · choisissez d’abord la motorisation"}
-              </span>
-            </label>
-          ))}
+          <div className="pf-vehicules-moteur">
+            {VEHICULES.filter((v) => sansAccent(v.nom).includes(sansAccent(filtre.trim()))).map((v) => {
+              const code = codes[v.nom];
+              return (
+                <div key={v.nom} className="pf-vehicule-moteur">
+                  <label className={`pf-case${code ? "" : " pf-case--inactive"}`}>
+                    <input
+                      type="checkbox"
+                      disabled={!code}
+                      checked={compatibles.includes(v.nom)}
+                      onChange={() => basculer(v.nom)}
+                    />
+                    <span>{v.nom}</span>
+                  </label>
+                  <div className="pf-vehicule-moteur__ligne">
+                    <span className="pf-vehicule-moteur__code" aria-live="polite">
+                      {code ? `Code moteur : ${code}` : "Aucun code choisi"}
+                    </span>
+                    <Button
+                      variant="secondary"
+                      aria-expanded={listeCodes === v.nom}
+                      onClick={() => setListeCodes(listeCodes === v.nom ? null : v.nom)}
+                    >
+                      Code moteur *
+                    </Button>
+                  </div>
+                  {listeCodes === v.nom && (
+                    <div className="pf-vehicule-moteur__codes" role="group" aria-label={`Codes moteur · ${v.nom}`}>
+                      {v.codes.map((c) => (
+                        <Button
+                          key={c}
+                          variant="marque"
+                          aria-pressed={code === c}
+                          className={code === c ? "pf-btn--choisi-marque" : ""}
+                          onClick={() => {
+                            setCodes({ ...codes, [v.nom]: c });
+                            if (!compatibles.includes(v.nom)) setCompatibles([...compatibles, v.nom]);
+                            setListeCodes(null);
+                            setSoumise(false);
+                          }}
+                        >
+                          {c}
+                        </Button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+          <p className="pf-recap-vehicules" aria-live="polite">
+            {compatibles.length
+              ? `${compatibles.length} véhicule${compatibles.length > 1 ? "s" : ""} sélectionné${compatibles.length > 1 ? "s" : ""} : ${compatibles.map((n) => `${n} · ${codes[n]}`).join(" ; ")}`
+              : "Aucun véhicule sélectionné"}
+          </p>
 
           <div className="pf-table-ref">
-            <p className="pf-table-ref__titre">
-              Cette pièce va avec :{" "}
-              {compatibles.length ? `Toyota Corolla 2014-2018${motorisation ? ` · ${motorisation}` : ""}` : "aucun véhicule coché"}
-            </p>
-            <p className="pf-table-ref__etat">
-              <span className="pf-etat-compat pf-etat-compat--confirmer">À confirmer</span>
-              Compatibilité déclarée par vous, pas encore vérifiée
-            </p>
+            <p className="pf-table-ref__note pf-table-ref__note--marque">Exemple de déclaration</p>
+            <p className="pf-table-ref__titre">Cette pièce va avec : Toyota Corolla 2014-2018</p>
+            <span className="pf-etat-compat pf-etat-compat--confirmer pf-etat-compat--seul">À confirmer</span>
+            <p className="pf-table-ref__note pf-table-ref__note--marque">Compatibilité déclarée par vous, pas encore vérifiée</p>
             <dl>
               <dt>Référence de la pièce</dt>
               <dd>{valeurs.ref.trim() || EXEMPLE.ref}</dd>
-              <dt>Numéro OE</dt>
-              <dd>{numeroOE.trim() || "Pas encore indiqué"}</dd>
+              <dt>Marque et modèle</dt>
+              <dd>Toyota Corolla</dd>
             </dl>
             <label className="pf-champ-boutique">
-              <span>Numéro OE (numéro d’origine du constructeur)</span>
+              <span>Numéro d’origine (OE)</span>
               <input
                 type="text"
                 placeholder="Ex. : 04465-0D150"
@@ -264,14 +302,14 @@ export default function AjouterAnnonce() {
                   setSoumise(false);
                 }}
               />
-              <button type="button" className="pf-text-link pf-prix-suggere" aria-haspopup="dialog" onClick={() => setFenetre("oe")}>
-                Où trouver le numéro OE ?
-              </button>
             </label>
+            <Button variant="secondary" className="pf-pleine-largeur" aria-haspopup="dialog" onClick={() => setFenetre("oe")}>
+              Où trouver le numéro OE ?
+            </Button>
             <p className="pf-table-ref__note">
               Si c’est une pièce de rechange, indiquez le numéro d’origine du constructeur.
             </p>
-            <p className="pf-table-ref__note">Après contrôle, l’annonce affiche l’un de ces trois états :</p>
+            <p className="pf-table-ref__note pf-table-ref__note--marque">Les trois états de compatibilité</p>
             <div className="pf-etats-compat" aria-label="États de compatibilité">
               <span className="pf-etat-compat pf-etat-compat--verifiee">Compatible vérifiée</span>
               <span className="pf-etat-compat pf-etat-compat--confirmer">À confirmer</span>
@@ -283,6 +321,7 @@ export default function AjouterAnnonce() {
             après contrôle par un mécanicien partenaire.
           </p>
 
+          <p className="pf-caption pf-muted">Vous confirmerez l’envoi à l’étape suivante.</p>
           <div className="pf-rangee-boutons pf-annonce-form__actions">
             <Button as="a" href="#/espace-vendeur" variant="secondary" style={{ width: 300 }}>
               Retour aux annonces
@@ -346,7 +385,9 @@ export default function AjouterAnnonce() {
           Le code moteur figure souvent sur la carte grise. Il est aussi gravé sur le bloc moteur ou indiqué
           sur une plaque sous le capot.
         </p>
-        <p className="pf-body pf-muted">Exemple pour une Toyota Corolla 2016 : 1ZR-FE (1.6 L essence).</p>
+        <p className="pf-body pf-muted">
+          Exemples pour la démo : 1ZR-FE ou 1ZR-FAE (Toyota Corolla). Vérifiez toujours le code exact du véhicule.
+        </p>
         <Button className="pf-pleine-largeur" onClick={() => setFenetre(null)}>J’ai compris</Button>
       </Fenetre>
 
@@ -410,11 +451,18 @@ export default function AjouterAnnonce() {
           <p className="pf-mode-vente__libelle">{mode}</p>
           <p className="pf-encart__note">{MODES[mode]}</p>
         </div>
-        <p className="pf-body pf-muted">
-          {compatibles.length ? `Véhicule déclaré : ${compatibles.join(" ; ")} (à confirmer). ` : ""}
-          Compatibilité à confirmer · Tant qu’elle n’est pas vérifiée, la pièce n’apparaît pas dans les
-          résultats compatibles. Un badge « Vérifiée » est attribué après contrôle par un mécanicien partenaire.
-        </p>
+        <div className="pf-encart pf-verif-vehicules">
+          <p className="pf-encart__note">Véhicules compatibles</p>
+          <span className={`pf-etat-compat pf-etat-compat--seul pf-etat-compat--${compatibles.length ? "confirmer" : "non-verifiee"}`}>
+            {compatibles.length ? "À confirmer" : "Non vérifiée"}
+          </span>
+          <p className="pf-body">
+            {compatibles.length ? compatibles.map((n) => `${n} · ${codes[n]}`).join(" ; ") : "Aucun véhicule déclaré."}
+          </p>
+          <p className="pf-encart__note">
+            Vérification prévue : le badge est attribué après contrôle par un mécanicien partenaire.
+          </p>
+        </div>
         <div className="pf-fenetre__decision">
           <Button variant="secondary" onClick={() => setFenetre(null)}>
             Revenir au formulaire
@@ -431,8 +479,8 @@ export default function AjouterAnnonce() {
         onFermer={() => setFenetre(null)}
       >
         <p className="pf-body">
-          Annonce envoyée, avec une demande de vérification. Un badge « Vérifiée » est attribué après
-          contrôle par un mécanicien partenaire. D’ici là, la pièce ne figure pas parmi les résultats compatibles.
+          Étape prévue : le badge « Compatible vérifiée » sera attribué après contrôle par un mécanicien
+          partenaire. Aucun contrôle réel dans cette démo.
         </p>
         <Button className="pf-pleine-largeur" onClick={() => navigate("/espace-vendeur")}>
           Retour à mes annonces

@@ -160,8 +160,8 @@ export const FAQ = [
     id: "ref-inconnue",
     mots: ["connais pas", "connait pas", "sais pas", "pas la ref", "pas de ref", "sans ref", "pas ma ref", "pas la reference", "xawma", "xamuma", "amuma referaas", "amuma ref"],
     action: "vehicule",
-    fr: { titre: "Sans référence", texte: "Pas de souci. Indiquez votre véhicule (marque, modèle, année, motorisation), ou envoyez une photo de la pièce au vendeur." },
-    wo: { titre: "Amuloo referaas", texte: "Amul solo. Waxal sa oto (mark, modeel, at, motëer), walla yónneel jaaykat bi nataalu pjes bi." },
+    fr: { titre: "Sans référence", texte: "Sans référence, je ne peux pas vérifier. Choisissez votre véhicule pour continuer, ou parlez à un humain." },
+    wo: { titre: "Amuloo referaas", texte: "Soo xamul referaas bi, manuma ko wóoral. Tànnal sa oto walla wax ak nit." },
   },
   {
     id: "annee",

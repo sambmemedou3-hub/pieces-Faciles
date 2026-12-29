@@ -375,6 +375,19 @@
 [data-theme="sombre"] .pf-etat-compat--confirmer { color: var(--brand-primary); border-color: var(--brand-primary); }
 .pf-table-ref__etat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .pf-case--inactive { opacity: .6; }
+/* Code moteur par véhicule (maquette v15) */
+.pf-choix-moteur { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-choix-moteur__titre { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 26px; color: var(--text-primary); }
+.pf-vehicules-moteur { align-self: stretch; display: flex; flex-direction: column; gap: var(--space-12); }
+.pf-vehicule-moteur { display: flex; flex-direction: column; gap: var(--space-8); padding: 8px var(--space-16); background: var(--surface-card); border: 1px solid var(--border-default); border-radius: 12px; }
+.pf-vehicule-moteur__ligne { display: flex; align-items: center; gap: var(--space-8); }
+.pf-vehicule-moteur__code { flex: 1; min-width: 0; font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-vehicule-moteur__ligne .pf-btn { flex: 0 0 auto; min-width: 146px; }
+.pf-vehicule-moteur__codes { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+.pf-recap-vehicules { align-self: stretch; padding: var(--space-16); border-radius: 12px; background: var(--brand-ui-soft); color: var(--brand-ui-deep); font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.pf-table-ref__note--marque { color: var(--brand-ui-deep); }
+.pf-etat-compat--seul { align-self: flex-start; }
+.pf-verif-vehicules { display: flex; flex-direction: column; gap: var(--space-8); align-items: flex-start; }
 .pf-champ-boutique select {
   width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--border-default);
   border-radius: var(--radius-control); background: var(--surface-base); color: var(--text-primary);

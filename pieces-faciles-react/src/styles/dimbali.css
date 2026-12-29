@@ -129,7 +129,7 @@
 .pf-dimbali__btn--micro[aria-pressed="true"] { background: var(--brand-ui-soft); }
 
 .pf-dimbali__duo { display: flex; gap: 8px; }
-.pf-dimbali__duo > .pf-dimbali__btn { flex: 1 1 0; min-width: 0; }
+.pf-dimbali__duo > .pf-dimbali__btn { width: auto; flex: 1 1 0; min-width: 0; }
 .pf-dimbali__suggestions { display: flex; flex-direction: column; gap: 6px; }
 
 .pf-dimbali__contexte { border: 1px solid var(--border-default); border-radius: 10px; padding: 8px 12px; font-size: 14px; line-height: 19px; display: flex; flex-direction: column; gap: 3px; }
@@ -236,6 +236,10 @@
 .pf-dimbali__mots .pf-dimbali__btn { margin-top: 0; }
 .pf-dimbali__avis { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-default); }
 .pf-dimbali__avis .pf-dimbali__btn { margin-top: 0; }
+.pf-dimbali__duo > .pf-dimbali__btn--sutura { flex: 0 0 auto; min-width: 116px; padding-inline: 14px; }
+.pf-dimbali__texte { font-family: var(--font-ui); font-size: 14px; line-height: 19px; color: var(--text-primary); }
+.pf-dimbali__choix-actuel { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 19px; color: var(--brand-primary); }
+.pf-dimbali__btn--choisi { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--surface-base); }
 .pf-dimbali__accord { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 17px; color: var(--text-secondary); cursor: pointer; }
 .pf-dimbali__accord input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--action-ui-fill); }
 
