@@ -1,0 +1,158 @@
+/** Sources et licences des logos et photos (Wikimedia Commons), relevées au téléchargement. */
+export const CREDITS_LOGOS = {
+  "audi": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg"
+  },
+  "bmw": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW.svg"
+  },
+  "chevrolet": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevrolet_simple_logo.svg"
+  },
+  "dacia": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Dacia-Logo-2021.svg"
+  },
+  "fiat": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:FIAT_logo_(2020).svg"
+  },
+  "ford": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg"
+  },
+  "honda": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Honda.svg"
+  },
+  "hyundai": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Hyundai_Motor_Company_logo.svg"
+  },
+  "jeep": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeep_logo.svg"
+  },
+  "kia": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:KIA_logo.svg"
+  },
+  "mercedes": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Logo_2010.svg"
+  },
+  "mitsubishi": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Mitsubishi_logo.svg"
+  },
+  "nissan": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Nissan_2020_logo.svg"
+  },
+  "opel": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Opel_Logo_2021.svg"
+  },
+  "renault": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_2021.svg"
+  },
+  "skoda": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:%C5%A0koda_Auto_2022_text_logo.svg"
+  },
+  "toyota": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_carlogo.svg"
+  },
+  "volkswagen": {
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg"
+  }
+};
+
+export const CREDITS_PHOTOS = {
+  "208": {
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_208_5door_front.JPG"
+  },
+  "301": {
+    "auteur": "Alexander-93",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peugeot_301_(2012)_IMG_8110.jpg"
+  },
+  "accent": {
+    "auteur": "EurovisionNim",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2012_Hyundai_Accent_(RB)_Premium_sedan_(2018-10-01)_01.jpg"
+  },
+  "almera": {
+    "auteur": "Dinkun Chen",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NISSAN_SUNNY_(N17)_China.jpg"
+  },
+  "c-elysee": {
+    "auteur": "Ezarate",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Citroen-C-elysee.jpg"
+  },
+  "classe-c": {
+    "auteur": "Tokumeigakarinoaoshima",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_C180_AVANTGARDE_(W205)_front.JPG"
+  },
+  "clio": {
+    "auteur": "Overlaet",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_IV_RS_(front_quarter).JPG"
+  },
+  "corolla": {
+    "auteur": "EurovisionNim",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2018_Toyota_Corolla_(ZRE172R)_Ascent_sedan_(2018-11-02)_02.jpg"
+  },
+  "hilux": {
+    "auteur": "Bull-Doser",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_HiLux_AN120-AN130_Crew_Cab.jpg"
+  },
+  "l200": {
+    "auteur": "Manrat Thiusthas",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Thai_Army,_Mitsubishi_L200-Triton_utility_vehicle..jpg"
+  },
+  "logan": {
+    "auteur": "Retired electrician",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow,_Renault_Logan_II_Stepway_silver,_Oct_2025_02.jpg"
+  },
+  "polo": {
+    "auteur": "David Kernan",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volkswagen_Polo_Mk5.jpg"
+  },
+  "ranger": {
+    "auteur": "Alexander Migl",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ford_Ranger_Wildtrak_(T6,_P375)_1X7A6170.jpg"
+  },
+  "rio": {
+    "auteur": "Trop86",
+    "licence": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kia_Rio_(UB)_164809661.jpg"
+  },
+  "wrangler": {
+    "auteur": "Bull-Doser",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Jeep_JK_Wrangler_Sahara_2-Door_Convertible.jpg"
+  },
+  "yaris": {
+    "auteur": "OSX",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Yaris_(NCP130R)_YR_5-door_hatchback_(2016-01-04)_01.jpg"
+  }
+};

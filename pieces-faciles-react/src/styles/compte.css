@@ -420,3 +420,84 @@
   .pf-carte-vehicule__titre { font-size: 24px; }
   .pf-carte-vehicule__titre--grand { font-size: 26px; }
 }
+
+/* Recherche du véhicule par marque */
+.pf-carte-vehicule--large { width: 920px; }
+.pf-mode-vehicule { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pf-marques { display: flex; flex-direction: column; gap: 16px; }
+.pf-marques__entete { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
+.pf-marques__titre { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 28px; color: var(--text-primary); }
+.pf-marques__recherche { flex: 1 1 240px; max-width: 340px; }
+.pf-marques__recherche input {
+  width: 100%; height: 48px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--border-control); background: var(--surface-input);
+  font-family: var(--font-ui); font-size: 16px; color: var(--text-primary);
+}
+.pf-marques__grille { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pf-marque {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; height: 100%;
+  padding: 18px 10px 14px; border-radius: 16px; cursor: pointer;
+  background: var(--surface-card); border: 1px solid var(--border-default);
+  box-shadow: 0 6px 18px rgba(49, 39, 131, .08);
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.pf-marque:hover { transform: translateY(-2px); border-color: var(--brand-primary); box-shadow: 0 10px 24px rgba(49, 39, 131, .14); }
+.pf-marque:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+.pf-marque__sigle {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--brand-ui-soft); border: 2px solid var(--brand-primary); color: var(--brand-primary);
+  font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: .04em;
+}
+.pf-marque__sigle--petit { width: 40px; height: 40px; font-size: 14px; }
+.pf-marque__nom { font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); text-align: center; }
+.pf-marque__detail { font-family: var(--font-ui); font-size: 12px; line-height: 17px; color: var(--text-secondary); text-align: center; }
+.pf-marques__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.pf-marques__actions .pf-btn { width: auto; padding-inline: 20px; }
+.pf-marques__note, .pf-marques__aide { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-marques__vide { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; border-radius: 12px; background: var(--surface-subtle); font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-marques__fil { display: flex; align-items: center; gap: 12px; }
+.pf-marques__fil .pf-marques__titre { flex: 1; min-width: 0; }
+.pf-marques__fil .pf-btn { width: auto; flex: none; padding-inline: 18px; }
+.pf-marques__etape { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.pf-marques__etape legend { padding: 0; margin-bottom: 10px; font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-marques__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-marques__options .pf-btn { width: auto; padding-inline: 16px; }
+.pf-marques__options--modeles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-modele {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border-radius: 12px; cursor: pointer; text-align: left;
+  background: var(--surface-card); border: 1.5px solid var(--border-default); font-family: var(--font-ui);
+}
+.pf-modele:hover { border-color: var(--brand-primary); }
+.pf-modele[aria-pressed="true"] { border-color: var(--brand-primary); background: var(--brand-ui-soft); }
+.pf-modele__nom { font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-modele__detail { font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-modele__pieces { margin-top: 4px; font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+.pf-modele__pieces--oui { color: var(--brand-primary); font-weight: 600; }
+.pf-marques__resultat { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 12px; background: var(--brand-ui-soft); }
+.pf-marques__vehicule { font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--brand-primary); overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .pf-marques__grille { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pf-marques__grille { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .pf-marques__options--modeles { grid-template-columns: 1fr 1fr; }
+  .pf-marques__recherche { max-width: none; }
+  .pf-marque__sigle { width: 56px; height: 56px; font-size: 18px; }
+  .pf-marques__fil { flex-wrap: wrap; }
+  .pf-marques__fil .pf-btn { flex: 1 1 100%; }
+}
+.pf-marques__entete > div { display: flex; flex-direction: column; gap: 4px; }
+.pf-marques__sous-titre { font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+/* Logos sur fond blanc, y compris en mode sombre, pour rester lisibles */
+.pf-marque__logo { width: 100%; max-width: 120px; height: 64px; object-fit: contain; padding: 4px 8px; border-radius: 10px; background: #fff; }
+.pf-marque__logo--petit { width: auto; max-width: 96px; height: 40px; padding: 2px 6px; flex: none; }
+.pf-modele__photo { width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; border-radius: 8px; margin-bottom: 6px; background: var(--surface-subtle); }
+.pf-marques__credits { font-family: var(--font-ui); font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+.pf-marques__credits summary { cursor: pointer; color: var(--brand-primary); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.pf-marques__credits ul { margin: 6px 0 0; padding-left: 18px; columns: 2; column-gap: 24px; }
+.pf-marques__credits a { color: var(--brand-primary); }
+@media (max-width: 560px) {
+  .pf-marques__credits ul { columns: 1; }
+  .pf-marque__logo { height: 52px; }
+}

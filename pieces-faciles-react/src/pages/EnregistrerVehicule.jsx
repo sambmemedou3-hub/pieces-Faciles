@@ -4,6 +4,7 @@ import { navigate } from "../router.js";
 import { majSession } from "../session.js";
 import iconeVoiture from "../assets/type-voiture.svg";
 import iconeMoto from "../assets/type-moto.svg";
+import ChoixParMarque from "../components/ChoixParMarque.jsx";
 
 const CHAMPS = [
   { id: "marque", label: "Marque", exemple: "Toyota" },
@@ -15,6 +16,8 @@ const CHAMPS = [
 export default function EnregistrerVehicule() {
   const [valeurs, setValeurs] = useState({ marque: "", modele: "", annee: "", motorisation: "" });
   const [type, setType] = useState("voiture");
+  const [mode, setMode] = useState("marque"); // marque | manuel
+  const parMarque = type === "voiture" && mode === "marque";
 
   const enregistrer = (e) => {
     e.preventDefault();
@@ -28,14 +31,16 @@ export default function EnregistrerVehicule() {
 
   return (
     <main className="pf-vehicule">
-      <form className="pf-carte-vehicule" onSubmit={enregistrer}>
+      <form className={`pf-carte-vehicule${parMarque ? " pf-carte-vehicule--large" : ""}`} onSubmit={enregistrer}>
         <p className="pf-surtitre-compte pf-surtitre-compte--brand">MON VÉHICULE</p>
         <h1 className="pf-carte-vehicule__titre">
           <span className="pf-bureau-texte">Enregistrer un véhicule</span>
           <span className="pf-mobile-texte">Choisissez votre véhicule</span>
         </h1>
         <p className="pf-connexion__texte">
-          Vérifiez les informations du véhicule de démonstration avant de l’enregistrer.
+          {parMarque
+            ? "Choisissez la marque, puis le modèle, l’année et le moteur."
+            : "Vérifiez les informations du véhicule de démonstration avant de l’enregistrer."}
         </p>
 
         <fieldset className="pf-type-vehicule">
@@ -70,7 +75,28 @@ export default function EnregistrerVehicule() {
           )}
         </fieldset>
 
-        {type === "voiture" && CHAMPS.map((c) => (
+        {type === "voiture" && (
+          <div className="pf-mode-vehicule" role="group" aria-label="Façon de choisir le véhicule">
+            {[
+              ["marque", "Par marque"],
+              ["manuel", "Saisie manuelle"],
+            ].map(([id, libelle]) => (
+              <Button
+                key={id}
+                variant="marque"
+                aria-pressed={mode === id}
+                className={mode === id ? "pf-btn--choisi-marque" : ""}
+                onClick={() => setMode(id)}
+              >
+                {libelle}
+              </Button>
+            ))}
+          </div>
+        )}
+
+        {parMarque && <ChoixParMarque onSaisieManuelle={() => setMode("manuel")} />}
+
+        {type === "voiture" && mode === "manuel" && CHAMPS.map((c) => (
           <label key={c.id} className="pf-champ-vehicule">
             <span>{c.label}</span>
             <input
@@ -85,9 +111,11 @@ export default function EnregistrerVehicule() {
           </label>
         ))}
 
-        <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta" disabled={type === "moto"}>
-          Enregistrer mon véhicule
-        </Button>
+        {!parMarque && (
+          <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta" disabled={type === "moto"}>
+            Enregistrer mon véhicule
+          </Button>
+        )}
       </form>
     </main>
   );
