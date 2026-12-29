@@ -281,8 +281,9 @@
 .pf-mode-vente__libelle { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 19px; color: var(--brand-ui-deep); }
 .pf-mode-vente__detail { font-family: var(--font-ui); font-size: 12px; line-height: 16px; color: var(--text-secondary); }
 
-:root { --table-ref-fond: #fff2d9; --table-ref-titre: #5c380f; }
-[data-theme="sombre"] { --table-ref-fond: var(--state-warning-soft); --table-ref-titre: var(--state-warning); }
+/* Violet de la palette (état « À confirmer ») au lieu de l’ocre */
+:root { --table-ref-fond: var(--brand-ui-soft); --table-ref-titre: var(--brand-ui-deep); }
+[data-theme="sombre"] { --table-ref-fond: var(--brand-ui-soft); --table-ref-titre: var(--brand-primary); }
 .pf-table-ref {
   display: flex;
   flex-direction: column;
@@ -359,3 +360,25 @@
 
 /* « Tëj » sur mobile : contour gris clair 1,5 px (maquette Mobile · Xibaar) */
 .pf-btn--secondary.pf-btn--contour-doux { border-color: var(--border-default); }
+
+/* Trois états de compatibilité (prompt Figma) : vert, violet, gris */
+.pf-etats-compat { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-etat-compat {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; margin-right: 8px;
+  border-radius: 999px; font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 18px;
+  border: 1px solid transparent; white-space: nowrap;
+}
+.pf-etats-compat .pf-etat-compat { margin-right: 0; }
+.pf-etat-compat--verifiee { background: var(--state-success-soft); color: var(--state-success); }
+.pf-etat-compat--confirmer { background: var(--surface-base); color: var(--brand-ui-deep); border-color: var(--brand-ui-deep); }
+.pf-etat-compat--non-verifiee { background: var(--surface-subtle); color: var(--text-secondary); border-color: var(--border-default); }
+[data-theme="sombre"] .pf-etat-compat--confirmer { color: var(--brand-primary); border-color: var(--brand-primary); }
+.pf-table-ref__etat { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pf-case--inactive { opacity: .6; }
+.pf-champ-boutique select {
+  width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--border-default);
+  border-radius: var(--radius-control); background: var(--surface-base); color: var(--text-primary);
+  font: 16px/24px var(--font-ui);
+}
+.pf-champ-boutique select:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; }
+.pf-champ-boutique .pf-text-link { align-self: flex-start; }
