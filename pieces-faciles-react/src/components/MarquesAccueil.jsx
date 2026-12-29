@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { navigate } from "../router.js";
 import { TOUTES } from "../data/marques.js";
+import { TOUTES_MOTO } from "../data/motos.js";
+import PiecesMoto from "./PiecesMoto.jsx";
 
 export const CLE_PRESELECTION = "pf-preselection-vehicule";
 
@@ -10,11 +12,13 @@ export const CLE_PRESELECTION = "pf-preselection-vehicule";
  * ouvre « Choisissez votre véhicule » à l'étape de l'année.
  */
 export default function MarquesAccueil() {
+  const [type, setType] = useState("voiture");
   const [marque, setMarque] = useState(null);
+  const liste = type === "moto" ? TOUTES_MOTO : TOUTES;
 
   const ouvrirModele = (mo) => {
     try {
-      sessionStorage.setItem(CLE_PRESELECTION, JSON.stringify({ marque: marque.id, modele: mo.id }));
+      sessionStorage.setItem(CLE_PRESELECTION, JSON.stringify({ type, marque: marque.id, modele: mo.id }));
     } catch {
       // stockage indisponible : la page s'ouvre sur la liste des marques
     }
@@ -25,9 +29,28 @@ export default function MarquesAccueil() {
     <section className="pf-marques-accueil" aria-labelledby="pf-marques-accueil-titre">
       <h3 className="pf-h3" id="pf-marques-accueil-titre">Trouver par véhicule</h3>
       <p className="pf-marques-accueil__aide">Touchez la marque de votre véhicule : ses modèles s’affichent.</p>
+      <div className="pf-marques-accueil__types" role="group" aria-label="Type de véhicule">
+        {[
+          ["voiture", "Voitures"],
+          ["moto", "Motos"],
+        ].map(([id, libelle]) => (
+          <button
+            key={id}
+            type="button"
+            className="pf-chip"
+            aria-pressed={type === id}
+            onClick={() => {
+              setType(id);
+              setMarque(null);
+            }}
+          >
+            {libelle}
+          </button>
+        ))}
+      </div>
 
       <ul className="pf-marques-accueil__logos" aria-label="Marques">
-        {TOUTES.map((m) => (
+        {liste.map((m) => (
           <li key={m.id}>
             <button
               type="button"
@@ -76,6 +99,7 @@ export default function MarquesAccueil() {
           </div>
         )}
       </div>
+      {type === "moto" && <PiecesMoto compact />}
     </section>
   );
 }

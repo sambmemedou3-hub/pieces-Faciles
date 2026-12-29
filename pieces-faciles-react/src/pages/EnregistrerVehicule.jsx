@@ -4,7 +4,7 @@ import { navigate } from "../router.js";
 import { majSession } from "../session.js";
 import iconeVoiture from "../assets/type-voiture.svg";
 import iconeMoto from "../assets/type-moto.svg";
-import ChoixParMarque from "../components/ChoixParMarque.jsx";
+import ChoixParMarque, { typePreselectionne } from "../components/ChoixParMarque.jsx";
 
 const CHAMPS = [
   { id: "marque", label: "Marque", exemple: "Toyota" },
@@ -12,18 +12,25 @@ const CHAMPS = [
   { id: "annee", label: "Année", exemple: "2016", type: "number" },
   { id: "motorisation", label: "Motorisation", exemple: "1.6 L · Essence" },
 ];
+const CHAMPS_MOTO = [
+  { id: "marque", label: "Marque", exemple: "Yamaha" },
+  { id: "modele", label: "Modèle", exemple: "Crypton" },
+  { id: "annee", label: "Année", exemple: "2016", type: "number" },
+  { id: "motorisation", label: "Cylindrée", exemple: "110 cm³" },
+];
 
 export default function EnregistrerVehicule() {
   const [valeurs, setValeurs] = useState({ marque: "", modele: "", annee: "", motorisation: "" });
-  const [type, setType] = useState("voiture");
+  const [type, setType] = useState(() => typePreselectionne() || "voiture");
   const [mode, setMode] = useState("marque"); // marque | manuel
-  const parMarque = type === "voiture" && mode === "marque";
+  const parMarque = mode === "marque";
+  const champs = type === "moto" ? CHAMPS_MOTO : CHAMPS;
 
   const enregistrer = (e) => {
     e.preventDefault();
     // Champs vides : on reprend le véhicule de démonstration indiqué en exemple.
     const vehicule = Object.fromEntries(
-      CHAMPS.map((c) => [c.id, valeurs[c.id].trim() || c.exemple])
+      champs.map((c) => [c.id, valeurs[c.id].trim() || c.exemple])
     );
     majSession({ vehicule });
     navigate("/vehicule-enregistre");
@@ -39,7 +46,9 @@ export default function EnregistrerVehicule() {
         </h1>
         <p className="pf-connexion__texte">
           {parMarque
-            ? "Choisissez la marque, puis le modèle, l’année et le moteur."
+            ? type === "moto"
+              ? "Choisissez la marque, puis le modèle, l’année et la cylindrée."
+              : "Choisissez la marque, puis le modèle, l’année et le moteur."
             : "Vérifiez les informations du véhicule de démonstration avant de l’enregistrer."}
         </p>
 
@@ -67,15 +76,9 @@ export default function EnregistrerVehicule() {
               </button>
             ))}
           </div>
-          {type === "moto" && (
-            <div className="pf-type-vehicule__moto" role="status">
-              <p className="pf-type-vehicule__moto-titre">Moto</p>
-              <p>Aucun modèle moto n’est disponible dans cette démonstration. Vous pouvez revenir à Voiture.</p>
-            </div>
-          )}
         </fieldset>
 
-        {type === "voiture" && (
+        {(
           <div className="pf-mode-vehicule" role="group" aria-label="Façon de choisir le véhicule">
             {[
               ["marque", "Par marque"],
@@ -94,9 +97,9 @@ export default function EnregistrerVehicule() {
           </div>
         )}
 
-        {parMarque && <ChoixParMarque onSaisieManuelle={() => setMode("manuel")} />}
+        {parMarque && <ChoixParMarque key={type} type={type} onSaisieManuelle={() => setMode("manuel")} />}
 
-        {type === "voiture" && mode === "manuel" && CHAMPS.map((c) => (
+        {mode === "manuel" && champs.map((c) => (
           <label key={c.id} className="pf-champ-vehicule">
             <span>{c.label}</span>
             <input
@@ -112,7 +115,7 @@ export default function EnregistrerVehicule() {
         ))}
 
         {!parMarque && (
-          <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta" disabled={type === "moto"}>
+          <Button type="submit" className="pf-pleine-largeur pf-carte-vehicule__cta">
             Enregistrer mon véhicule
           </Button>
         )}

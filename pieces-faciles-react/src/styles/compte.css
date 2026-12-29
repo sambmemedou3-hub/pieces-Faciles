@@ -529,3 +529,25 @@
   .pf-marque-mini__nom { font-size: 11px; line-height: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .pf-marque-mini { transition: none; } .pf-marque-mini:hover { transform: none; } }
+
+/* Voitures / Motos sur l'accueil */
+.pf-marques-accueil__types { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-marques-accueil__types .pf-chip { min-height: 44px; padding-inline: 18px; }
+.pf-marques-accueil__types .pf-chip[aria-pressed="true"] { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--text-inverse); }
+
+/* Pièces détachées moto (photos d'exemple) */
+.pf-pieces-moto { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.pf-pieces-moto__entete { display: flex; flex-direction: column; gap: 4px; }
+.pf-pieces-moto__titre { margin: 0; font: 700 16px/22px var(--font-display); color: var(--text-primary); }
+.pf-pieces-moto__aide { margin: 0; font: 400 13px/18px var(--font-ui); color: var(--text-secondary); }
+.pf-pieces-moto__liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.pf-piece-moto { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 12px; background: var(--surface-card); border: 1px solid var(--border-default); }
+.pf-piece-moto__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 4px; background: #fff; }
+.pf-piece-moto__categorie { font: 600 11px/15px var(--font-ui); color: var(--brand-primary); text-transform: uppercase; letter-spacing: .02em; }
+.pf-piece-moto__nom { font: 700 14px/19px var(--font-ui); color: var(--text-primary); }
+.pf-piece-moto__conseil { font: 400 12px/17px var(--font-ui); color: var(--text-secondary); }
+.pf-piece-moto__statut { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--brand-ui-soft); color: var(--brand-primary); font: 600 11px/16px var(--font-ui); }
+.pf-pieces-moto--compact .pf-pieces-moto__liste { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+@media (max-width: 560px) {
+  .pf-pieces-moto__liste, .pf-pieces-moto--compact .pf-pieces-moto__liste { grid-template-columns: 1fr 1fr; }
+}

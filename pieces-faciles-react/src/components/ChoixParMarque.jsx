@@ -3,17 +3,53 @@ import Button from "./Button.jsx";
 import { navigate } from "../router.js";
 import { majSession } from "../session.js";
 import { MARQUES, POPULAIRES, TOUTES } from "../data/marques.js";
+import { MARQUES_MOTO, POPULAIRES_MOTO, TOUTES_MOTO } from "../data/motos.js";
+import PiecesMoto from "./PiecesMoto.jsx";
 import { CLE_PRESELECTION } from "./MarquesAccueil.jsx";
 import { CREDITS_LOGOS, CREDITS_PHOTOS } from "../data/credits-images.js";
+import { CREDITS_MOTO } from "../data/credits-moto.js";
 
 const sansAccent = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const INCONNU = "Je ne connais pas le code";
+
+/** Données et libellés propres à chaque type de véhicule. */
+const CONFIG = {
+  voiture: {
+    marques: MARQUES,
+    populaires: POPULAIRES,
+    toutes: TOUTES,
+    placeholder: "Rechercher une marque · Ex. : Toyota",
+    etapeMoteur: "3. Moteur",
+    inconnu: "Je ne connais pas le code",
+    aideMoteur: "Codes d’exemple pour la démo. Le code exact figure sur la carte grise ou sur le bloc moteur.",
+    sansMoteur: "Sans code moteur, demandez au vendeur de confirmer la pièce.",
+  },
+  moto: {
+    marques: MARQUES_MOTO,
+    populaires: POPULAIRES_MOTO,
+    toutes: TOUTES_MOTO,
+    placeholder: "Rechercher une marque · Ex. : Yamaha",
+    etapeMoteur: "3. Cylindrée",
+    inconnu: "Je ne connais pas la cylindrée",
+    aideMoteur: "Cylindrées d’exemple pour la démo. La cylindrée figure sur la carte grise.",
+    sansMoteur: "Sans la cylindrée, demandez au vendeur de confirmer la pièce.",
+  },
+};
+
+/** Type de véhicule choisi sur l'accueil, s'il y en a un (sans effacer la présélection). */
+export function typePreselectionne() {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLE_PRESELECTION) || "null")?.type || null;
+  } catch {
+    return null;
+  }
+}
 
 /** Marque et modèle choisis sur l'accueil (effacés après l'affichage). */
-function lirePreselection() {
+function lirePreselection(type) {
   try {
     const p = JSON.parse(sessionStorage.getItem(CLE_PRESELECTION) || "null");
-    const marque = p && MARQUES.find((m) => m.id === p.marque);
+    if (!p || (p.type || "voiture") !== type) return null;
+    const marque = CONFIG[type].marques.find((m) => m.id === p.marque);
     const modele = marque?.modeles.find((mo) => mo.id === p.modele) || null;
     return marque ? { marque, modele } : null;
   } catch {
@@ -25,8 +61,10 @@ function lirePreselection() {
  * Recherche du véhicule par marque : marque → modèle → année → moteur → pièces compatibles.
  * Sans donnée pour un modèle, on le dit : aucune pièce n'est proposée comme compatible.
  */
-export default function ChoixParMarque({ onSaisieManuelle }) {
-  const [preselection] = useState(lirePreselection);
+export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
+  const cfg = CONFIG[type];
+  const { populaires: POP, toutes: TOUS, inconnu: INCONNU } = cfg;
+  const [preselection] = useState(() => lirePreselection(type));
   useEffect(() => {
     try {
       sessionStorage.removeItem(CLE_PRESELECTION);
@@ -43,7 +81,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
   const [enregistre, setEnregistre] = useState(false);
 
   const recherche = sansAccent(filtre.trim());
-  const trouvees = recherche ? TOUTES.filter((m) => sansAccent(m.nom).includes(recherche)) : [];
+  const trouvees = recherche ? TOUS.filter((m) => sansAccent(m.nom).includes(recherche)) : [];
 
   const Grille = ({ liste, titre }) => (
     <ul className="pf-marques__grille" aria-label={titre}>
@@ -102,7 +140,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
           </div>
           <label className="pf-marques__recherche">
             <span className="pf-visuellement-cache">Rechercher une marque</span>
-            <input type="search" placeholder="Rechercher une marque · Ex. : Toyota" value={filtre} onChange={(e) => setFiltre(e.target.value)} />
+            <input type="search" placeholder={cfg.placeholder} value={filtre} onChange={(e) => setFiltre(e.target.value)} />
           </label>
         </div>
         {recherche ? (
@@ -113,7 +151,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
           )
         ) : (
           <>
-            <Grille liste={POPULAIRES} titre="Marques populaires" />
+            <Grille liste={POP} titre="Marques populaires" />
             <div className="pf-marques__actions">
               <Button variant="secondary" aria-expanded={toutes} aria-controls="pf-toutes-marques" onClick={() => setToutes(!toutes)}>
                 {toutes ? "Masquer la liste" : "Toutes les marques ›"}
@@ -123,7 +161,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
             {toutes && (
               <div id="pf-toutes-marques" className="pf-marques">
                 <h3 className="pf-marques__sous-titre">Toutes les marques</h3>
-                <Grille liste={TOUTES} titre="Toutes les marques" />
+                <Grille liste={TOUS} titre="Toutes les marques" />
               </div>
             )}
           </>
@@ -203,7 +241,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
 
           {modele && annee && (
             <fieldset className="pf-marques__etape">
-              <legend>3. Moteur</legend>
+              <legend>{cfg.etapeMoteur}</legend>
               <div className="pf-marques__options">
                 {[...modele.moteurs, INCONNU].map((m) => (
                   <Button
@@ -220,9 +258,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
                   </Button>
                 ))}
               </div>
-              <p className="pf-marques__aide">
-                Codes d’exemple pour la démo. Le code exact figure sur la carte grise ou sur le bloc moteur.
-              </p>
+              <p className="pf-marques__aide">{cfg.aideMoteur}</p>
             </fieldset>
           )}
 
@@ -241,7 +277,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
                 </p>
               )}
               {moteur === INCONNU && (
-                <p className="pf-marques__aide">Sans code moteur, demandez au vendeur de confirmer la pièce.</p>
+                <p className="pf-marques__aide">{cfg.sansMoteur}</p>
               )}
               {enregistre ? (
                 <p className="pf-succes" role="status">VÉHICULE ENREGISTRÉ</p>
@@ -252,6 +288,7 @@ export default function ChoixParMarque({ onSaisieManuelle }) {
               )}
             </div>
           )}
+          {type === "moto" && modele && annee && moteur && <PiecesMoto />}
         </>
       )}
       <Credits />
@@ -273,6 +310,12 @@ function Credits() {
           <li key={id}>
             <a href={c.source} target="_blank" rel="noreferrer">{`Photo ${id}`}</a>
             {` · ${c.auteur} · ${c.licence}`}
+          </li>
+        ))}
+        {Object.entries(CREDITS_MOTO).map(([id, c]) => (
+          <li key={`moto-${id}`}>
+            <a href={c.source} target="_blank" rel="noreferrer">{`${c.type} ${id}`}</a>
+            {c.auteur ? ` · ${c.auteur} · ${c.licence}` : ` · ${c.licence}`}
           </li>
         ))}
         {Object.entries(CREDITS_LOGOS).map(([id, c]) => (
