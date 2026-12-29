@@ -1,6 +1,7 @@
 import { navigate } from "../router.js";
 import photoRadiateur from "../assets/article-radiateur.jpg";
 import photoExtracteurs from "../assets/article-extracteurs.jpg";
+import DemoExtracteur from "../components/DemoExtracteur.jsx";
 
 /**
  * Articles du catalogue en dehors des résultats compatibles
@@ -28,6 +29,7 @@ export const ARTICLES = [
     categorie: "OUTILLAGE · EXTRACTION",
     statut: "Outillage · dimensions à vérifier",
     photo: photoExtracteurs,
+    demo: true,
     description: "Coffret avec plusieurs embouts filetés.",
     point: {
       titre: "Dimensions à vérifier",
@@ -82,7 +84,8 @@ export default function ArticleCatalogue({ id }) {
         </button>
         <p className="pf-article__titre-page">Détail de l’article</p>
       </div>
-      <div className="pf-article__corps">
+      <div className={`pf-article__corps${a.demo ? " pf-article__corps--avec-demo" : ""}`}>
+        <div className="pf-article__colonne">
         <div className="pf-article__nom-bloc">
           <p className="pf-article__categorie">{a.categorie}</p>
           <h1 className="pf-article__nom">{a.nom}</h1>
@@ -110,6 +113,8 @@ export default function ArticleCatalogue({ id }) {
           <p className="pf-article__point-titre">{a.point.titre}</p>
           <p>{a.point.texte}</p>
         </div>
+        </div>
+        {a.demo && <DemoExtracteur />}
       </div>
     </main>
   );
