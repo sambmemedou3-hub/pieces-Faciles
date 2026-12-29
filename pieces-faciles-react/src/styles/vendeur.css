@@ -1209,3 +1209,13 @@
   .pf-btn--avec-logo.pf-btn--deux-logos { padding-left: 64px; padding-right: 16px; }
   .pf-paiement .pf-btn { white-space: normal; height: auto; min-height: 48px; text-align: center; }
 }
+
+/* Barre de langue en wolof : ouvrir l’aide + revenir au français */
+.pf-barre-langue__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pf-barre-langue__actions .pf-btn { width: auto; min-width: 160px; }
+.pf-barre-langue--wolof .pf-barre-langue__actions .pf-btn--secondary {
+  background: transparent; color: var(--text-inverse, #fff); border-color: var(--text-inverse, #fff);
+}
+@media (max-width: 640px) {
+  .pf-barre-langue__actions .pf-btn { flex: 1 1 0; min-width: 0; }
+}

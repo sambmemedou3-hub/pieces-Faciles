@@ -72,7 +72,7 @@ export default function EspaceVendeur() {
               Voir ma vitrine
             </Button>
             <p className="pf-boutique-acces__stats">
-              {enStock} pièce{enStock > 1 ? "s" : ""} disponible{enStock > 1 ? "s" : ""} · 128 vues (démo, 30 j)
+              {`${enStock} pièce${enStock > 1 ? "s" : ""} disponible${enStock > 1 ? "s" : ""}`} · 128 vues (démo, 30 j)
             </p>
             <Button
               variant="marque"
@@ -106,7 +106,7 @@ export default function EspaceVendeur() {
             <div className="pf-carte-vendeur pf-indicateur">
               <p className="pf-indicateur__libelle">Annonces actives</p>
               <p className="pf-indicateur__valeur">
-                {actives} annonce{actives > 1 ? "s" : ""} active{actives > 1 ? "s" : ""}
+                {`${actives} annonce${actives > 1 ? "s" : ""} active${actives > 1 ? "s" : ""}`}
               </p>
             </div>
             <div className="pf-carte-vendeur pf-indicateur">

@@ -10,11 +10,13 @@ import photoDemo from "../assets/photo-plaquettes-demo.jpg";
 import appareilPhoto from "../assets/appareil-photo.svg";
 import Fenetre from "../components/Fenetre.jsx";
 import BarreLangue from "../components/BarreLangue.jsx";
+import { useSession } from "../session.js";
 import { ouvrirDimbali } from "../components/Dimbali.jsx";
 import { AutresArticles } from "./ArticleCatalogue.jsx";
 import dosPlaquette from "../assets/reference-dos-plaquette.jpg";
 
 export default function Accueil({ section }) {
+  const { langue } = useSession();
   const sections = {
     haut: useRef(null),
     recherche: useRef(null),
@@ -57,7 +59,7 @@ export default function Accueil({ section }) {
         </div>
 
         {/* Langue : accès à l'aide en wolof */}
-        <BarreLangue bureauSeulement />
+        <BarreLangue bureauSeulement={langue !== "Wolof"} />
 
         {/* La bonne pièce */}
         <section ref={sections.haut} className="pf-hero">

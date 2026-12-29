@@ -56,3 +56,10 @@ export function appliquerTheme(theme) {
 }
 appliquerTheme(etat.theme);
 abonnes.add((s) => appliquerTheme(s.theme));
+
+/** Abonnement hors React (ex. traduction en wolof) : appelé à chaque changement et une fois tout de suite. */
+export function ecouterSession(f) {
+  abonnes.add(f);
+  f(etat);
+  return () => abonnes.delete(f);
+}

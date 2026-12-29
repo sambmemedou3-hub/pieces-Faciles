@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSession } from "./session.js";
 import { useRoute, navigate } from "./router.js";
 import Header from "./components/Header.jsx";
 import SimpleHeader from "./components/SimpleHeader.jsx";
@@ -31,6 +32,7 @@ export default function App() {
   const path = useRoute();
   // Section de l'accueil à atteindre (liens de navigation depuis une autre page)
   const [section, setSection] = useState(null);
+  const { langue } = useSession();
   useEffect(() => {
     if (path !== "/") setSection(null);
   }, [path]);
@@ -84,7 +86,11 @@ export default function App() {
       ) : (
         <Header onNavigate={allerSection} actif={racine === "historique" ? "historique" : null} wolof={racine === "aide-wolof"} boutonTheme={!racine} />
       )}
-      {["pieces", "piece", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />}
+      {langue === "Wolof" && racine && racine !== "aide-wolof" ? (
+        <BarreLangue />
+      ) : (
+        ["pieces", "piece", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />
+      )}
       {page}
       <Footer onNavigate={allerSection} wolof={racine === "aide-wolof"} />
       <NavMobile racine={racine} wolof={racine === "aide-wolof"} />

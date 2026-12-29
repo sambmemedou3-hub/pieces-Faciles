@@ -113,8 +113,7 @@ export default function MonCompte() {
           </div>
           {langue === "Wolof" && (
             <p className="pf-caption pf-muted" role="status">
-              Wolof enregistré comme langue préférée. L’aide en wolof est bilingue : le reste de la
-              démo reste en français. La barre « Langue et aide » l’indique sur chaque page.
+              Wolof enregistré comme langue préférée. Tout le site s’affiche en wolof ; les noms des pièces et les références restent en français.
             </p>
           )}
         </section>

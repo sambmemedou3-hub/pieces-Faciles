@@ -66,7 +66,7 @@ export default function AideWolof() {
         <div className="pf-wolof__langue-ligne">
           <h2 className="pf-fenetre__sous-titre" id="pf-langue">Làkk wi</h2>
           <div className="pf-wolof__duo" role="group" aria-labelledby="pf-langue">
-            <Button aria-pressed="true">Wolof</Button>
+            <Button aria-pressed="true" onClick={() => majSession({ langue: "Wolof" })}>Wolof</Button>
             <Button variant="secondary" aria-pressed="false" lang="fr" onClick={revenirEnFrancais}>Farañse</Button>
           </div>
         </div>

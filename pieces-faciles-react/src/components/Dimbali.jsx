@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useSession } from "../session.js";
 import iconeBlanche from "../assets/dimbali-blanc.svg";
 import iconeMarque from "../assets/dimbali-marque.svg";
 import pointe from "../assets/dimbali-pointe.svg";
@@ -143,7 +144,10 @@ function reponsePour(question) {
 export default function Dimbali({ racine, param }) {
   const [ouvert, setOuvert] = useState(false);
   const [vue, setVue] = useState("assistant"); // assistant | humain
-  const [langue, setLangue] = useState("Français");
+  // Le panneau s’ouvre dans la langue choisie pour le site (Mon compte ou barre de langue)
+  const { langue: langueSite } = useSession();
+  const [langue, setLangue] = useState(langueSite === "Wolof" ? "Wolof" : "Français");
+  useEffect(() => setLangue(langueSite === "Wolof" ? "Wolof" : "Français"), [langueSite]);
   const [reponse, setReponse] = useState("intro");
   const [question, setQuestion] = useState("");
   const [lecture, setLecture] = useState(null); // null | ok | indispo

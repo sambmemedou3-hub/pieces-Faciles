@@ -228,7 +228,7 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
 
         <section className="pf-catalogue">
           <h2 className="pf-carte-piece__nom">
-            {pieces.length} piste{pieces.length > 1 ? "s" : ""} à confirmer
+            {`${pieces.length} piste${pieces.length > 1 ? "s" : ""} à confirmer`}
           </h2>
           <div className="pf-raccourcis">
             <button
