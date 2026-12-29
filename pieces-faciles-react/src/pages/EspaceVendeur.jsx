@@ -96,6 +96,7 @@ export default function EspaceVendeur() {
           </Button>
           <Button as="a" href="#/ajouter-annonce" variant="secondary">Ajouter une annonce</Button>
           <Button as="a" href="#/demandes" variant="secondary">Demandes clients</Button>
+          <Button as="a" href="#/vente-assistee/appel" variant="secondary">Vendre par téléphone</Button>
           <p className="pf-caption pf-muted">
             Les modifications de stock sont partagées avec le parcours acheteur.
           </p>

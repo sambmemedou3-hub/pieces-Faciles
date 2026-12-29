@@ -1,0 +1,156 @@
+/* Vente assistée (maquettes 01 à 09) : vendeur, agent au téléphone, équipe du point relais */
+.pf-va {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-24, 24px) var(--space-16, 16px) var(--space-32, 32px);
+  gap: 0;
+}
+.pf-va--large { max-width: 1072px; }
+
+.pf-va__barre {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-radius: 16px 16px 0 0;
+}
+.pf-va--large .pf-va__barre { gap: 18px; padding: 16px 24px; }
+.pf-va__logo { width: 110px; height: 42px; object-fit: contain; flex: none; }
+.pf-va__espace { flex: 1; min-width: 0; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-va__fil { flex: 1; min-width: 0; font-family: var(--font-ui); font-weight: 600; font-size: 15px; line-height: 21px; color: var(--text-secondary); }
+.pf-va__role { flex: none; font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 17px; color: var(--brand-primary); }
+
+.pf-va__contenu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 18px;
+  background: var(--surface-subtle);
+  border-inline: 1px solid var(--border-default);
+}
+.pf-va--large .pf-va__contenu { padding: 24px; }
+.pf-va__entete { display: flex; flex-direction: column; gap: 8px; }
+.pf-va__surtitre { font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 17px; color: var(--brand-primary); white-space: pre-wrap; }
+.pf-va__titre { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 30px; color: var(--text-primary); }
+.pf-va--large .pf-va__titre { font-size: 28px; line-height: 39px; }
+.pf-va__intro { font-family: var(--font-ui); font-size: 15px; line-height: 21px; color: var(--text-secondary); }
+
+.pf-va__carte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: var(--surface-card);
+  border-radius: 12px;
+  min-width: 0;
+}
+.pf-va__carte--douce { background: var(--brand-ui-soft); }
+.pf-va__carte--compacte { padding: 12px; gap: 4px; align-self: stretch; }
+.pf-va__carte > * { max-width: 100%; }
+.pf-va__encart-titre { font-family: var(--font-ui); font-weight: 600; font-size: 15px; line-height: 21px; color: var(--text-primary); }
+.pf-va__encart-titre--marque { color: var(--brand-primary); }
+.pf-va__encart-titre--petit { font-size: 13px; line-height: 18px; }
+.pf-va__texte { font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.pf-va__note { font-family: var(--font-ui); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.pf-va__texte-fort { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-va__texte-fort--grand { font-size: 15px; line-height: 21px; }
+.pf-va__valeur { font-family: var(--font-ui); font-weight: 600; font-size: 18px; line-height: 25px; color: var(--text-primary); }
+.pf-va__sous-titre { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 25px; color: var(--text-primary); }
+.pf-va__sous-titre--petit { font-size: 16px; line-height: 22px; }
+.pf-va__prix { font-family: var(--font-ui); font-weight: 600; font-size: 18px; line-height: 25px; color: var(--brand-primary); }
+.pf-va__code-petit { flex: 1; font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--brand-primary); }
+.pf-va__etiquette { font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 17px; color: var(--brand-primary); }
+.pf-va__code { gap: 4px; padding: 12px 16px; }
+.pf-va__code-valeur { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 39px; color: var(--brand-primary); }
+
+.pf-va__pastille {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  background: var(--brand-ui-soft);
+  color: var(--brand-primary);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.pf-va__ligne { display: flex; align-items: center; gap: 8px; align-self: stretch; }
+.pf-va__ligne > :first-child { flex: 1; min-width: 0; }
+.pf-va__separateur { align-self: stretch; height: 1px; border: 0; margin: 0; background: var(--surface-subtle); }
+
+.pf-va__etapes { display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 0; list-style: none; align-self: stretch; }
+.pf-va__etape { display: flex; gap: 12px; align-items: flex-start; }
+.pf-va__etape + .pf-va__etape { padding-top: 14px; border-top: 1px solid var(--surface-subtle); }
+.pf-va__repere {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--brand-ui-soft); color: var(--brand-primary);
+  font-family: var(--font-ui); font-weight: 600; font-size: 13px; line-height: 18px;
+}
+.pf-va__etape-texte { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-family: var(--font-ui); }
+.pf-va__etape-texte strong { font-weight: 600; font-size: 15px; line-height: 21px; color: var(--text-primary); }
+.pf-va__etape-texte span { font-size: 14px; line-height: 19px; color: var(--text-secondary); }
+
+.pf-va__champ { display: flex; flex-direction: column; gap: 2px; font-family: var(--font-ui); font-weight: 600; }
+.pf-va__champ > :first-child { font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+.pf-va__champ > :last-child { margin: 0; font-size: 15px; line-height: 21px; color: var(--text-primary); }
+.pf-va__champ--case { padding: 10px; border-radius: 12px; background: var(--surface-subtle); min-width: 0; }
+.pf-va__grille { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; align-self: stretch; }
+
+.pf-va__colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.pf-va__colonnes > .pf-va__carte { gap: 14px; }
+
+.pf-va__photo { align-self: stretch; height: 172px; width: 100%; object-fit: contain; border-radius: 8px; }
+.pf-va__photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-self: stretch; }
+.pf-va__photos figure { display: flex; flex-direction: column; gap: 4px; margin: 0; min-width: 0; }
+.pf-va__photos img { display: block; width: 100%; height: 122px; object-fit: cover; border-radius: 8px; }
+.pf-va__photos figcaption { font-family: var(--font-ui); font-size: 12px; line-height: 17px; color: var(--text-secondary); }
+/* Détail : recadrage de la même image (agrandie 166 %) */
+.pf-va__recadrage { display: block; height: 122px; border-radius: 8px; overflow: hidden; position: relative; }
+.pf-va__photos .pf-va__recadrage img { max-width: none; position: absolute; left: -36.67%; top: -30%; width: 166.67%; height: auto; aspect-ratio: 1264 / 848; border-radius: 0; object-fit: cover; }
+
+.pf-va__motifs { border: 0; margin: 0; gap: 10px; align-items: stretch; }
+.pf-va__motifs legend { float: left; width: 100%; margin-bottom: 10px; padding: 0; }
+.pf-va__choix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+.pf-va__pied {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 18px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-default);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+}
+.pf-va__action { width: 100%; min-height: 54px; }
+.pf-va__action--second { min-height: 48px; }
+.pf-va__action--auto { width: auto; flex: none; padding-inline: 24px; }
+.pf-va__precision { font-family: var(--font-ui); font-size: 12px; line-height: 17px; color: var(--text-secondary); text-align: center; }
+.pf-va__precision--gauche { text-align: left; }
+.pf-va__pied-agent { display: flex; align-items: center; gap: 12px; padding: 4px 6px; }
+.pf-va__pied-agent > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+@media (max-width: 760px) {
+  .pf-va__colonnes { grid-template-columns: 1fr; }
+  .pf-va__pied-agent { flex-direction: column; align-items: stretch; }
+  .pf-va__action--auto { width: 100%; white-space: normal; }
+  .pf-va__barre .pf-va__fil { display: none; }
+}
+@media (max-width: 420px) {
+  .pf-va { padding-inline: 0; padding-top: 0; }
+  .pf-va__barre, .pf-va__pied { border-radius: 0; border-inline: 0; }
+  .pf-va__contenu { border-inline: 0; }
+  .pf-va__grille { grid-template-columns: 1fr; }
+}

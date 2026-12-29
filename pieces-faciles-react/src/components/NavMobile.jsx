@@ -9,7 +9,7 @@ import annonces from "../assets/onglet-annonces.svg";
 import demandes from "../assets/onglet-demandes.svg";
 
 // Pages du parcours vendeur : la barre affiche alors les onglets de la boutique.
-const VENDEUR = ["espace-vendeur", "creer-boutique", "boutique-enregistree", "ajouter-annonce", "demandes", "demande"];
+const VENDEUR = ["espace-vendeur", "creer-boutique", "boutique-enregistree", "ajouter-annonce", "demandes", "demande", "vente-assistee"];
 
 /** Barre d'onglets en bas d'écran, visible uniquement sur mobile (maquettes App). */
 // Libellés des onglets sur la page « Aide en wolof » (maquette App en wolof)
@@ -22,7 +22,7 @@ export default function NavMobile({ racine, wolof = false }) {
 
   const onglets = vendeur
     ? [
-        { nom: "Boutique", icone: boutique, vers: "/espace-vendeur", pages: ["espace-vendeur", "creer-boutique", "boutique-enregistree"] },
+        { nom: "Boutique", icone: boutique, vers: "/espace-vendeur", pages: ["espace-vendeur", "creer-boutique", "boutique-enregistree", "vente-assistee"] },
         { nom: "Annonces", icone: annonces, vers: "/ajouter-annonce", pages: ["ajouter-annonce"] },
         { nom: "Demandes", icone: demandes, vers: "/demandes", pages: ["demandes", "demande"] },
         { nom: "Historique", icone: historique, vers: "/historique", pages: ["historique"], petit: true },
