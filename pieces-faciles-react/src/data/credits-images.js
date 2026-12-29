@@ -1,5 +1,7 @@
 /** Sources et licences des logos et photos (Wikimedia Commons), relevées au téléchargement. */
 export const CREDITS_LOGOS = {
+  "peugeot": { "licence": "Emblème fourni par l’équipe du projet", "source": "" },
+  "citroen": { "licence": "Emblème fourni par l’équipe du projet", "source": "" },
   "audi": {
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg"

@@ -948,7 +948,7 @@ export const DICO = {
   "Voir les pièces pour ce véhicule": "Xool pjes yu oto bii",
   "Enregistrer ce véhicule": "Denc oto bii",
   "Crédits des logos et photos": "Fi logo ak foto yi jóge",
-  "Images issues de Wikimedia Commons. Les logos sont des marques déposées de leurs constructeurs, affichés seulement pour identifier le véhicule.": "Nataal yi jóge nañu ci Wikimedia Commons. Logo yi marqueu seen defarkat lañu, ñu wone leen rekk ngir xamme oto bi.",
+  "Images issues de Wikimedia Commons, sauf les emblèmes Peugeot et Citroën fournis par l’équipe du projet. Les logos sont des marques déposées de leurs constructeurs, affichés seulement pour identifier le véhicule.": "Nataal yi jóge nañu ci Wikimedia Commons, ba mu des logo Peugeot ak Citroën yi ekibu projet bi jox. Logo yi marqueu seen defarkat lañu, ñu wone leen rekk ngir xamme oto bi.",
 };
 
 /** Textes construits avec une valeur (nombre, nom de pièce, numéro). */

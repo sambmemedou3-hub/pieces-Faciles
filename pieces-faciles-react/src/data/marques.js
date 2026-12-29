@@ -3,7 +3,7 @@
  * Seuls trois modèles ont des pièces dans le catalogue : Toyota Corolla, Jeep Wrangler, Mercedes Classe C.
  * Les codes moteur sont des exemples à vérifier sur chaque véhicule.
  * Logos et photos : Wikimedia Commons, sous licence libre (voir credits-images.js).
- * Peugeot et Citroën n’ont pas de logo actuel sous licence libre : un sigle les remplace.
+ * Peugeot et Citroën : emblèmes fournis par l’équipe du projet (le sigle reste en secours).
  */
 import logoAudi from "../assets/marques/audi.png";
 import logoBmw from "../assets/marques/bmw.png";
@@ -22,6 +22,8 @@ import logoOpel from "../assets/marques/opel.png";
 import logoRenault from "../assets/marques/renault.png";
 import logoSkoda from "../assets/marques/skoda.png";
 import logoToyota from "../assets/marques/toyota.png";
+import logoPeugeot from "../assets/marques/peugeot.png";
+import logoCitroen from "../assets/marques/citroen.png";
 import logoVolkswagen from "../assets/marques/volkswagen.png";
 import photoM208 from "../assets/modeles/208.jpg";
 import photoM301 from "../assets/modeles/301.jpg";
@@ -56,7 +58,7 @@ export const MARQUES = [
   {
     id: "peugeot",
     nom: "Peugeot",
-    sigle: "PE",
+    sigle: "PE", logo: logoPeugeot,
     modeles: [
       { id: "301", nom: "301", photo: photoM301, annees: annees(2013, 2019), moteurs: ["EC5 · 1.6 L essence", "DV6 · 1.6 L diesel"] },
       { id: "208", nom: "208", photo: photoM208, annees: annees(2012, 2019), moteurs: ["EB2 · 1.2 L essence"] },
@@ -83,7 +85,7 @@ export const MARQUES = [
   { id: "mitsubishi", nom: "Mitsubishi", sigle: "MI", logo: logoMitsubishi, modeles: [{ id: "l200", nom: "L200", photo: photoL200, annees: annees(2015, 2020), moteurs: ["4N15 · 2.4 L diesel"] }] },
   { id: "ford", nom: "Ford", sigle: "FO", logo: logoFord, modeles: [{ id: "ranger", nom: "Ranger", photo: photoRanger, annees: annees(2012, 2018), moteurs: ["P5AT · 2.2 L diesel"] }] },
   { id: "volkswagen", nom: "Volkswagen", sigle: "VW", logo: logoVolkswagen, modeles: [{ id: "polo", nom: "Polo", photo: photoPolo, annees: annees(2010, 2017), moteurs: ["CGGB · 1.4 L essence"] }] },
-  { id: "citroen", nom: "Citroën", sigle: "CI", modeles: [{ id: "c-elysee", nom: "C-Elysée", photo: photoCElysee, annees: annees(2013, 2020), moteurs: ["EC5 · 1.6 L essence"] }] },
+  { id: "citroen", nom: "Citroën", sigle: "CI", logo: logoCitroen, modeles: [{ id: "c-elysee", nom: "C-Elysée", photo: photoCElysee, annees: annees(2013, 2020), moteurs: ["EC5 · 1.6 L essence"] }] },
   {
     id: "jeep",
     nom: "Jeep",

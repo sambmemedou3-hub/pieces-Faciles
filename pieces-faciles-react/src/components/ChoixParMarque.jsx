@@ -265,7 +265,7 @@ function Credits() {
     <details className="pf-marques__credits">
       <summary>Crédits des logos et photos</summary>
       <p>
-        Images issues de Wikimedia Commons. Les logos sont des marques déposées de leurs constructeurs, affichés
+        Images issues de Wikimedia Commons, sauf les emblèmes Peugeot et Citroën fournis par l’équipe du projet. Les logos sont des marques déposées de leurs constructeurs, affichés
         seulement pour identifier le véhicule.
       </p>
       <ul lang="fr">
@@ -277,7 +277,7 @@ function Credits() {
         ))}
         {Object.entries(CREDITS_LOGOS).map(([id, c]) => (
           <li key={id}>
-            <a href={c.source} target="_blank" rel="noreferrer">{`Logo ${id}`}</a>
+            {c.source ? <a href={c.source} target="_blank" rel="noreferrer">{`Logo ${id}`}</a> : `Logo ${id}`}
             {` · ${c.licence}`}
           </li>
         ))}
