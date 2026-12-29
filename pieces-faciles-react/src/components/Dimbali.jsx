@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSession } from "../session.js";
+import { analyser, libelleSource, masquer, repondre } from "../dimbali/moteur.js";
+import { GLOSSAIRE } from "../dimbali/sources.js";
+import { consentement, definirConsentement, noter } from "../dimbali/journal.js";
 import iconeBlanche from "../assets/dimbali-blanc.svg";
 import iconeMarque from "../assets/dimbali-marque.svg";
 import pointe from "../assets/dimbali-pointe.svg";
@@ -7,7 +10,12 @@ import pointe from "../assets/dimbali-pointe.svg";
 /**
  * Dimbali · Assistant IA (maquettes « Dimbali · Assistant IA », web et mobile).
  * Bouton flottant, invitation sur l'accueil, panneau Français / Wolof et relais humain.
- * Démonstration : réponses écrites à l'avance, aucun message réel n'est envoyé.
+ *
+ * Dimbali répond uniquement à partir de ses sources (src/dimbali/sources.js) : table
+ * référence ↔ véhicule, glossaire et FAQ. Il cite la source de chaque réponse de compatibilité,
+ * dit quand il ne sait pas et propose un humain. Questions sans réponse, transferts et avis
+ * sont notés (src/dimbali/journal.js) ; le texte n'est gardé qu'avec consentement, masqué.
+ * Démonstration : aucun message réel n'est envoyé.
  */
 
 const TEXTES = {
@@ -18,21 +26,23 @@ const TEXTES = {
     trouver: "Trouver ma pièce",
     expliquer: "Expliquer un mot",
     reference: "Je ne connais pas ma référence",
+    questionRef: "Je ne connais pas ma référence",
     question: "Écrire votre question…",
     micro: "Micro",
     microAide: "Appuyez pour parler. Votre voix n'est pas enregistrée.",
+    microActif: "Micro de démonstration : écrivez votre question dans le champ.",
     choix: {
       titre: "Choisissez un véhicule de démonstration",
       texte: "Touchez un véhicule pour le confirmer et reprendre votre demande.",
       vehicules: ["Utiliser la Toyota Corolla 2016", "Utiliser le Jeep Wrangler"],
       annuler: "Annuler",
     },
+    choisirVehicule: "Choisir mon véhicule",
     confirme: {
       etiquette: "Véhicule sélectionné",
       texte: "Votre demande est toujours ouverte. Compatibilité à confirmer.",
       changer: "Changer de véhicule",
     },
-    microActif: "Micro de démonstration : écrivez votre question dans le champ.",
     humain: "Parler à un humain",
     limites: "Je ne fais ni diagnostic, ni commande, ni paiement.",
     ecouter: "Écouter la réponse",
@@ -40,27 +50,26 @@ const TEXTES = {
     lectureIndispo: "Audio non disponible dans cet aperçu.",
     contexteTitre: "Compatibilité à confirmer",
     contexte: ["Référence de la pièce : 04465-0D150", "Véhicule : non indiqué sur la fiche."],
-    reponses: {
-      intro: { texte: "Bonjour, je suis Dimbali, une IA. Je peux vous aider à trouver une pièce ou à comprendre sa compatibilité." },
-      confirm: {
-        titre: "? Compatibilité à confirmer",
-        texte: "Je n’ai pas de lien vérifié entre cette référence et votre véhicule. Indiquez la marque, le modèle, l’année et la motorisation.",
-      },
-      unknown: {
-        titre: "→ Je ne sais pas encore",
-        texte: "Sans référence, choisissez votre véhicule pour affiner la recherche. Vous reprendrez ensuite votre demande ici.",
-        action: "Choisir mon véhicule",
-      },
-      glossary: {
-        titre: "i Les mots de la recherche",
-        texte: "OE : numéro du constructeur. VIN : numéro de châssis. Motorisation : type de moteur. Cylindrée : taille du moteur, en cm³ ou en litres.",
-        action: "Voir un exemple compatible",
-      },
-      valid: {
-        titre: "✓ Compatible avec votre Fara S1 2020 · 1.6",
-        texte: "Exemple fictif : le catalogue de démonstration associe la référence DEMO-160 à ce véhicule.",
-      },
+    trouverReponse: {
+      type: "precision-vehicule",
+      titre: "? Pour quel véhicule ?",
+      texte: "Indiquez la pièce et votre véhicule : marque, modèle, année et motorisation. Je vérifie dans la table de compatibilité.",
+      action: "vehicule",
+      resolu: true,
     },
+    glossaireTitre: "i Les mots de la recherche",
+    glossaireTexte: "Touchez un mot pour voir sa définition (glossaire Pièces Faciles).",
+    exempleVerifie: "Voir un exemple vérifié",
+    votreQuestion: "Votre question :",
+    aide: "Cette réponse m’a aidé ?",
+    oui: "Oui",
+    non: "Non",
+    pourquoi: "Qu’est-ce qui n’allait pas ?",
+    raisons: { compatibilite: "Compatibilité fausse", comprise: "Question mal comprise", autre: "Autre" },
+    merci: "Merci, c’est noté.",
+    merciNon: "Merci, c’est noté. Un humain peut reprendre votre demande.",
+    consentement: "J’accepte que mes questions servent à améliorer Dimbali (numéros et carte grise masqués).",
+    vieprivee: "N’écrivez ni votre numéro ni votre carte grise ici.",
   },
   Wolof: {
     sousTitre: "Ndimbal otomatik bu Pièces Faciles",
@@ -70,21 +79,23 @@ const TEXTES = {
     trouver: "Wut sama pjes",
     expliquer: "Leeralal ma baat bi",
     reference: "Xawma sama referaas",
+    questionRef: "xawma sama referaas",
     question: "Bindal sa laaj…",
     micro: "Waxal",
     microAide: "Bësal ngir wax. Duñu denc sa baat.",
+    microActif: "Micro bu misaal la : bindal sa laaj ci biir.",
     choix: {
       titre: "Tànnal benn oto ci misaal bii",
       texte: "Bësal ci oto bi nga tànn, te dellu ci sa laaj.",
       vehicules: ["Tànn Toyota Corolla 2016", "Tànn Jeep Wrangler"],
       annuler: "Neenal",
     },
+    choisirVehicule: "Tànnal sa oto",
     confirme: {
       etiquette: "Oto bi nga tànn",
       texte: "Sa laaj ubbeeku na ba tey. War nañu wóor ne pjes bi dëppoo na.",
       changer: "Soppi oto bi",
     },
-    microActif: "Micro bu misaal la : bindal sa laaj ci biir.",
     humain: "Wax ak nit",
     limites: "Du ma saytu sa oto, du ma jënd walla fey ci sa tur.",
     ecouter: "Déglul tontu bi",
@@ -92,27 +103,26 @@ const TEXTES = {
     lectureIndispo: "Amul audio ci misaal bii.",
     contexteTitre: "War nañu wóor ne dëppoo na",
     contexte: ["Referaas : 04465-0D150", "Oto bi : kenn waxu ko ci fiche bi."],
-    reponses: {
-      intro: { texte: "Salaamaalekum ! Dimbali laa tudd. Man naa la dimbali nga gis pjes bi ngay wut." },
-      confirm: {
-        titre: "? War nañu wóor ne dëppoo na",
-        texte: "Amuma firnde ne referaas bii dëppoo na ak sa oto. Waxal mark, model, at ak moteer bi.",
-      },
-      unknown: {
-        titre: "→ Xawma ko léegi",
-        texte: "Soo xamul referaas bi, tànnal sa oto ngir wut pjes bi. Su ko defee, dinga dellusi ci sa laaj fii.",
-        action: "Tànnal sa oto",
-      },
-      glossary: {
-        titre: "i Baat yi ci wut gi",
-        texte: "OE : nimero bu tabaxkat bi. VIN : nimero saasi bi. Motorisation : xeetu moteer bi. Cylindrée : tolluwaayu moteer bi.",
-        action: "Gis misaal bu dëppoo",
-      },
-      valid: {
-        titre: "✓ Dëppoo na ak Fara S1 2020 · 1.6",
-        texte: "Misaal rekk : referaas DEMO-160 dëppoo na ak oto bii ci katalog bu misaal bi.",
-      },
+    trouverReponse: {
+      type: "precision-vehicule",
+      titre: "? Ban oto ?",
+      texte: "Waxal pjes bi ak sa oto : mark, modeel, at ak motëer. Dinaa seetal ci table dëppoo bi.",
+      action: "vehicule",
+      resolu: true,
     },
+    glossaireTitre: "i Baat yi ci wut gi",
+    glossaireTexte: "Bësal ci benn baat ngir gis lu muy tekki.",
+    exempleVerifie: "Gis misaal bu ñu seetal",
+    votreQuestion: "Sa laaj :",
+    aide: "Tontu bii dimbali na la ?",
+    oui: "Waaw",
+    non: "Déedéet",
+    pourquoi: "Lan moo baaxul ?",
+    raisons: { compatibilite: "Dëppoo bi baaxul", comprise: "Dégguñu sama laaj", autre: "Leneen" },
+    merci: "Jërëjëf, bind naa ko.",
+    merciNon: "Jërëjëf, bind naa ko. Nit mën na jël sa laaj.",
+    consentement: "Nangu naa ñu jëfandikoo samay laaj ngir gëna baaxal Dimbali (nimero ak kart gris dañuy nëbbu).",
+    vieprivee: "Bul bind fii sa nimero walla sa kart gris.",
   },
 };
 
@@ -124,7 +134,11 @@ export function ouvrirDimbali() {
 /** Pages où les maquettes placent le bouton flottant. */
 const PAGES = ["", "pieces", "piece", "vehicule", "enregistrer-vehicule", "vehicule-enregistre"];
 const CLE_INVITATION = "pf-dimbali-invitation-fermee";
-const VEHICULES_DEMO = ["Toyota Corolla 2016", "Jeep Wrangler"];
+const VEHICULES_DEMO = [
+  { nom: "Toyota Corolla 2016", marque: "Toyota", modele: "Corolla", annee: 2016 },
+  { nom: "Jeep Wrangler", marque: "Jeep", modele: "Wrangler", annee: null },
+];
+const SANS_AVIS = ["accueil", "glossaire-liste", "humain"];
 
 /** Voix de l'appareil pour la langue du panneau (wolof : « wo », sinon aucune). */
 function voixPour(langue) {
@@ -133,13 +147,7 @@ function voixPour(langue) {
   return voix.find((v) => v.lang?.toLowerCase().replace("_", "-").startsWith(code)) || null;
 }
 
-/** Réponse écrite à l'avance selon les mots de la question (démonstration). */
-function reponsePour(question) {
-  const q = question.toLowerCase();
-  if (/\b(oe|vin|mot|motorisation|cylindr|baat)\b/.test(q)) return "glossary";
-  if (/(connais pas|sais pas|sans r[ée]f|xawma)/.test(q)) return "unknown";
-  return "confirm";
-}
+const maintenant = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
 
 export default function Dimbali({ racine, param }) {
   const [ouvert, setOuvert] = useState(false);
@@ -148,12 +156,17 @@ export default function Dimbali({ racine, param }) {
   const { langue: langueSite } = useSession();
   const [langue, setLangue] = useState(langueSite === "Wolof" ? "Wolof" : "Français");
   useEffect(() => setLangue(langueSite === "Wolof" ? "Wolof" : "Français"), [langueSite]);
-  const [reponse, setReponse] = useState("intro");
+  const [rep, setRep] = useState(() => repondre("bonjour", { langue: langueSite }));
+  const [derniere, setDerniere] = useState(null); // dernière question posée (pour la reprendre avec un véhicule)
   const [question, setQuestion] = useState("");
   const [lecture, setLecture] = useState(null); // null | ok | indispo
   const [micro, setMicro] = useState(false);
   const [relais, setRelais] = useState(false);
-  const [vehiculeDemo, setVehiculeDemo] = useState(null); // null | "choix" | nom du véhicule
+  const [choixVehicule, setChoixVehicule] = useState(false);
+  const [vehicule, setVehicule] = useState(null); // un des VEHICULES_DEMO
+  const [avis, setAvis] = useState(null); // null | "oui" | "non" | "raison" | "fini-non"
+  const [accord, setAccord] = useState(consentement);
+  const [raisonTransfert, setRaisonTransfert] = useState("demande");
   const [invitation, setInvitation] = useState(() => {
     try {
       return sessionStorage.getItem(CLE_INVITATION) !== "1";
@@ -166,8 +179,13 @@ export default function Dimbali({ racine, param }) {
 
   const visible = PAGES.includes(racine || "");
   const t = TEXTES[langue];
-  const r = t.reponses[reponse];
   const contexte = racine === "piece" && param === "plaquettes";
+  const ctx = () => ({ langue, vehicule, ref: contexte ? "04465-0D150" : null });
+
+  // La réponse d'accueil suit la langue du panneau
+  useEffect(() => {
+    if (rep.type === "accueil") setRep(repondre("bonjour", { langue }));
+  }, [langue]);
 
   const fermerInvitation = () => {
     setInvitation(false);
@@ -209,11 +227,42 @@ export default function Dimbali({ racine, param }) {
     return () => document.removeEventListener("keydown", surTouche);
   }, [ouvert, vue]);
 
-  const repondre = (cle) => {
-    setReponse(cle);
-    setVehiculeDemo(null);
+  const afficher = (r) => {
+    setRep(r);
+    setChoixVehicule(false);
     setLecture(null);
+    setAvis(null);
+  };
+
+  /** Pose une question au moteur, mesure le temps de réponse et la note au journal. */
+  const poser = (texte, contexteQuestion = ctx()) => {
+    const debut = maintenant();
+    const r = repondre(texte, contexteQuestion);
+    const ms = Math.round(maintenant() - debut);
+    noter({ type: "reponse", reponse: r.type, resolu: r.resolu, langue, mode: micro ? "voix" : "texte", ms, question: texte });
+    setDerniere(texte);
+    afficher(r);
     setMicro(false);
+    if (r.type === "humain") allerHumain("demande");
+  };
+
+  const choisirVehicule = (v) => {
+    setVehicule(v);
+    setChoixVehicule(false);
+    // On reprend la dernière question avec ce véhicule (ou la pièce de la fiche ouverte)
+    if (derniere || contexte) poser(derniere || "04465-0D150", { ...ctx(), vehicule: v });
+  };
+
+  const allerHumain = (raison) => {
+    noter({ type: "transfert", raison, langue });
+    setRaisonTransfert(raison);
+    setVue("humain");
+    setRelais(false);
+  };
+
+  const donnerAvis = (utile, raison) => {
+    noter({ type: "avis", utile, raison: raison || null, reponse: rep.type, langue });
+    setAvis(utile ? "oui" : "fini-non");
   };
 
   const ecouter = () => {
@@ -225,10 +274,9 @@ export default function Dimbali({ racine, param }) {
       setLecture("indispo");
       return;
     }
-    const morceaux = [r.titre?.replace(/^[?→i✓]\s*/, "")];
-    if (reponse === "unknown" && vehiculeDemo === "choix") morceaux.push(t.choix.titre, t.choix.texte);
-    else if (reponse === "unknown" && vehiculeDemo) morceaux.push(t.confirme.etiquette, vehiculeDemo, t.confirme.texte);
-    else morceaux.push(r.texte);
+    const morceaux = choixVehicule
+      ? [t.choix.titre, t.choix.texte]
+      : [rep.titre?.replace(/^[?→i✓]\s*/, ""), rep.texte, libelleSource(rep.source, langue)];
     synthese.cancel();
     const u = new SpeechSynthesisUtterance(morceaux.filter(Boolean).join(". "));
     u.voice = voix;
@@ -240,11 +288,21 @@ export default function Dimbali({ racine, param }) {
   const envoyerQuestion = (e) => {
     e.preventDefault();
     if (!question.trim()) return;
-    repondre(reponsePour(question));
+    poser(question);
     setQuestion("");
   };
 
   if (!visible) return null;
+
+  const source = libelleSource(rep.source, langue);
+  const raisonsTransfert = {
+    "sans-reponse": "Dimbali n’a pas trouvé de réponse dans ses sources.",
+    "a-confirmer": "Compatibilité déclarée, à confirmer.",
+    "avis-negatif": "Réponse jugée inutile.",
+    demande: "Demande de l’utilisateur.",
+  };
+  const raisonDepuisReponse = () =>
+    !rep.resolu ? "sans-reponse" : rep.type === "a-confirmer" ? "a-confirmer" : avis === "fini-non" ? "avis-negatif" : "demande";
 
   return (
     <div className="pf-dimbali">
@@ -300,65 +358,136 @@ export default function Dimbali({ racine, param }) {
               )}
 
               <div className="pf-dimbali__reponse" aria-live="polite">
-                {r.titre && <p className="pf-dimbali__reponse-titre">{r.titre}</p>}
-                {reponse === "unknown" && vehiculeDemo === "choix" ? (
+                {rep.masquee && rep.type !== "accueil" && (
+                  <p className="pf-dimbali__petit pf-dimbali__question">
+                    {t.votreQuestion} « {rep.masquee} »
+                  </p>
+                )}
+
+                {choixVehicule ? (
                   <div className="pf-dimbali__choix">
                     <p className="pf-dimbali__reponse-titre">{t.choix.titre}</p>
                     <p className="pf-dimbali__reponse-texte">{t.choix.texte}</p>
                     {t.choix.vehicules.map((libelle, i) => (
-                      <button key={libelle} type="button" className="pf-dimbali__btn" onClick={() => { setVehiculeDemo(VEHICULES_DEMO[i]); setLecture(null); }}>
+                      <button key={libelle} type="button" className="pf-dimbali__btn" onClick={() => choisirVehicule(VEHICULES_DEMO[i])}>
                         {libelle}
                       </button>
                     ))}
-                    <button type="button" className="pf-dimbali__btn pf-dimbali__btn--sans-contour" onClick={() => setVehiculeDemo(null)}>
+                    <button type="button" className="pf-dimbali__btn pf-dimbali__btn--sans-contour" onClick={() => setChoixVehicule(false)}>
                       {t.choix.annuler}
                     </button>
                   </div>
-                ) : reponse === "unknown" && vehiculeDemo ? (
-                  <div className="pf-dimbali__confirme">
-                    <p className="pf-dimbali__confirme-etiquette">{t.confirme.etiquette}</p>
-                    <p className="pf-dimbali__confirme-nom">{vehiculeDemo}</p>
-                    <p className="pf-dimbali__confirme-texte">{t.confirme.texte}</p>
-                    <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => setVehiculeDemo("choix")}>
-                      {t.confirme.changer}
-                    </button>
-                  </div>
                 ) : (
-                  <p className="pf-dimbali__reponse-texte">{r.texte}</p>
+                  <>
+                    {vehicule && !(rep.masquee && analyser(rep.masquee).vehicule?.modele !== undefined && analyser(rep.masquee).vehicule.modele !== vehicule.modele) && (
+                      <div className="pf-dimbali__confirme">
+                        <p className="pf-dimbali__confirme-etiquette">{t.confirme.etiquette}</p>
+                        <p className="pf-dimbali__confirme-nom">{vehicule.nom}</p>
+                        {!["compatible", "a-confirmer", "sans-donnee"].includes(rep.type) && (
+                          <p className="pf-dimbali__confirme-texte">{t.confirme.texte}</p>
+                        )}
+                        <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => setChoixVehicule(true)}>
+                          {t.confirme.changer}
+                        </button>
+                      </div>
+                    )}
+
+                    {rep.titre && <p className={`pf-dimbali__reponse-titre pf-dimbali__reponse-titre--${rep.type}`}>{rep.titre}</p>}
+                    <p className="pf-dimbali__reponse-texte">{rep.texte}</p>
+
+                    {rep.type === "glossaire-liste" && (
+                      <div className="pf-dimbali__mots">
+                        {GLOSSAIRE.map((g) => {
+                          const e = langue === "Wolof" ? g.wo : g.fr;
+                          return (
+                            <button
+                              key={g.id}
+                              type="button"
+                              className="pf-dimbali__btn"
+                              onClick={() => afficher({ type: "glossaire", titre: `i ${e.terme}`, texte: e.definition, resolu: true, source: { glossaire: g.id } })}
+                            >
+                              {e.terme}
+                            </button>
+                          );
+                        })}
+                        <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => poser("DEMO-160 Fara S1 2020")}>
+                          {t.exempleVerifie}
+                        </button>
+                      </div>
+                    )}
+
+                    {source && (
+                      <p className={`pf-dimbali__source${rep.source?.valideeLe ? " pf-dimbali__source--verifiee" : ""}`}>{source}</p>
+                    )}
+
+                    {rep.action === "vehicule" && !vehicule && (
+                      <button type="button" className="pf-dimbali__btn" onClick={() => { setChoixVehicule(true); setLecture(null); }}>
+                        {t.choisirVehicule}
+                      </button>
+                    )}
+                    {(rep.action === "humain" || !rep.resolu) && rep.type !== "humain" && (
+                      <button type="button" className="pf-dimbali__btn pf-dimbali__btn--plein" onClick={() => allerHumain(raisonDepuisReponse())}>
+                        {t.humain}
+                      </button>
+                    )}
+                  </>
                 )}
-                {r.action && !(reponse === "unknown" && vehiculeDemo) && (
-                  <button
-                    type="button"
-                    className="pf-dimbali__btn"
-                    onClick={() => {
-                      if (reponse === "unknown") {
-                        setVehiculeDemo("choix");
-                        setLecture(null);
-                      } else repondre("valid");
-                    }}
-                  >
-                    {r.action}
-                  </button>
-                )}
+
                 <button type="button" className="pf-dimbali__ecouter" onClick={ecouter}>
                   {t.ecouter}
                 </button>
-                {lecture && (
-                  <p className="pf-dimbali__petit">{lecture === "ok" ? t.lecture : t.lectureIndispo}</p>
+                {lecture && <p className="pf-dimbali__petit">{lecture === "ok" ? t.lecture : t.lectureIndispo}</p>}
+
+                {!choixVehicule && !SANS_AVIS.includes(rep.type) && (
+                  <div className="pf-dimbali__avis">
+                    {avis === null && (
+                      <>
+                        <p className="pf-dimbali__etiquette">{t.aide}</p>
+                        <div className="pf-dimbali__duo">
+                          <button type="button" className="pf-dimbali__btn" onClick={() => donnerAvis(true)}>
+                            {t.oui}
+                          </button>
+                          <button type="button" className="pf-dimbali__btn" onClick={() => setAvis("raison")}>
+                            {t.non}
+                          </button>
+                        </div>
+                      </>
+                    )}
+                    {avis === "raison" && (
+                      <>
+                        <p className="pf-dimbali__etiquette">{t.pourquoi}</p>
+                        {Object.entries(t.raisons).map(([cle, libelle]) => (
+                          <button key={cle} type="button" className="pf-dimbali__btn" onClick={() => donnerAvis(false, cle)}>
+                            {libelle}
+                          </button>
+                        ))}
+                      </>
+                    )}
+                    {avis === "oui" && <p className="pf-dimbali__petit" role="status">{t.merci}</p>}
+                    {avis === "fini-non" && <p className="pf-dimbali__petit" role="status">{t.merciNon}</p>}
+                  </div>
                 )}
               </div>
 
               <div className="pf-dimbali__suggestions">
                 <p className="pf-dimbali__etiquette">{t.suggestions}</p>
                 <div className="pf-dimbali__duo">
-                  <button type="button" className="pf-dimbali__btn" onClick={() => repondre("confirm")}>
+                  <button
+                    type="button"
+                    className="pf-dimbali__btn"
+                    onClick={() => (contexte ? poser("04465-0D150") : afficher(t.trouverReponse))}
+                  >
                     {t.trouver}
                   </button>
-                  <button type="button" className="pf-dimbali__btn" onClick={() => repondre("glossary")}>
+                  <button
+                    type="button"
+                    className="pf-dimbali__btn"
+                    onClick={() => afficher({ type: "glossaire-liste", titre: t.glossaireTitre, texte: t.glossaireTexte, resolu: true })}
+                  >
                     {t.expliquer}
                   </button>
                 </div>
-                <button type="button" className="pf-dimbali__btn" onClick={() => repondre("unknown")}>
+                <button type="button" className="pf-dimbali__btn" onClick={() => poser(t.questionRef)}>
                   {t.reference}
                 </button>
               </div>
@@ -371,6 +500,7 @@ export default function Dimbali({ racine, param }) {
                   onChange={(e) => setQuestion(e.target.value)}
                   placeholder={t.question}
                   aria-label={t.question.replace("…", "")}
+                  maxLength={200}
                 />
                 <button
                   type="button"
@@ -382,18 +512,23 @@ export default function Dimbali({ racine, param }) {
                 </button>
               </form>
               <p className="pf-dimbali__petit" aria-live="polite">{micro ? t.microActif : t.microAide}</p>
+              <p className="pf-dimbali__petit">{t.vieprivee}</p>
 
-              <button
-                type="button"
-                className="pf-dimbali__btn pf-dimbali__btn--neutre"
-                onClick={() => {
-                  setVue("humain");
-                  setRelais(false);
-                }}
-              >
+              <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => allerHumain(raisonDepuisReponse())}>
                 {t.humain}
               </button>
               <p className="pf-dimbali__petit">{t.limites}</p>
+              <label className="pf-dimbali__accord">
+                <input
+                  type="checkbox"
+                  checked={accord}
+                  onChange={(e) => {
+                    setAccord(e.target.checked);
+                    definirConsentement(e.target.checked);
+                  }}
+                />
+                <span>{t.consentement}</span>
+              </label>
             </>
           ) : (
             <>
@@ -407,11 +542,13 @@ export default function Dimbali({ racine, param }) {
               <div className="pf-dimbali__resume">
                 <p className="pf-dimbali__resume-titre">Résumé de la demande</p>
                 <p>
-                  Véhicule : {reponse === "unknown" && vehiculeDemo && vehiculeDemo !== "choix" ? vehiculeDemo : "à préciser"}
+                  Véhicule : {vehicule ? vehicule.nom : "à préciser"}
                   <br />
-                  Référence : {contexte ? "04465-0D150" : "non renseignée"}
+                  Référence : {contexte ? "04465-0D150" : rep.source?.ref || "non renseignée"}
                   <br />
-                  Question : cette pièce convient-elle à mon véhicule ?
+                  Question : {derniere ? masquer(derniere) : "cette pièce convient-elle à mon véhicule ?"}
+                  <br />
+                  Raison du transfert : {raisonsTransfert[raisonTransfert]}
                 </p>
               </div>
               <button type="button" className="pf-dimbali__btn pf-dimbali__btn--plein pf-dimbali__btn--titre" onClick={() => setRelais(true)}>

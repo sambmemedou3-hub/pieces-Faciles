@@ -47,7 +47,7 @@ export default function App() {
   // Console de gestion : mise en page propre (navigation latérale, sans en-tête ni pied du site)
   if (racine === "admin") {
     if (param === "acces") return <AdminAcces />;
-    const vues = ["annonces", "dossier", "vendeurs", "globale", "toutes", "equipe", "parametres", "journal"];
+    const vues = ["annonces", "dossier", "vendeurs", "globale", "toutes", "equipe", "parametres", "journal", "dimbali"];
     return <Admin vue={vues.includes(param) ? param : "ensemble"} id={param2} />;
   }
 

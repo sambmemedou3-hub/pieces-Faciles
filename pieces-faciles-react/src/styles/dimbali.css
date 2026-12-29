@@ -220,3 +220,32 @@
 [data-theme="sombre"] .pf-dimbali__ouvrir { border-color: var(--brand-primary); }
 [data-theme="sombre"] .pf-dimbali__panneau { box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5); }
 [data-theme="sombre"] .pf-dimbali__confirme { background: var(--surface-card); }
+
+/* ===== Réponses fondées sur les sources ===== */
+.pf-dimbali__question { font-style: italic; overflow-wrap: anywhere; }
+.pf-dimbali__reponse-titre--compatible { color: var(--state-success); }
+.pf-dimbali__reponse-titre--sans-donnee,
+.pf-dimbali__reponse-titre--inconnu { color: var(--text-secondary); }
+.pf-dimbali__source {
+  margin: 2px 0 0; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--border-default); background: var(--surface-subtle);
+  font-size: 12px; line-height: 17px; color: var(--text-secondary); overflow-wrap: anywhere;
+}
+.pf-dimbali__source--verifiee { border-color: var(--state-success); }
+.pf-dimbali__mots { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-dimbali__mots .pf-dimbali__btn { margin-top: 0; }
+.pf-dimbali__avis { display: flex; flex-direction: column; gap: 6px; padding-top: 8px; border-top: 1px solid var(--border-default); }
+.pf-dimbali__avis .pf-dimbali__btn { margin-top: 0; }
+.pf-dimbali__accord { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; line-height: 17px; color: var(--text-secondary); cursor: pointer; }
+.pf-dimbali__accord input { width: 18px; height: 18px; margin: 0; flex: none; accent-color: var(--action-ui-fill); }
+
+/* ===== Console › Dimbali · qualité ===== */
+.pf-admin__ok { color: var(--state-success); font-weight: 600; }
+.pf-admin__alerte { color: var(--state-danger, #b3261e); font-weight: 600; }
+.pf-admin__semaine { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-top: 1px solid var(--border-default); }
+.pf-admin__semaine ul { margin: 0; padding-left: 18px; }
+.pf-admin__table-glossaire { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.pf-admin__table-glossaire th,
+.pf-admin__table-glossaire td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border-default); }
+.pf-admin__table-glossaire th { color: var(--text-secondary); font-weight: 600; background: var(--surface-subtle); }
+.pf-admin__carte code { font-size: 13px; padding: 1px 4px; border-radius: 4px; background: var(--surface-subtle); }

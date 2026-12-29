@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "../components/Button.jsx";
 import Fenetre from "../components/Fenetre.jsx";
+import AdminDimbali from "./AdminDimbali.jsx";
 import logo from "../assets/logo.png";
 import searchIcon from "../assets/search.svg";
 import { navigate } from "../router.js";
@@ -192,6 +193,7 @@ export default function Admin({ vue = "ensemble", id }) {
   else if (vue === "equipe") contenu = <Equipe admin={admin} setInfo={setInfo} voirRoles={() => setRoles(true)} />;
   else if (vue === "parametres") contenu = <Parametres admin={admin} />;
   else if (vue === "journal") contenu = <Journal admin={admin} />;
+  else if (vue === "dimbali") contenu = <AdminDimbali />;
   else contenu = <VueEnsemble admin={admin} setInfo={setInfo} />;
 
   return (
@@ -207,6 +209,7 @@ export default function Admin({ vue = "ensemble", id }) {
             {lienNav("ensemble", "Vue d’ensemble", "/admin")}
             {lienNav("annonces", "Annonces", estSuper ? "/admin/toutes" : "/admin/annonces")}
             {lienNav("vendeurs", "Vendeurs", "/admin/vendeurs")}
+            {lienNav("dimbali", "Dimbali · qualité", "/admin/dimbali")}
           </nav>
           {estSuper && (
             <nav className="pf-admin__nav-liste" aria-label="Super admin">
