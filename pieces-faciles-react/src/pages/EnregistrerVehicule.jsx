@@ -30,7 +30,10 @@ export default function EnregistrerVehicule() {
     <main className="pf-vehicule">
       <form className="pf-carte-vehicule" onSubmit={enregistrer}>
         <p className="pf-surtitre-compte pf-surtitre-compte--brand">MON VÉHICULE</p>
-        <h1 className="pf-carte-vehicule__titre">Enregistrer un véhicule</h1>
+        <h1 className="pf-carte-vehicule__titre">
+          <span className="pf-bureau-texte">Enregistrer un véhicule</span>
+          <span className="pf-mobile-texte">Choisissez votre véhicule</span>
+        </h1>
         <p className="pf-connexion__texte">
           Vérifiez les informations du véhicule de démonstration avant de l’enregistrer.
         </p>

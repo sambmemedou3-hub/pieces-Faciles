@@ -65,9 +65,12 @@ export default function Accueil({ section }) {
             <div className="pf-hero__promesse">
               <p className="pf-eyebrow">CATALOGUE PIÈCES FACILES</p>
               <h1 className="pf-h2">
-                Pièces auto à Dakar,
-                <br />
-                par véhicule.
+                <span className="pf-bureau-texte">
+                  Pièces auto à Dakar,
+                  <br />
+                  par véhicule.
+                </span>
+                <span className="pf-mobile-texte">Trouvez votre pièce</span>
               </h1>
               <p className="pf-body pf-muted">
                 Cherchez par véhicule ou par référence. Contactez le vendeur pour
