@@ -915,6 +915,8 @@ export const DICO = {
   "04 / 04 · CORRECTION": "04 / 04 · DEFAR",
   // Recherche par marque
   "Par marque": "Ci marque",
+  "Trouver par véhicule": "Wut ci sa oto",
+  "Touchez la marque de votre véhicule : ses modèles s’affichent.": "Bësal ci marqueu sa oto : modeel yi dinañu feeñ.",
   "Saisie manuelle": "Bind ak loxo",
   "Marques": "Marque yi",
   "Marques populaires": "Marque yi gën a siiw",
@@ -985,6 +987,8 @@ export const MOTIFS = [
   [/^Codes moteur · (.+)$/, "Kodu moteer · $1"],
   [/^(\d+) véhicules? sélectionnés? : (.+)$/, "$1 oto yu ñu tànn : $2"],
   [/^(\d+) modèles? dans la démo$/, "$1 modeel ci demo bi"],
+  [/^Modèles (.+)$/, "Modeeli $1"],
+  [/^Pas encore de modèle (.+) dans la démo\.$/, "Amagul benn modeel $1 ci demo bi."],
   [/^(.+) · ([\d.]+) L essence$/, "$1 · $2 L esaans"],
   [/^(.+) · à préciser$/, "$1 · war nañu ko leral"],
   [/^(\d+) pièces à confirmer$/, "$1 pjes yu dëggalagul"],

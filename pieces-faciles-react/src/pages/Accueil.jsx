@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import Button from "../components/Button.jsx";
 import { navigate } from "../router.js";
 import { MODELES, CATEGORIES, EN_STOCK, ETAPES } from "../data/catalogue.js";
+import MarquesAccueil from "../components/MarquesAccueil.jsx";
 import heroImage from "../assets/hero-plaquettes.png";
 import boutique from "../assets/rencontre-boutique.jpg";
 import chevron from "../assets/chevron.svg";
@@ -188,6 +189,8 @@ export default function Accueil({ section }) {
             )}
 
           </div>
+
+          <MarquesAccueil />
 
           <div className="pf-correspondances">
             <h3 className="pf-h3">Pièces correspondantes</h3>

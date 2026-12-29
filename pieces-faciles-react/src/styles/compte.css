@@ -501,3 +501,31 @@
   .pf-marques__credits ul { columns: 1; }
   .pf-marque__logo { height: 52px; }
 }
+
+/* Accueil · Trouver par véhicule : tous les logos visibles, modèles au clic */
+.pf-marques-accueil { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.pf-marques-accueil__aide { font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text-secondary); margin: 0; }
+.pf-marques-accueil__logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+.pf-marque-mini {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; min-height: 96px; padding: 10px 6px; border-radius: 14px; cursor: pointer;
+  background: var(--surface-card); border: 1px solid var(--border-default);
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+.pf-marque-mini:hover { transform: translateY(-2px); border-color: var(--brand-primary); }
+.pf-marque-mini:focus-visible { outline: 3px solid var(--brand-primary); outline-offset: 2px; }
+.pf-marque-mini[aria-pressed="true"] { border: 2px solid var(--brand-primary); background: var(--brand-ui-soft); }
+.pf-marque-mini__logo { width: 100%; max-width: 76px; height: 44px; object-fit: contain; padding: 3px 5px; border-radius: 8px; background: #fff; }
+.pf-marque-mini__nom { font-family: var(--font-ui); font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-primary); text-align: center; overflow-wrap: anywhere; }
+.pf-marques-accueil__modeles { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: var(--surface-subtle); }
+.pf-marques-accueil__titre-modeles { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 16px; line-height: 22px; color: var(--text-primary); }
+.pf-marques-accueil__vide { margin: 0; font-family: var(--font-ui); font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-marques-accueil__vide a { color: var(--brand-primary); font-weight: 600; }
+@media (max-width: 1100px) { .pf-marques-accueil__logos { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .pf-marques-accueil__logos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .pf-marque-mini { min-height: 84px; padding: 8px 4px; }
+  .pf-marque-mini__logo { height: 36px; }
+  .pf-marque-mini__nom { font-size: 11px; line-height: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .pf-marque-mini { transition: none; } .pf-marque-mini:hover { transform: none; } }

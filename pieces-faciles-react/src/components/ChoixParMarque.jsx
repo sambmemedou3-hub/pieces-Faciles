@@ -1,22 +1,43 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "./Button.jsx";
 import { navigate } from "../router.js";
 import { majSession } from "../session.js";
-import { POPULAIRES, TOUTES } from "../data/marques.js";
+import { MARQUES, POPULAIRES, TOUTES } from "../data/marques.js";
+import { CLE_PRESELECTION } from "./MarquesAccueil.jsx";
 import { CREDITS_LOGOS, CREDITS_PHOTOS } from "../data/credits-images.js";
 
 const sansAccent = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const INCONNU = "Je ne connais pas le code";
+
+/** Marque et modèle choisis sur l'accueil (effacés après l'affichage). */
+function lirePreselection() {
+  try {
+    const p = JSON.parse(sessionStorage.getItem(CLE_PRESELECTION) || "null");
+    const marque = p && MARQUES.find((m) => m.id === p.marque);
+    const modele = marque?.modeles.find((mo) => mo.id === p.modele) || null;
+    return marque ? { marque, modele } : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * Recherche du véhicule par marque : marque → modèle → année → moteur → pièces compatibles.
  * Sans donnée pour un modèle, on le dit : aucune pièce n'est proposée comme compatible.
  */
 export default function ChoixParMarque({ onSaisieManuelle }) {
+  const [preselection] = useState(lirePreselection);
+  useEffect(() => {
+    try {
+      sessionStorage.removeItem(CLE_PRESELECTION);
+    } catch {
+      // stockage indisponible : rien à effacer
+    }
+  }, []);
   const [filtre, setFiltre] = useState("");
   const [toutes, setToutes] = useState(false);
-  const [marque, setMarque] = useState(null);
-  const [modele, setModele] = useState(null);
+  const [marque, setMarque] = useState(preselection?.marque || null);
+  const [modele, setModele] = useState(preselection?.modele || null);
   const [annee, setAnnee] = useState("");
   const [moteur, setMoteur] = useState("");
   const [enregistre, setEnregistre] = useState(false);
