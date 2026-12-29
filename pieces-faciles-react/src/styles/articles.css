@@ -206,3 +206,47 @@
   .pf-demo-outil__scene * { animation: none !important; }
   .pf-demo-outil__progression[data-etat="en-cours"]::after { animation: none; transform: scaleX(1); }
 }
+
+/* Démo radiateur */
+.pf-rad-chaleur { fill: #e74c3c; opacity: 0; transition: opacity 1s; }
+.pf-rad-niveau { fill: #3b82c4; opacity: .35; transform-box: fill-box; transform-origin: bottom; transition: transform 1.6s ease-in-out, opacity .8s; }
+.pf-rad-fixation { fill: #4a4a5c; transition: opacity .6s; }
+.pf-rad-durite { fill: none; stroke: #2b2b33; stroke-width: 14; stroke-linecap: round; transition: opacity .8s, transform 1.2s ease-in-out; }
+.pf-rad-thermo, .pf-rad-vidange, .pf-rad-neuf, .pf-rad-purge { opacity: 0; }
+.pf-rad-thermo__bulbe { fill: #e74c3c; transition: fill 2s; }
+.pf-rad-thermo__colonne { fill: #e74c3c; transform-box: fill-box; transform-origin: bottom; transition: transform 2.5s ease-in-out, fill 2s; }
+.pf-rad-goutte { fill: #3b82c4; opacity: 0; }
+.pf-rad-bac { fill: #3b82c4; opacity: .7; transform-box: fill-box; transform-origin: bottom; transform: scaleY(.1); transition: transform 3s ease-in-out; }
+.pf-rad-neuf__contour { fill: none; stroke: #1f7a3d; stroke-width: 4; stroke-dasharray: 12 8; }
+.pf-rad-ok { fill: none; stroke: #1f7a3d; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.pf-rad-bulle { fill: #fff; stroke: #3b82c4; stroke-width: 2; opacity: 0; }
+
+/* 1 · refroidissement */
+[data-etape="0"] .pf-rad-thermo { opacity: 1; }
+[data-etape="0"] .pf-rad-chaleur { opacity: .28; }
+[data-etape="0"][data-lecture="oui"] .pf-rad-chaleur { opacity: 0; transition-duration: 3s; }
+[data-etape="0"][data-lecture="oui"] .pf-rad-thermo__colonne { transform: scaleY(.25); fill: #3b82c4; }
+[data-etape="0"][data-lecture="oui"] .pf-rad-thermo__bulbe { fill: #3b82c4; }
+/* 2 · vidange */
+[data-etape="1"] .pf-rad-vidange { opacity: 1; }
+[data-etape="1"] .pf-rad-bac { transform: scaleY(1); }
+[data-etape="1"] .pf-rad-niveau { transform: scaleY(.08); }
+[data-etape="1"] .pf-rad-goutte { animation: pf-rad-goutte 0.9s ease-in infinite; }
+[data-etape="1"] .pf-rad-goutte--2 { animation-delay: .45s; }
+@keyframes pf-rad-goutte { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(20px); } }
+/* 3 · dépose */
+[data-etape="2"] .pf-rad-niveau, [data-etape="3"] .pf-rad-niveau { transform: scaleY(.08); }
+[data-etape="2"] .pf-rad-durite, [data-etape="3"] .pf-rad-durite { opacity: 0; transform: translateX(40px); }
+[data-etape="2"] .pf-rad-fixation, [data-etape="3"] .pf-rad-fixation { opacity: 0; }
+/* 4 · comparaison avec la pièce neuve, superposée */
+[data-etape="3"] .pf-rad-ancien { opacity: .45; }
+[data-etape="3"] .pf-rad-neuf { opacity: 1; }
+/* 5 · remontage, remplissage, purge */
+[data-etape="4"] .pf-rad-purge { opacity: 1; }
+[data-etape="4"] .pf-rad-bulle { animation: pf-rad-bulle 1.6s ease-out infinite; }
+[data-etape="4"] .pf-rad-bulle--2 { animation-delay: .8s; }
+@keyframes pf-rad-bulle { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-140px); } }
+[data-etape="4"][data-lecture="non"] .pf-rad-bulle { animation: none; opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-rad-niveau, .pf-rad-bac, .pf-rad-durite, .pf-rad-thermo__colonne, .pf-rad-chaleur { transition: none; }
+}

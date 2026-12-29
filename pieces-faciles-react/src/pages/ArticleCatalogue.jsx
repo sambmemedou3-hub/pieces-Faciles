@@ -2,6 +2,7 @@ import { navigate } from "../router.js";
 import photoRadiateur from "../assets/article-radiateur.jpg";
 import photoExtracteurs from "../assets/article-extracteurs.jpg";
 import DemoExtracteur from "../components/DemoExtracteur.jsx";
+import DemoRadiateur from "../components/DemoRadiateur.jsx";
 
 /**
  * Articles du catalogue en dehors des résultats compatibles
@@ -16,6 +17,7 @@ export const ARTICLES = [
     categorie: "PIÈCE · REFROIDISSEMENT",
     statut: "Refroidissement · compatibilité à confirmer",
     photo: photoRadiateur,
+    demo: "radiateur",
     description: "Le type exact de radiateur reste à préciser.",
     point: {
       titre: "Compatibilité à confirmer",
@@ -29,7 +31,7 @@ export const ARTICLES = [
     categorie: "OUTILLAGE · EXTRACTION",
     statut: "Outillage · dimensions à vérifier",
     photo: photoExtracteurs,
-    demo: true,
+    demo: "extracteur",
     description: "Coffret avec plusieurs embouts filetés.",
     point: {
       titre: "Dimensions à vérifier",
@@ -114,7 +116,8 @@ export default function ArticleCatalogue({ id }) {
           <p>{a.point.texte}</p>
         </div>
         </div>
-        {a.demo && <DemoExtracteur />}
+        {a.demo === "extracteur" && <DemoExtracteur key="extracteur" />}
+        {a.demo === "radiateur" && <DemoRadiateur key="radiateur" />}
       </div>
     </main>
   );

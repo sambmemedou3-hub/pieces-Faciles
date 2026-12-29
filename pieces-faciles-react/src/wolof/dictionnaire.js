@@ -915,6 +915,20 @@ export const DICO = {
   "04 / 04 · CORRECTION": "04 / 04 · DEFAR",
   // Recherche par marque
   "Par marque": "Ci marque",
+  // Démo radiateur
+  "Attendez que le moteur refroidisse": "Xaaral ba moteer bi seed",
+  "N’ouvrez jamais le bouchon moteur chaud : le liquide sous pression peut brûler.": "Bul ubbi buson bi su moteer bi tàngee : ndox mi dafa mën a lakk.",
+  "Vidangez le liquide": "Wàccal ndox mi",
+  "Placez un bac sous le robinet de vidange, puis ouvrez le bouchon pour que le liquide s’écoule.": "Teg benn bak ci suufu robine bi, te ubbi buson bi ngir ndox mi wàcc.",
+  "Débranchez durites et fixations": "Summil durit yi ak fiksasiyoŋ yi",
+  "Retirez la durite haute, la durite basse et les fixations du radiateur.": "Summil durit bu kaw bi, durit bu suuf bi ak fiksasiyoŋu radiyatëer bi.",
+  "Comparez avec la pièce neuve": "Méngaleel ko ak pjes bu bees bi",
+  "Mêmes dimensions, même position des raccords, mêmes points de fixation : sinon, ne montez pas.": "Yemoo yaatuwaay, raakor yi ak fiksasiyoŋ yi war nañu yem : su dul loolu, bul ko teg.",
+  "Remontez, remplissez, purgez": "Delloo ko, fees ko, génnal ngelaw li",
+  "Rebranchez tout, remplissez avec le liquide prévu, puis purgez l’air et contrôlez le niveau.": "Dugal lépp, fees ko ak ndox mi ñu wax, génnal ngelaw li te seet niwo bi.",
+  "Moteur froid uniquement. Le liquide de refroidissement est toxique : récupérez-le et ne le jetez pas dans la nature.": "Moteer bu seed rekk. Ndoxum refwadismaŋ bi daa am pobar : dajale ko te bul ko sànni ci àll bi.",
+  "Animation d’illustration avec un radiateur de refroidissement moteur, pas une vidéo réelle. Le type exact de la pièce reste à préciser.": "Nataal buy yëngu ak radiyatëeru moteer, du widewo bu dëgg. Xeetu pjes bi war nañu ko leral.",
+  "Radiateur": "Radiyatëer",
   // Démo extracteur de volant
   "Démo · Comment l’utiliser": "Misaal · Naka lañuy jëfandikoo",
   "Animation d’illustration": "Nataal buy yëngu",

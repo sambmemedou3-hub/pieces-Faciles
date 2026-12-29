@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import DemoAnimee from "./DemoAnimee.jsx";
 
 /**
  * Démo animée « Comment utiliser un extracteur de volant » (vue de côté).
@@ -12,51 +12,14 @@ const ETAPES = [
   { titre: "Serrez la vis centrale", texte: "Tenez l’embout avec une clé et serrez la vis : elle pousse sur le bout de l’axe." },
   { titre: "Le volant se décolle", texte: "Il se libère d’un coup. Retirez-le sans perdre la clavette, s’il y en a une." },
 ];
-const DUREE = 4500;
 
 export default function DemoExtracteur() {
-  const [etape, setEtape] = useState(0);
-  const [lecture, setLecture] = useState(false);
-  const [debut, setDebut] = useState(true);
-  const minuteur = useRef(null);
-
-  useEffect(() => {
-    if (!lecture) return undefined;
-    minuteur.current = setTimeout(() => {
-      if (etape < ETAPES.length - 1) setEtape(etape + 1);
-      else setLecture(false);
-    }, DUREE);
-    return () => clearTimeout(minuteur.current);
-  }, [lecture, etape]);
-
-  const lire = () => {
-    if (etape === ETAPES.length - 1) setEtape(0);
-    setDebut(false);
-    setLecture(true);
-  };
-  const aller = (i) => {
-    setDebut(false);
-    setLecture(false);
-    setEtape(i);
-  };
-
-  const e = ETAPES[etape];
   return (
-    <section className="pf-demo-outil" aria-labelledby="pf-demo-outil-titre">
-      <div className="pf-demo-outil__entete">
-        <h2 className="pf-demo-outil__titre" id="pf-demo-outil-titre">Démo · Comment l’utiliser</h2>
-        <span className="pf-demo-outil__badge">Animation d’illustration</span>
-      </div>
-
-      <div className="pf-demo-outil__ecran">
-        <svg
-          className="pf-demo-outil__scene"
-          data-etape={etape}
-          data-lecture={lecture ? "oui" : "non"}
-          viewBox="0 0 640 360"
-          role="img"
-          aria-label={`Étape ${etape + 1} sur ${ETAPES.length} : ${e.titre}`}
-        >
+    <DemoAnimee
+      etapes={ETAPES}
+      securite="Ne frappez jamais le volant pour le décoller. Suivez la notice de l’outil et celle du véhicule."
+      note="Animation d’illustration, pas une vidéo réelle. La vidéo du vendeur pourra la remplacer."
+    >
           <defs>
             <pattern id="pf-filet" width="6" height="8" patternUnits="userSpaceOnUse">
               <rect width="6" height="8" fill="#2b2b33" />
@@ -116,55 +79,6 @@ export default function DemoExtracteur() {
           <path className="pf-demo-fleche pf-demo-fleche--sortie" d="M392 120 h60 m-12 -10 l12 10 l-12 10" />
           <path className="pf-demo-fleche pf-demo-fleche--entree" d="M520 120 h-60 m12 -10 l-12 10 l12 10" />
           <path className="pf-demo-fleche pf-demo-fleche--volant" d="M282 336 h80 m-12 -10 l12 10 l-12 10" />
-        </svg>
-
-        {debut && (
-          <button type="button" className="pf-demo-outil__lancer" onClick={lire} aria-label="Lancer la démo">
-            <span aria-hidden="true">▶</span>
-          </button>
-        )}
-      </div>
-
-      <div className="pf-demo-outil__barre">
-        <button
-          type="button"
-          className="pf-demo-outil__lecture"
-          onClick={() => (lecture ? setLecture(false) : lire())}
-          aria-label={lecture ? "Mettre en pause" : "Lire la démo"}
-        >
-          <span aria-hidden="true">{lecture ? "❚❚" : "▶"}</span>
-        </button>
-        <ol className="pf-demo-outil__etapes" aria-label="Étapes de la démo">
-          {ETAPES.map((x, i) => (
-            <li key={x.titre}>
-              <button
-                type="button"
-                className="pf-demo-outil__pas"
-                aria-current={i === etape ? "step" : undefined}
-                aria-label={`Étape ${i + 1} : ${x.titre}`}
-                onClick={() => aller(i)}
-              >
-                <span
-                  className="pf-demo-outil__progression"
-                  style={{ animationDuration: `${DUREE}ms` }}
-                  data-etat={i < etape ? "fait" : i === etape ? (lecture ? "en-cours" : "actif") : "a-venir"}
-                />
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div className="pf-demo-outil__texte" aria-live="polite">
-        <p className="pf-demo-outil__numero">{`Étape ${etape + 1} / ${ETAPES.length}`}</p>
-        <p className="pf-demo-outil__etape-titre">{e.titre}</p>
-        <p className="pf-demo-outil__etape-texte">{e.texte}</p>
-      </div>
-
-      <p className="pf-demo-outil__securite">
-        Ne frappez jamais le volant pour le décoller. Suivez la notice de l’outil et celle du véhicule.
-      </p>
-      <p className="pf-demo-outil__note">Animation d’illustration, pas une vidéo réelle. La vidéo du vendeur pourra la remplacer.</p>
-    </section>
+    </DemoAnimee>
   );
 }
