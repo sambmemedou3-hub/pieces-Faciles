@@ -29,8 +29,12 @@ const TEXTES = {
     questionRef: "Je ne connais pas ma référence",
     question: "Écrire votre question…",
     micro: "Micro",
-    microAide: "Appuyez pour parler. Votre voix n'est pas enregistrée.",
-    microActif: "Micro de démonstration : écrivez votre question dans le champ.",
+    microAide: "Appuyez pour parler. La voix est reconnue par votre navigateur ; Pièces Faciles ne garde pas l’enregistrement.",
+    microActif: "J’écoute… Parlez, puis attendez la réponse. Appuyez sur « Arrêter » pour annuler.",
+    microArret: "Arrêter",
+    microIndispo: "Votre navigateur ne reconnaît pas la voix. Écrivez votre question dans le champ.",
+    microRefus: "Micro refusé. Autorisez-le dans votre navigateur, ou écrivez votre question.",
+    microErreur: "Je n’ai pas compris. Réessayez, ou écrivez votre question.",
     choix: {
       titre: "Choisissez un véhicule de démonstration",
       texte: "Touchez un véhicule pour le confirmer et reprendre votre demande.",
@@ -83,7 +87,11 @@ const TEXTES = {
     question: "Bindal sa laaj…",
     micro: "Waxal",
     microAide: "Bësal ngir wax. Duñu denc sa baat.",
-    microActif: "Micro bu misaal la : bindal sa laaj ci biir.",
+    microActif: "Maa ngi déglu… Waxal, te xaar tontu bi. Bësal « Taxawal » ngir neenal.",
+    microArret: "Taxawal",
+    microIndispo: "Nosukaay bi xamul baatu wolof ba leegi. Bindal sa laaj ci biir.",
+    microRefus: "Micro bi tëju na. Ubbil ko ci sa navigateur, walla bindal sa laaj.",
+    microErreur: "Dégguma la. Jéemaatal, walla bindal sa laaj.",
     choix: {
       titre: "Tànnal benn oto ci misaal bii",
       texte: "Bësal ci oto bi nga tànn, te dellu ci sa laaj.",
@@ -160,7 +168,8 @@ export default function Dimbali({ racine, param }) {
   const [derniere, setDerniere] = useState(null); // dernière question posée (pour la reprendre avec un véhicule)
   const [question, setQuestion] = useState("");
   const [lecture, setLecture] = useState(null); // null | ok | indispo
-  const [micro, setMicro] = useState(false);
+  const [micro, setMicro] = useState("repos"); // repos | ecoute | indispo | refus | erreur
+  const reco = useRef(null);
   const [relais, setRelais] = useState(false);
   const [choixVehicule, setChoixVehicule] = useState(false);
   const [vehicule, setVehicule] = useState(null); // un des VEHICULES_DEMO
@@ -205,6 +214,7 @@ export default function Dimbali({ racine, param }) {
   const fermer = () => {
     setOuvert(false);
     if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+    reco.current?.abort();
     bouton.current?.focus();
   };
 
@@ -235,16 +245,71 @@ export default function Dimbali({ racine, param }) {
   };
 
   /** Pose une question au moteur, mesure le temps de réponse et la note au journal. */
-  const poser = (texte, contexteQuestion = ctx()) => {
-    const debut = maintenant();
+  const poser = (texte, contexteQuestion = ctx(), mode = "texte", debut = maintenant()) => {
     const r = repondre(texte, contexteQuestion);
     const ms = Math.round(maintenant() - debut);
-    noter({ type: "reponse", reponse: r.type, resolu: r.resolu, langue, mode: micro ? "voix" : "texte", ms, question: texte });
+    noter({ type: "reponse", reponse: r.type, resolu: r.resolu, langue, mode, ms, question: texte });
     setDerniere(texte);
     afficher(r);
-    setMicro(false);
     if (r.type === "humain") allerHumain("demande");
   };
+
+  /**
+   * Micro : reconnaissance vocale du navigateur (Chrome, Edge, Safari) en français.
+   * Aucun navigateur ne reconnaît le wolof aujourd'hui : on le dit au lieu de
+   * transcrire du wolof avec un modèle français.
+   * Temps de réponse « voix » : de la fin de la parole à l'affichage de la réponse.
+   */
+  const basculerMicro = () => {
+    if (reco.current) {
+      reco.current.abort();
+      return;
+    }
+    const SR = typeof window !== "undefined" && (window.SpeechRecognition || window.webkitSpeechRecognition);
+    if (!SR || langue === "Wolof") {
+      setMicro("indispo");
+      return;
+    }
+    const r = new SR();
+    r.lang = "fr-FR";
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+    let texte = "";
+    let finParole = null;
+    let etatFin = "repos";
+    const contexteQuestion = ctx();
+    r.onresult = (e) => {
+      texte = [...e.results].map((x) => x[0].transcript).join(" ").trim();
+      setQuestion(texte);
+    };
+    r.onspeechend = () => {
+      finParole = maintenant();
+    };
+    r.onerror = (e) => {
+      etatFin = e.error === "not-allowed" || e.error === "service-not-allowed" ? "refus" : e.error === "aborted" ? "repos" : "erreur";
+      texte = etatFin === "repos" ? "" : texte;
+    };
+    r.onend = () => {
+      reco.current = null;
+      if (texte && etatFin !== "refus") {
+        setQuestion("");
+        setMicro("repos");
+        poser(texte, contexteQuestion, "voix", finParole ?? maintenant());
+      } else {
+        setMicro(etatFin);
+      }
+    };
+    reco.current = r;
+    setMicro("ecoute");
+    try {
+      r.start();
+    } catch {
+      reco.current = null;
+      setMicro("erreur");
+    }
+  };
+
+  useEffect(() => () => reco.current?.abort(), []);
 
   const choisirVehicule = (v) => {
     setVehicule(v);
@@ -505,13 +570,13 @@ export default function Dimbali({ racine, param }) {
                 <button
                   type="button"
                   className="pf-dimbali__btn pf-dimbali__btn--micro"
-                  aria-pressed={micro}
-                  onClick={() => setMicro((m) => !m)}
+                  aria-pressed={micro === "ecoute"}
+                  onClick={basculerMicro}
                 >
-                  {t.micro}
+                  {micro === "ecoute" ? t.microArret : t.micro}
                 </button>
               </form>
-              <p className="pf-dimbali__petit" aria-live="polite">{micro ? t.microActif : t.microAide}</p>
+              <p className="pf-dimbali__petit" aria-live="polite">{{ ecoute: t.microActif, indispo: t.microIndispo, refus: t.microRefus, erreur: t.microErreur }[micro] || t.microAide}</p>
               <p className="pf-dimbali__petit">{t.vieprivee}</p>
 
               <button type="button" className="pf-dimbali__btn pf-dimbali__btn--neutre" onClick={() => allerHumain(raisonDepuisReponse())}>
