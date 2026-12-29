@@ -70,9 +70,28 @@ function Encart({ titre, children, marque }) {
   );
 }
 
+/**
+ * Onde au clic (maquette « États de l’onde au clic ») : un cercle part du centre du bouton
+ * et s’étend jusqu’à le couvrir. Blanc sur les boutons pleins, violet sur les boutons à contour.
+ */
+function lancerOnde(e) {
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  const bouton = e.target.closest?.(".pf-btn");
+  if (!bouton || bouton.disabled || !e.currentTarget.contains(bouton)) return;
+  const { width, height } = bouton.getBoundingClientRect();
+  const onde = document.createElement("span");
+  onde.className = "pf-onde";
+  onde.setAttribute("aria-hidden", "true");
+  const diametre = Math.hypot(width, height) + 12;
+  onde.style.width = onde.style.height = `${diametre}px`;
+  bouton.querySelector(".pf-onde")?.remove();
+  bouton.appendChild(onde);
+  onde.addEventListener("animationend", () => onde.remove(), { once: true });
+}
+
 function Ecran({ role, espace = "Vente assistée", surtitre, titre, intro, children, pied, large }) {
   return (
-    <main className={`pf-va${large ? " pf-va--large" : ""}`}>
+    <main className={`pf-va${large ? " pf-va--large" : ""}`} onPointerDown={lancerOnde} onKeyDown={lancerOnde}>
       <div className="pf-va__barre">
         {large && <img src={logo} alt="Pièces Faciles" className="pf-va__logo" />}
         <p className={large ? "pf-va__fil" : "pf-va__espace"}>{large ? "Pièces Faciles / Vente assistée" : espace}</p>

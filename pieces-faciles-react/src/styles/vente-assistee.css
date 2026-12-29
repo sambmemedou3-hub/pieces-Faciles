@@ -154,3 +154,22 @@
   .pf-va__contenu { border-inline: 0; }
   .pf-va__grille { grid-template-columns: 1fr; }
 }
+
+/* Onde au clic : part du centre (2 px) et couvre le bouton, puis s’efface */
+.pf-va .pf-btn { position: relative; overflow: hidden; isolation: isolate; }
+.pf-onde {
+  position: absolute; left: 50%; top: 50%; z-index: -1;
+  border-radius: 50%; pointer-events: none;
+  background: var(--brand-primary); opacity: 0;
+  transform: translate(-50%, -50%) scale(0.01);
+  animation: pf-onde 520ms ease-out forwards;
+}
+.pf-btn--primary .pf-onde { background: #fff; }
+@keyframes pf-onde {
+  0% { opacity: 0.24; transform: translate(-50%, -50%) scale(0.01); }
+  70% { opacity: 0.11; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-onde { animation-duration: 1ms; }
+}
