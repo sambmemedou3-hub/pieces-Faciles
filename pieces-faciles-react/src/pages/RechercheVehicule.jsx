@@ -1,6 +1,7 @@
 import Button from "../components/Button.jsx";
 import { navigate } from "../router.js";
 import { MODELES } from "../data/catalogue.js";
+import BandeauVehicule from "../components/BandeauVehicule.jsx";
 
 /** Pages « Recherche Jeep Wrangler » et « Recherche Mercedes Classe C ». */
 export default function RechercheVehicule({ id }) {
@@ -20,6 +21,8 @@ export default function RechercheVehicule({ id }) {
           Compatibilité à confirmer auprès du vendeur avant toute commande.
         </p>
       </div>
+
+      <BandeauVehicule vehicule={modele.nom} />
 
       <div className="pf-changer-vehicule">
         <span className="pf-label pf-muted">Changer de véhicule</span>

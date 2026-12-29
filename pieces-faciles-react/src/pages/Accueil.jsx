@@ -86,7 +86,7 @@ export default function Accueil({ section }) {
                   Rechercher par photo
                 </Button>
               </div>
-              <p className="pf-caption pf-muted">Recherche par photo : version de démonstration.</p>
+              <p className="pf-caption pf-muted">Chercher par photo : version de démonstration.</p>
             </div>
 
             {/* Motion 3D lente : rotation, rapprochement puis léger travelling (26 s, en boucle) */}

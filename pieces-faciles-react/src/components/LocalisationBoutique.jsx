@@ -74,8 +74,8 @@ export default function LocalisationBoutique({ adresse, partage, onChange, varia
       )}
 
       <p className="pf-caption pf-muted">
-        Vous choisissez ce que vous partagez et pouvez arrêter à tout moment. Votre adresse ou
-        quartier sert uniquement à la recherche. Aucun suivi du téléphone.
+        Votre adresse ou quartier sert uniquement à la recherche. Vous pouvez arrêter le partage à
+        tout moment. Aucun suivi du téléphone.
       </p>
 
       {onApercu && (

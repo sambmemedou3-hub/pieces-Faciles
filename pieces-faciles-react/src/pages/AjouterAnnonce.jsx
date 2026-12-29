@@ -196,7 +196,7 @@ export default function AjouterAnnonce() {
           </div>
 
           <h2 className="pf-carte-piece__nom" id="pf-vehicules-compatibles" tabIndex={-1}>
-            3. Déclarer les véhicules
+            3. Indiquer les véhicules
           </h2>
           {VEHICULES.map((v) => (
             <label key={v} className="pf-case">

@@ -24,7 +24,7 @@ export default function VehiculeEnregistre() {
           {v.marque} {v.modele} · {v.annee}
         </p>
         <p className="pf-connexion__texte">
-          Votre véhicule est prêt pour la recherche de pièces compatibles.
+          Vous pouvez rechercher par référence OE ou voir les résultats pour ce véhicule.
         </p>
         <div className="pf-delai">
           <div className="pf-delai__rail">

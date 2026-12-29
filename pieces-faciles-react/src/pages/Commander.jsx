@@ -183,7 +183,7 @@ export default function Commander({ id }) {
             </Button>
           )}
           <p className="pf-caption pf-muted">
-            Le vendeur recevra votre numéro. Vous ne payez rien à cette étape.
+            Le vendeur reçoit votre numéro. Rien à payer maintenant.
           </p>
         </aside>
       </div>

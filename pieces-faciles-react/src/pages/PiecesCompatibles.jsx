@@ -10,6 +10,7 @@ import chevron from "../assets/chevron.svg";
 import selectionIcon from "../assets/selection.svg";
 import { FenetreContact } from "../components/Fenetre.jsx";
 import { BoutonPartager } from "../components/Partage.jsx";
+import BandeauVehicule from "../components/BandeauVehicule.jsx";
 
 const FAMILLES = [
   { id: "toutes", nom: "Toutes les pièces" },
@@ -114,6 +115,8 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
         </div>
       </div>
 
+      <BandeauVehicule vehicule="Toyota Corolla · 2016 · Essence" />
+
       <div className="pf-recherche-ligne">
         <div className="pf-field pf-field--fluide">
           <label className="pf-field__label" htmlFor="pf-requete">Pièce ou référence</label>
@@ -187,7 +190,7 @@ export default function PiecesCompatibles({ famille: familleInitiale }) {
           Véhicule de démonstration sélectionné. Confirmez toujours la référence exacte avec le vendeur.
         </p>
         <div className="pf-fenetre__conseil">
-          <p className="pf-label">Un doute sur l’année ?</p>
+          <p className="pf-label">Où trouver l’année ?</p>
           <p className="pf-body pf-muted">
             Retrouvez-la sur votre carte grise. Le vendeur confirmera la référence exacte.
           </p>

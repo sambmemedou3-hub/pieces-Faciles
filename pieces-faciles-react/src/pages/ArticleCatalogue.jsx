@@ -41,7 +41,7 @@ export function AutresArticles() {
   return (
     <>
       <div className="pf-exemples-nom">
-        <p className="pf-exemples-nom__titre">Recherche par nom · exemples</p>
+        <p className="pf-exemples-nom__titre">Chercher par nom · exemples</p>
         <div className="pf-exemples-nom__liste">
           {ARTICLES.map((a) => (
             <a key={a.id} href={`#/article/${a.id}`} className="pf-exemple-nom">
@@ -51,8 +51,8 @@ export function AutresArticles() {
         </div>
       </div>
       <div className="pf-autres-articles">
-        <p className="pf-autres-articles__titre">Autres articles du catalogue</p>
-        <p className="pf-autres-articles__texte">En dehors des résultats compatibles avec votre véhicule.</p>
+        <p className="pf-autres-articles__titre">Autres articles</p>
+        <p className="pf-autres-articles__texte">Ces articles ne sont pas filtrés par véhicule.</p>
         {ARTICLES.map((a) => (
           <a key={a.id} href={`#/article/${a.id}`} className="pf-article-ligne">
             <img src={a.photo} alt="" className="pf-article-ligne__photo" width="44" height="36" />

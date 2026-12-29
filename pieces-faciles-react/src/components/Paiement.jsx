@@ -204,7 +204,7 @@ export default function Paiement({ ouvert, etapeInitiale = "recapitulatif", onFe
         <>
           <div className="pf-paiement__groupe">
             <div className="pf-paiement__statut">
-              {titre("Paiement non abouti", "echec")}
+              {titre("Paiement non confirmé", "echec")}
               <p className="pf-body pf-muted">Le paiement n’a pas été confirmé.</p>
             </div>
             {recap()}
