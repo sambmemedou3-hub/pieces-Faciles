@@ -6,10 +6,12 @@ import { navigate } from "../router.js";
 import { majSession, useSession } from "../session.js";
 import { COMMANDES, commandesSelonEtat } from "../data/compte.js";
 import Paiement from "../components/Paiement.jsx";
+import AlerteMessage from "../components/AlerteMessage.jsx";
 
 const RUBRIQUES = [
   { id: "commandes", nom: "Mes commandes" },
   { id: "paiements", nom: "Historique des paiements" },
+  { id: "notifications", nom: "Notifications" },
   { id: "langue", nom: "Langue et aide" },
   { id: "services", nom: "Véhicule et espace vendeur" },
 ];
@@ -19,7 +21,7 @@ export default function MonCompte() {
   const { langue, vehicule } = session;
   const [active, setActive] = useState("commandes");
   const [etapePaiement, setEtapePaiement] = useState(null); // null : fenêtre de paiement fermée
-  const refs = { commandes: useRef(null), langue: useRef(null), services: useRef(null) };
+  const refs = { commandes: useRef(null), notifications: useRef(null), langue: useRef(null), services: useRef(null) };
 
   const ouvrir = (id) => {
     setActive(id);
@@ -81,6 +83,20 @@ export default function MonCompte() {
             onFermer={() => setEtapePaiement(null)}
           />
           <p className="pf-note-discrete">Commandes de démonstration : aucune transaction réelle.</p>
+        </section>
+
+        <section ref={refs.notifications} className="pf-panneau-compte pf-panneau-compte--notifications" aria-labelledby="pf-compte-notifications">
+          <div>
+            <h2 id="pf-compte-notifications" className="pf-apparence__titre">Notifications</h2>
+            <p className="pf-caption pf-muted">
+              Réponses des vendeurs, suivi des commandes et retours en stock : par SMS ou sur WhatsApp, au numéro de votre choix.
+            </p>
+          </div>
+          <AlerteMessage
+            objet="pour vos commandes et les réponses des vendeurs"
+            canalInitial={session.canalAlerte || "sms"}
+            onEnregistre={(canal) => majSession({ canalAlerte: canal })}
+          />
         </section>
 
         <section ref={refs.langue} className="pf-panneau-compte">

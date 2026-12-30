@@ -9,6 +9,7 @@ import BarreLangue from "./components/BarreLangue.jsx";
 import Accueil from "./pages/Accueil.jsx";
 import PiecesCompatibles from "./pages/PiecesCompatibles.jsx";
 import DetailPiece from "./pages/DetailPiece.jsx";
+import PieceIndisponible from "./pages/PieceIndisponible.jsx";
 import RechercheVehicule from "./pages/RechercheVehicule.jsx";
 import Connexion from "./pages/Connexion.jsx";
 import MonCompte from "./pages/MonCompte.jsx";
@@ -67,6 +68,7 @@ export default function App() {
   if (parcours) page = parcours[0];
   else if (racine === "pieces") page = <PiecesCompatibles key={path} famille={param} />;
   else if (racine === "piece") page = <DetailPiece id={param} />;
+  else if (racine === "piece-indisponible") page = <PieceIndisponible key={param} id={param} />;
   else if (racine === "vehicule") page = <RechercheVehicule id={param} />;
   else if (racine === "historique") page = <Historique />;
   else if (racine === "creer-boutique") page = <CreerBoutique />;
@@ -91,7 +93,7 @@ export default function App() {
       {langue === "Wolof" && racine && racine !== "aide-wolof" ? (
         <BarreLangue />
       ) : (
-        ["pieces", "piece", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />
+        ["pieces", "piece", "piece-indisponible", "vehicule", "commander", "historique"].includes(racine) && <BarreLangue mobileSeulement />
       )}
       {page}
       <Footer onNavigate={allerSection} wolof={racine === "aide-wolof"} />

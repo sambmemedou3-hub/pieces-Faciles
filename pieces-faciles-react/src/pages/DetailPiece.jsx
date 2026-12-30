@@ -91,6 +91,9 @@ export default function DetailPiece({ id }) {
           <Button className="pf-pleine-largeur" onClick={() => navigate(`/commander/${piece.id}`)}>
             Faire une demande
           </Button>
+          <a className="pf-text-link pf-detail__lien-alerte" href={`#/piece-indisponible/${piece.id}`}>
+            Pièce en rupture ? Être prévenu par SMS ou WhatsApp (exemple)
+          </a>
 
           <div className="pf-vendeur">
             <p className="pf-carte-piece__nom">{VENDEUR.nom}</p>

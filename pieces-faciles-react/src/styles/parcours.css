@@ -395,3 +395,28 @@
 }
 .pf-champ-boutique select:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 1px; }
 .pf-champ-boutique .pf-text-link { align-self: flex-start; }
+
+/* ===== Alerte par SMS ou WhatsApp (maquette « Pièce indisponible ») ===== */
+.pf-badge-etat--danger { background: color-mix(in srgb, var(--state-danger) 12%, var(--surface-base)); color: var(--state-danger); }
+.pf-alerte-message { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; padding: var(--space-16); border-radius: var(--radius-card); background: var(--surface-base); border: 1px solid var(--border-default); }
+.pf-alerte-message__canaux { display: flex; flex-direction: column; gap: var(--space-8); margin: 0; padding: 0; border: 0; min-width: 0; }
+.pf-alerte-message__legende { padding: 0; margin-bottom: var(--space-8); font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-alerte-message__choix { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.pf-alerte-message__choix .pf-btn { width: 100%; }
+.pf-alerte-message .pf-champ-boutique { display: flex; flex-direction: column; gap: var(--space-8); }
+.pf-alerte-message .pf-champ-boutique > span:first-child { font-family: var(--font-ui); font-weight: 600; font-size: 14px; line-height: 20px; color: var(--text-primary); }
+.pf-alerte-message--ok { border-color: color-mix(in srgb, var(--state-success) 40%, var(--border-default)); background: var(--state-success-soft); align-items: flex-start; }
+.pf-alerte-message__titre { margin: 0; font-family: var(--font-ui); font-weight: 700; font-size: 16px; line-height: 24px; color: var(--state-success); }
+.pf-detail__lien-alerte { align-self: flex-start; font-size: 14px; }
+
+.pf-indisponible__grille { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--space-24); align-items: start; width: 100%; }
+.pf-indisponible__visuel img { display: block; width: 100%; max-height: 420px; object-fit: contain; border-radius: var(--radius-card); }
+.pf-indisponible__alerte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-16); }
+.pf-panneau-compte--notifications { display: flex; flex-direction: column; gap: var(--space-16); }
+.pf-panneau-compte--notifications .pf-alerte-message { max-width: 520px; }
+
+@media (max-width: 900px) {
+  .pf-indisponible__grille { grid-template-columns: minmax(0, 1fr); }
+  .pf-indisponible__visuel img { max-height: 240px; }
+}
+.pf-alerte-message .pf-champ-boutique > .pf-caption { font-weight: 400; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
