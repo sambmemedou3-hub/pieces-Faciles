@@ -15,6 +15,7 @@ import { useSession } from "../session.js";
 import { ouvrirDimbali } from "../components/Dimbali.jsx";
 import { AutresArticles } from "./ArticleCatalogue.jsx";
 import dosPlaquette from "../assets/reference-dos-plaquette.jpg";
+import FreinEclate from "../components/FreinEclate.jsx";
 
 export default function Accueil({ section }) {
   const { langue } = useSession();
@@ -101,6 +102,9 @@ export default function Accueil({ section }) {
             </div>
           </div>
         </section>
+
+        {/* Vue éclatée 3D : où se trouve la pièce */}
+        <FreinEclate />
 
         {/* Rechercher une pièce */}
         <section ref={sections.recherche} className="pf-section pf-section--subtle pf-recherche">

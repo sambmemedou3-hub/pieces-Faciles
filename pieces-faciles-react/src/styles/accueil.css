@@ -513,3 +513,71 @@
   .pf-header--theme .pf-header__links > * { display: flex; align-items: center; min-height: 48px; width: 100%; text-align: left; }
 }
 .pf-header__links button { white-space: nowrap; }
+
+/* ===== Vue éclatée du frein (3D au défilement) ===== */
+.pf-eclate { position: relative; height: 240vh; background: var(--surface-card); }
+.pf-eclate__colle {
+  position: sticky; top: 80px; height: calc(100vh - 80px); height: calc(100svh - 80px);
+  display: grid; grid-template-columns: minmax(300px, 420px) 1fr; align-items: center; gap: 24px 48px;
+  padding: var(--space-24) var(--page-gutter); overflow: hidden;
+}
+.pf-eclate__texte { display: flex; flex-direction: column; gap: 12px; }
+.pf-eclate__liste { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pf-eclate__item {
+  display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; align-items: center;
+  padding: 12px; border: 1px solid var(--border-default); border-radius: var(--radius-card);
+  background: var(--surface-base); color: var(--text-primary); text-decoration: none;
+}
+.pf-eclate__item:hover { background: var(--brand-ui-soft); border-color: var(--brand-ui-deep); }
+.pf-eclate__item:focus-visible { outline: 2px solid var(--brand-logo-ink); outline-offset: 2px; }
+.pf-eclate__num {
+  display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+  background: var(--brand-ui-deep); color: var(--surface-base); font: 700 14px/1 var(--font-ui); flex-shrink: 0;
+}
+.pf-eclate__item .pf-eclate__num { grid-row: span 2; }
+.pf-eclate__nom { font: 600 16px/24px var(--font-ui); }
+.pf-eclate__desc { font: 400 14px/20px var(--font-ui); color: var(--text-secondary); }
+.pf-eclate__scene { position: relative; height: 100%; min-height: 0; border-radius: var(--radius-card); background: radial-gradient(ellipse at 50% 55%, var(--brand-ui-soft), transparent 70%); }
+.pf-eclate__canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.pf-eclate__chargement { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; }
+.pf-eclate__etiquette {
+  position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 8px;
+  margin: -18px 0 0 -18px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  background: var(--surface-base); border: 1px solid var(--border-default); box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+  font: 600 14px/20px var(--font-ui); color: var(--text-primary); text-decoration: none; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.pf-eclate__etiquette--visible { opacity: 1; pointer-events: auto; }
+.pf-eclate__etiquette:hover { border-color: var(--brand-ui-deep); }
+.pf-eclate__indice {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); margin: 0;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface-base); border: 1px solid var(--border-default);
+  font: 600 13px/18px var(--font-ui); color: var(--brand-ui-deep); transition: opacity 0.3s;
+}
+.pf-eclate__indice--cache { opacity: 0; }
+.pf-eclate__fleche { animation: pf-eclate-fleche 1.4s ease-in-out infinite; }
+@keyframes pf-eclate-fleche { 50% { transform: translateY(3px); } }
+/* Mouvement réduit ou sans WebGL : section normale, vue montrée ouverte */
+.pf-eclate--statique { height: auto; }
+.pf-eclate--statique .pf-eclate__colle { position: static; height: auto; }
+.pf-eclate--statique .pf-eclate__scene { height: 440px; }
+.pf-eclate--statique .pf-eclate__etiquette { transition: none; }
+@media (prefers-reduced-motion: reduce) { .pf-eclate__fleche { animation: none; } }
+
+@media (max-width: 900px) {
+  .pf-eclate { height: 220vh; }
+  .pf-eclate__indice { bottom: 4px; }
+  .pf-eclate__colle { top: 72px; height: calc(100vh - 137px); height: calc(100svh - 137px); grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: stretch; gap: 8px; padding-top: 16px; padding-bottom: 16px; }
+  .pf-eclate__texte { gap: 6px; }
+  .pf-eclate__intro { font-size: 14px; line-height: 20px; }
+  .pf-eclate__liste { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .pf-eclate__item { grid-template-columns: auto auto; padding: 6px 12px 6px 6px; border-radius: 999px; column-gap: 8px; }
+  .pf-eclate__item .pf-eclate__num { grid-row: auto; width: 24px; height: 24px; font-size: 12px; }
+  .pf-eclate__nom { font-size: 13px; line-height: 18px; }
+  .pf-eclate__desc { display: none; }
+  .pf-eclate__texte > .pf-caption { order: 5; font-size: 11px; line-height: 16px; }
+  .pf-eclate__etiquette { font-size: 12px; line-height: 16px; padding: 3px 10px 3px 3px; margin: -15px 0 0 -15px; }
+  .pf-eclate__etiquette .pf-eclate__num { width: 24px; height: 24px; font-size: 12px; }
+  .pf-eclate--statique .pf-eclate__scene { height: 360px; }
+}

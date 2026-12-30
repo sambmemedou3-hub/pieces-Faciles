@@ -15,7 +15,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 const mobile = () => window.matchMedia("(max-width: 640px)").matches;
 
 /** Texture de bruit (grain du matériau de friction, peinture), générée sans fichier. */
-function textureGrain(taille = 256, contraste = 60, base = 128) {
+export function textureGrain(taille = 256, contraste = 60, base = 128) {
   const c = document.createElement("canvas");
   c.width = c.height = taille;
   const ctx = c.getContext("2d");
@@ -32,7 +32,7 @@ function textureGrain(taille = 256, contraste = 60, base = 128) {
 }
 
 /** Ombre de contact douce sous la pièce (dégradé radial). */
-function ombreContact(largeur, profondeur) {
+export function ombreContact(largeur, profondeur) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d");
@@ -107,7 +107,7 @@ function contourGarniture(cote) {
   return s;
 }
 
-function plaquette(materiaux) {
+export function plaquette(materiaux) {
   const g = new THREE.Group();
   const support = new THREE.Mesh(
     new THREE.ExtrudeGeometry(contourSupport(), {

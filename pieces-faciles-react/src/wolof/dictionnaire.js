@@ -1054,6 +1054,19 @@ export const DICO = {
   "Exemple de démonstration : la pièce est présentée comme indisponible pour illustrer l’alerte.": "Misaal : wone nañu pjes bi ni lu amul ngir won naka xibaar bi di doxe.",
   "Pièce en rupture ? Être prévenu par SMS ou WhatsApp (exemple)": "Pjes bi jeex na ? Jot xibaar ci SMS walla WhatsApp (misaal)",
   "Réponses des vendeurs, suivi des commandes et retours en stock : par SMS ou sur WhatsApp, au numéro de votre choix.": "Tontu jaaykat yi, topp say komand ak pjes yu delloo : ci SMS walla WhatsApp, ci nimero bi nga tànn.",
+  "VUE ÉCLATÉE": "GIS GU TEXEEL",
+  "Où se trouve votre pièce ?": "Fan la sa pjes nekk ?",
+  "Faites défiler : le frein s’ouvre et chaque pièce se montre. Touchez une pièce pour la trouver.": "Wàccal xët wi : frenn bi dina ubbiku te pjes bu nekk dina feeñ. Lalal pjes ngir gis ko.",
+  "Les pièces d’un frein à disque. Touchez une pièce pour la trouver.": "Pjes yi nekk ci frenn bu am disk. Lalal pjes ngir gis ko.",
+  "Étrier de frein": "Etriyeu frenn",
+  "Disque de frein": "Disku frenn",
+  "Il serre les plaquettes contre le disque.": "Moo naqarlu plaket yi ci disk bi.",
+  "Elles s’usent à chaque freinage : à vérifier régulièrement.": "Ñu ngi seey saa yu nga frenne : xoolal leen saa su nekk.",
+  "Il tourne avec la roue ; les plaquettes s’appuient dessus.": "Day wëndeelu ak wiir bi ; plaket yi ñoo ciy teg.",
+  "Animation d’illustration : modèle 3D simplifié, ce n’est pas la photo d’une pièce vendue.": "Animasioŋ ngir leeral : modeel 3D bu yomb, du nataalu pjes buñuy jaay.",
+  "Chargement de la vue 3D…": "Ngi yebu gis gu 3D gi…",
+  "Faites défiler": "Wàccal xët wi",
+  "Vue éclatée d’un frein à disque : étrier, plaquettes et disque": "Gis gu texeel ci frenn bu am disk : etriyeu, plaket ak disk",
 };
 
 /** Textes construits avec une valeur (nombre, nom de pièce, numéro). */
