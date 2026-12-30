@@ -85,7 +85,7 @@ img {
 
 textarea { font: inherit; color: inherit; }
 
-/* Typographie de la maquette : titres et paragraphes en Orbitron, interface en Inter */
+/* Typographie de la maquette : titres en Orbitron, paragraphes et interface en Inter */
 h1, h2, h3, h4,
 .pf-h1, .pf-h2, .pf-h3,
 .pf-carte-piece__nom,
@@ -97,9 +97,6 @@ h1, h2, h3, h4,
 .pf-localisation__titre,
 .pf-exemple__nom,
 .pf-apparence__titre,
-.pf-signature__word,
-.pf-body {
+.pf-signature__word {
   font-family: var(--font-display);
 }
-/* Fiches produit : description du véhicule en Inter, comme la maquette */
-.pf-carte-piece .pf-body { font-family: var(--font-ui); }
