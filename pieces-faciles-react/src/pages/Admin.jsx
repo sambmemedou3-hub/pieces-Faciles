@@ -146,6 +146,12 @@ export default function Admin({ vue = "ensemble", id }) {
   useEffect(() => {
     zone.current?.scrollTo?.(0, 0);
     window.scrollTo(0, 0);
+    // Petit écran : les onglets défilent ; on amène l'onglet actif dans la zone visible
+    const bande = document.querySelector(".pf-admin__onglets");
+    const actif = bande?.querySelector(".pf-admin__nav-lien--actif");
+    if (bande && actif && bande.scrollWidth > bande.clientWidth) {
+      bande.scrollLeft = actif.offsetLeft - (bande.clientWidth - actif.offsetWidth) / 2;
+    }
   }, [vue, id]);
 
   const enregistrer = (dossierId, statut, libelle) =>
@@ -204,6 +210,7 @@ export default function Admin({ vue = "ensemble", id }) {
             <img src={logo} alt="Pièces Faciles" width="128" height="48" />
           </a>
           <p className="pf-label pf-muted">Console de gestion</p>
+          <div className="pf-admin__onglets">
           <nav className="pf-admin__nav-liste" aria-label="Modération">
             <p className="pf-caption pf-muted pf-admin__nav-titre">MODÉRATION</p>
             {lienNav("ensemble", "Vue d’ensemble", "/admin")}
@@ -220,6 +227,7 @@ export default function Admin({ vue = "ensemble", id }) {
               {lienNav("journal", "Journal d’audit", "/admin/journal")}
             </nav>
           )}
+          </div>
         </div>
 
         <div className={`pf-admin__session${estSuper ? " pf-admin__session--super" : ""}`}>
@@ -548,7 +556,7 @@ function Catalogue() {
   return (
     <div className="pf-admin__contenu">
       <h1 className="pf-h2">Toutes les annonces</h1>
-      <p className="pf-label">Catalogue complet · Tous les vendeurs et tous les statuts. Données de démonstration.</p>
+      <p className="pf-body pf-muted">Catalogue complet · Tous les vendeurs et tous les statuts. Données de démonstration.</p>
 
       <label className="pf-champ-boutique pf-admin__recherche">
         <span>Rechercher une annonce</span>
@@ -605,7 +613,11 @@ function Catalogue() {
               </span>
               <span role="cell" data-libelle="Prix">{a.prix}</span>
               <span role="cell" data-libelle="Stock">{a.stock}</span>
-              <span role="cell" data-libelle="Publication" className="pf-admin__succes">{a.statut}</span>
+              <span role="cell" data-libelle="Publication">
+                <span className={`pf-badge-etat ${a.statut === "En ligne" ? "pf-badge-etat--valide" : a.statut === "En attente" ? "pf-badge-etat--attention" : "pf-badge-etat--neutre"}`}>
+                  {a.statut}
+                </span>
+              </span>
             </div>
           ))}
           {liste.length === 0 && (
@@ -616,7 +628,7 @@ function Catalogue() {
         </div>
       </section>
 
-      <p className="pf-label">
+      <p className="pf-caption pf-muted">
         Les 2 annonces publiques sont affichées, même lorsqu’une modification est en cours de vérification. Les demandes
         de modification restent dans la modération.
       </p>
@@ -765,9 +777,8 @@ function Dossier({ id, admin, enregistrer, setInfo }) {
             key={i}
             as="a"
             href={`#/admin/dossier/${i}`}
-            variant="secondary"
+            variant={i === id ? "primary" : "secondary"}
             aria-current={i === id ? "page" : undefined}
-            className={i === id ? "pf-btn--choisi" : ""}
           >
             Dossier {i}
           </Button>
@@ -954,11 +965,18 @@ function Vendeurs({ admin, setInfo }) {
           ))}
         </div>
         <ul className="pf-admin__vendeurs">
+          <li className="pf-admin__vendeur pf-admin__vendeur--entete" aria-hidden="true">
+            <span>Vendeur</span>
+            <span>Localisation</span>
+            <span>Statut</span>
+          </li>
           {visibles.map((l) => (
             <li key={l.nom} className="pf-admin__vendeur">
-              <span className="pf-muted">{l.nom}</span>
+              <span className="pf-label">{l.nom}</span>
               <span className="pf-muted">{l.lieu}</span>
-              <span className={l.verifie ? "pf-admin__succes" : "pf-admin__valeur"}>{l.statut}</span>
+              <span>
+                <span className={`pf-badge-etat ${l.verifie ? "pf-badge-etat--valide" : "pf-badge-etat--attention"}`}>{l.statut}</span>
+              </span>
             </li>
           ))}
           {visibles.length === 0 && <li className="pf-body pf-muted">Aucun vendeur dans ce filtre.</li>}
@@ -969,7 +987,7 @@ function Vendeurs({ admin, setInfo }) {
         <h2 id="pf-admin-horizon" className="pf-admin__titre-carte">
           {v.nom} · {v.ville}
         </h2>
-        <span className="pf-badge pf-badge--brand pf-label pf-admin__badge" role="status">
+        <span className={`pf-badge-etat ${verifie ? "pf-badge-etat--valide" : "pf-badge-etat--attention"}`} role="status">
           {statut === "attente" ? "À vérifier" : statut}
         </span>
         <p className="pf-body pf-muted">
@@ -992,15 +1010,12 @@ function Vendeurs({ admin, setInfo }) {
         <div className="pf-admin__infos-dossier">
           <div className="pf-admin__infos-boutique">
             <h3 className="pf-admin__titre-carte">Informations de démonstration</h3>
-            <p className="pf-body">
-              Activité : vente de pièces automobiles
-              <br />
-              Localisation : {v.ville}
-              <br />
-              Dossier boutique : {v.ref}
-              <br />
-              Aucun numéro personnel ni courriel réel.
-            </p>
+            <dl className="pf-admin__fiche">
+              <div><dt>Activité</dt><dd>Vente de pièces automobiles</dd></div>
+              <div><dt>Localisation</dt><dd>{v.ville}</dd></div>
+              <div><dt>Dossier boutique</dt><dd>{v.ref}</dd></div>
+            </dl>
+            <p className="pf-caption pf-muted">Aucun numéro personnel ni courriel réel.</p>
           </div>
           <div className="pf-admin__justificatif">
             <h3 className="pf-admin__titre-carte">Justificatif de démonstration</h3>
@@ -1129,11 +1144,11 @@ function Equipe({ admin, setInfo, voirRoles }) {
               <span className="pf-caption pf-muted">Compte actuel protégé</span>
             </span>
             <span role="cell" className="pf-label pf-admin__valeur">Super admin</span>
-            <span role="cell" className="pf-label pf-admin__succes">Actif · Protégé</span>
+            <span role="cell"><span className="pf-badge-etat pf-badge-etat--valide">Actif · Protégé</span></span>
             <span role="cell">
               <Button
                 variant="secondary"
-                className="pf-pleine-largeur"
+                className="pf-admin__btn-action"
                 aria-haspopup="dialog"
                 onClick={() =>
                   setInfo({
@@ -1154,12 +1169,12 @@ function Equipe({ admin, setInfo, voirRoles }) {
                 <span className="pf-caption pf-muted">Compte fictif · Aucun email personnel</span>
               </span>
               <span role="cell" className="pf-label pf-admin__valeur">{admin.roleOperateur}</span>
-              <span role="cell" className="pf-label">Actif</span>
+              <span role="cell"><span className="pf-badge-etat pf-badge-etat--valide">Actif</span></span>
               <span role="cell" className="pf-admin__actions-ligne">
-                <Button variant="secondary" className="pf-pleine-largeur" aria-haspopup="dialog" onClick={voirRoles}>
+                <Button variant="secondary" className="pf-admin__btn-action" aria-haspopup="dialog" onClick={voirRoles}>
                   Voir les rôles
                 </Button>
-                <Button variant="secondary" className="pf-pleine-largeur" aria-haspopup="dialog" onClick={() => setFenetre("supprimer")}>
+                <Button variant="secondary" className="pf-admin__btn-action" aria-haspopup="dialog" onClick={() => setFenetre("supprimer")}>
                   Supprimer
                 </Button>
               </span>
@@ -1171,12 +1186,14 @@ function Equipe({ admin, setInfo, voirRoles }) {
       <section className="pf-admin__carte pf-admin__carte--large" aria-labelledby="pf-admin-matrice">
         <h2 id="pf-admin-matrice" className="pf-admin__titre-carte">Matrice des permissions</h2>
         <p className="pf-body pf-muted">Trois rôles distincts : Modérateur, Admin et Super admin.</p>
-        <Button variant="secondary" className="pf-admin__btn-280" aria-haspopup="dialog" onClick={() => setMatrice(true)}>
-          Afficher la matrice complète
-        </Button>
-        <Button variant="secondary" className="pf-pleine-largeur" aria-haspopup="dialog" onClick={gerer}>
-          Gérer les rôles et les accès
-        </Button>
+        <div className="pf-admin__decision pf-admin__decision--vendeur">
+          <Button aria-haspopup="dialog" onClick={gerer}>
+            Gérer les rôles et les accès
+          </Button>
+          <Button variant="secondary" aria-haspopup="dialog" onClick={() => setMatrice(true)}>
+            Afficher la matrice complète
+          </Button>
+        </div>
       </section>
 
       <p className="pf-caption pf-muted">
@@ -1307,22 +1324,16 @@ function Parametres({ admin }) {
               <p className="pf-caption pf-muted">{p.aide}</p>
             </div>
             <p className="pf-label pf-admin__valeur pf-admin__reglage-etat">{libelle(p, brouillon)}</p>
-            <Button
-              variant="secondary"
-              aria-pressed={brouillon[p.cle]}
-              className={brouillon[p.cle] ? "pf-btn--choisi" : ""}
-              onClick={() => changer(p.cle, true)}
+            <button
+              type="button"
+              role="switch"
+              aria-checked={brouillon[p.cle]}
+              aria-labelledby={`pf-reglage-${p.cle}`}
+              className="pf-interrupteur"
+              onClick={() => changer(p.cle, !brouillon[p.cle])}
             >
-              Activer
-            </Button>
-            <Button
-              variant="secondary"
-              aria-pressed={!brouillon[p.cle]}
-              className={!brouillon[p.cle] ? "pf-btn--choisi" : ""}
-              onClick={() => changer(p.cle, false)}
-            >
-              Désactiver
-            </Button>
+              <span className="pf-interrupteur__curseur" aria-hidden="true" />
+            </button>
           </div>
         ))}
         <p className="pf-caption pf-muted">Aucun brouillon n’est publié ni ajouté au journal.</p>
@@ -1403,17 +1414,15 @@ function Journal({ admin }) {
 
       <div className="pf-admin__selection pf-admin__selection--journal" role="group" aria-label="Périmètre du journal">
         <Button
-          variant="secondary"
+          variant={vue === "session" ? "primary" : "secondary"}
           aria-pressed={vue === "session"}
-          className={vue === "session" ? "pf-btn--choisi" : ""}
           onClick={() => setVue("session")}
         >
           Session en cours
         </Button>
         <Button
-          variant="secondary"
+          variant={vue === "exemples" ? "primary" : "secondary"}
           aria-pressed={vue === "exemples"}
-          className={vue === "exemples" ? "pf-btn--choisi" : ""}
           onClick={() => setVue("exemples")}
         >
           Exemples pédagogiques
@@ -1429,7 +1438,7 @@ function Journal({ admin }) {
               <p className="pf-label">
                 Rôle au moment de l’action : <span className="pf-admin__valeur">{role}</span>
               </p>
-              <button type="button" className="pf-admin__btn-detail" aria-haspopup="dialog" onClick={() => setDetail(true)}>
+              <button type="button" className="pf-btn pf-btn--secondary pf-admin__btn-detail" aria-haspopup="dialog" onClick={() => setDetail(true)}>
                 Voir le détail
               </button>
             </div>
