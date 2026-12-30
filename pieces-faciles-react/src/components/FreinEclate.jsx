@@ -11,9 +11,9 @@ import { useEffect, useId, useRef, useState } from "react";
  * La liste est la version accessible ; les étiquettes posées sur la 3D la doublent à la souris.
  */
 const PIECES = [
-  { id: "etrier", num: 1, nom: "Étrier de frein", texte: "Il serre les plaquettes contre le disque.", lien: "/pieces/freinage" },
+  { id: "etrier", num: 1, nom: "Étrier de frein", texte: "Il serre les plaquettes contre le disque.", lien: "/piece-indisponible/etrier" },
   { id: "plaquettes", num: 2, nom: "Plaquettes de frein", texte: "Elles s’usent à chaque freinage : à vérifier régulièrement.", lien: "/piece/plaquettes" },
-  { id: "disque", num: 3, nom: "Disque de frein", texte: "Il tourne avec la roue ; les plaquettes s’appuient dessus.", lien: "/pieces/freinage" },
+  { id: "disque", num: 3, nom: "Disque de frein", texte: "Il tourne avec la roue ; les plaquettes s’appuient dessus.", lien: "/piece-indisponible/disque" },
 ];
 
 export default function FreinEclate() {

@@ -12,6 +12,7 @@ import filtreHabitacle from "../assets/filtre-habitacle.jpg";
 import optiquePhare from "../assets/optique-phare.jpg";
 import photoRadiateur from "../assets/article-radiateur.jpg";
 import photoExtracteurs from "../assets/article-extracteurs.jpg";
+import etrierFrein from "../assets/etrier-frein.jpg";
 
 export const VENDEUR = {
   nom: "Auto Pièces Dakar",
@@ -114,3 +115,28 @@ export const ETAPES = [
   { num: "02", titre: "Vérifiez", texte: "Consultez les détails et confirmez la compatibilité avec le vendeur." },
   { num: "03", titre: "Rencontrez", texte: "Échangez directement et convenez ensemble de la suite." },
 ];
+
+/**
+ * Pièces montrées dans la vue éclatée de l'accueil mais qu'aucun vendeur ne propose
+ * encore dans la démonstration : pas de prix ni d'annonce inventés, seulement une
+ * photo de la vraie pièce (créditée) et l'alerte par SMS ou WhatsApp.
+ */
+export const PIECES_SANS_ANNONCE = {
+  etrier: {
+    id: "etrier",
+    nom: "Étrier de frein",
+    visuel: etrierFrein,
+    alt: "Étrier de frein monté sur son disque, roue démontée",
+    credit: {
+      texte: "Photo : Tharish, Wikimedia Commons, licence CC BY-SA 3.0 (recadrée)",
+      lien: "https://commons.wikimedia.org/wiki/File:Brake_caliper_honda_jazz.jpg",
+    },
+  },
+  disque: {
+    id: "disque",
+    nom: "Disque de frein",
+    visuel: disqueFrein,
+    alt: "Disque de frein ventilé",
+    credit: { texte: "Photo de démonstration des maquettes Pièces Faciles" },
+  },
+};

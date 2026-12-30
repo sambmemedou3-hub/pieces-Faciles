@@ -1067,10 +1067,21 @@ export const DICO = {
   "Chargement de la vue 3D…": "Ngi yebu gis gu 3D gi…",
   "Faites défiler": "Wàccal xët wi",
   "Vue éclatée d’un frein à disque : étrier, plaquettes et disque": "Gis gu texeel ci frenn bu am disk : etriyeu, plaket ak disk",
+  "Pièce à demander": "Pjes bu ñuy laaj",
+  "/ Pièce à demander": "/ Pjes bu ñuy laaj",
+  "Pas encore proposée": "Kenn jaayagul ko",
+  "Aucun vendeur ne propose encore cette pièce sur Pièces Faciles. On vous prévient par SMS ou sur WhatsApp dès qu’un vendeur la propose.": "Amagul jaaykat bu jaay pjes bii ci Pièces Faciles. Dinañu la xamal ci SMS walla WhatsApp bu jaaykat bu nekk ko jaayee.",
+  "Voir les pièces de freinage disponibles": "Xool pjes frenn yi am",
+  "Photo : Tharish, Wikimedia Commons, licence CC BY-SA 3.0 (recadrée)": "Nataal : Tharish, Wikimedia Commons, lisaans CC BY-SA 3.0 (ñu dagg ko)",
+  "Photo de démonstration des maquettes Pièces Faciles": "Nataalu misaal bu maket yu Pièces Faciles",
+  "Étrier de frein monté sur son disque, roue démontée": "Etriyeu frenn bu ñu teg ci disk bi, wiir bi summi nañu ko",
+  "Disque de frein ventilé": "Disku frenn bu am ngelaw",
 };
 
 /** Textes construits avec une valeur (nombre, nom de pièce, numéro). */
 export const MOTIFS = [
+  [/^Vous recevrez un SMS au (\S+) dès qu’un vendeur propose cette pièce\.$/, "Dinga jot SMS ci $1 bu jaaykat jaayee pjes bii."],
+  [/^Vous recevrez un message WhatsApp au (\S+) dès qu’un vendeur propose cette pièce\.$/, "Dinga jot bataaxal WhatsApp ci $1 bu jaaykat jaayee pjes bii."],
   [/^Recevoir cette alerte par (SMS|WhatsApp)$/, "Jot xibaar bi ci $1"],
   [/^Cochez la case pour accepter de recevoir cette alerte par (SMS|WhatsApp)\.$/, "Tànnal kaase bi ngir nangu jot xibaar bi ci $1."],
   [/^Vous recevrez un SMS au (\S+) si cette pièce revient en stock\.$/, "Dinga jot SMS ci $1 su pjes bii delloo ci stock."],
