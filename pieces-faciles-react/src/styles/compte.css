@@ -534,6 +534,10 @@
 .pf-marques-accueil__types { display: flex; flex-wrap: wrap; gap: 8px; }
 .pf-marques-accueil__types .pf-chip { min-height: 44px; padding-inline: 18px; }
 .pf-marques-accueil__types .pf-chip[aria-pressed="true"] { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--text-inverse); }
+.pf-marques-accueil__annees { display: flex; flex-wrap: nowrap; gap: 8px; margin: 0 0 12px; padding: 2px 2px 8px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.pf-marques-accueil__annees .pf-chip { flex: 0 0 auto; min-height: 40px; padding-inline: 14px; white-space: nowrap; }
+.pf-marques-accueil__annees .pf-chip[aria-pressed="true"] { background: var(--action-ui-fill); border-color: var(--action-ui-fill); color: var(--text-inverse); }
+@media (min-width: 768px) { .pf-marques-accueil__annees { flex-wrap: wrap; overflow-x: visible; padding-bottom: 2px; } }
 
 /* Pièces détachées moto (photos d'exemple) */
 .pf-pieces-moto { display: flex; flex-direction: column; gap: 12px; width: 100%; }

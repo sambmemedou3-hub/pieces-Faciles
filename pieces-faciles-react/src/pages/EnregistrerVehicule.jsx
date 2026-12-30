@@ -47,8 +47,8 @@ export default function EnregistrerVehicule() {
         <p className="pf-connexion__texte">
           {parMarque
             ? type === "moto"
-              ? "Choisissez la marque, puis le modèle, l’année et la cylindrée."
-              : "Choisissez la marque, puis le modèle, l’année et le moteur."
+              ? "Choisissez la marque, puis l’année, le modèle et la cylindrée."
+              : "Choisissez la marque, puis l’année, le modèle et le moteur."
             : "Vérifiez les informations du véhicule de démonstration avant de l’enregistrer."}
         </p>
 

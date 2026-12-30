@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Button from "./Button.jsx";
 import { navigate } from "../router.js";
 import { majSession } from "../session.js";
-import { MARQUES, POPULAIRES, TOUTES } from "../data/marques.js";
+import { MARQUES, POPULAIRES, TOUTES, libelleModele, anneesMarque, nbModeles } from "../data/marques.js";
 import { MARQUES_MOTO, POPULAIRES_MOTO, TOUTES_MOTO } from "../data/motos.js";
 import PiecesMoto from "./PiecesMoto.jsx";
 import { CLE_PRESELECTION } from "./MarquesAccueil.jsx";
@@ -51,14 +51,15 @@ function lirePreselection(type) {
     if (!p || (p.type || "voiture") !== type) return null;
     const marque = CONFIG[type].marques.find((m) => m.id === p.marque);
     const modele = marque?.modeles.find((mo) => mo.id === p.modele) || null;
-    return marque ? { marque, modele } : null;
+    const annee = modele && modele.annees.includes(String(p.annee)) ? String(p.annee) : "";
+    return marque ? { marque, modele, annee } : null;
   } catch {
     return null;
   }
 }
 
 /**
- * Recherche du véhicule par marque : marque → modèle → année → moteur → pièces compatibles.
+ * Recherche du véhicule par marque : marque → année → modèles de cette année (génération et photo) → moteur.
  * Sans donnée pour un modèle, on le dit : aucune pièce n'est proposée comme compatible.
  */
 export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
@@ -76,7 +77,7 @@ export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
   const [toutes, setToutes] = useState(false);
   const [marque, setMarque] = useState(preselection?.marque || null);
   const [modele, setModele] = useState(preselection?.modele || null);
-  const [annee, setAnnee] = useState("");
+  const [annee, setAnnee] = useState(preselection?.annee || "");
   const [moteur, setMoteur] = useState("");
   const [enregistre, setEnregistre] = useState(false);
 
@@ -95,7 +96,7 @@ export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
             )}
             <span className="pf-marque__nom">{m.nom}</span>
             <span className="pf-marque__detail">
-              {m.modeles.length ? `${m.modeles.length} modèle${m.modeles.length > 1 ? "s" : ""} dans la démo` : "Pas encore de modèle"}
+              {m.modeles.length ? `${nbModeles(m)} modèle${nbModeles(m) > 1 ? "s" : ""} dans la démo` : "Pas encore de modèle"}
             </span>
           </button>
         </li>
@@ -110,12 +111,19 @@ export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
     setMoteur("");
     setEnregistre(false);
   };
-  const choisirModele = (mo) => {
-    setModele(mo);
-    setAnnee("");
+  const choisirAnnee = (a) => {
+    setAnnee(a);
+    // Le modèle déjà choisi reste valable seulement s'il existait cette année-là
+    if (modele && !modele.annees.includes(a)) setModele(null);
     setMoteur("");
     setEnregistre(false);
   };
+  const choisirModele = (mo) => {
+    setModele(mo);
+    setMoteur("");
+    setEnregistre(false);
+  };
+  const modelesDeLAnnee = marque && annee ? marque.modeles.filter((mo) => mo.annees.includes(annee)) : [];
 
   const vehicule = marque && modele && {
     marque: marque.nom,
@@ -191,51 +199,47 @@ export default function ChoixParMarque({ onSaisieManuelle, type = "voiture" }) {
       ) : (
         <>
           <fieldset className="pf-marques__etape">
-            <legend>1. Modèle</legend>
-            <div className="pf-marques__options pf-marques__options--modeles">
-              {marque.modeles.map((mo) => (
-                <button
-                  key={mo.id}
-                  type="button"
-                  className="pf-modele"
-                  aria-pressed={modele?.id === mo.id}
-                  onClick={() => choisirModele(mo)}
+            <legend>1. Année</legend>
+            <div className="pf-marques__options">
+              {anneesMarque(marque).map((a) => (
+                <Button
+                  key={a}
+                  variant="marque"
+                  aria-pressed={annee === a}
+                  className={annee === a ? "pf-btn--choisi-marque" : ""}
+                  onClick={() => choisirAnnee(a)}
                 >
-                  {mo.photo && <img className="pf-modele__photo" src={mo.photo} alt="" loading="lazy" />}
-                  <span className="pf-modele__nom">{mo.nom}</span>
-                  <span className="pf-modele__detail">{`${mo.annees[0]}–${mo.annees[mo.annees.length - 1]}`}</span>
-                  <span className={`pf-modele__pieces${mo.lien ? " pf-modele__pieces--oui" : ""}`}>
-                    {mo.lien ? (mo.exemples ? "Exemples de pièces" : `${mo.pieces} pièces à confirmer`) : "Pas encore de pièce"}
-                  </span>
-                </button>
+                  {a}
+                </Button>
               ))}
             </div>
+            <p className="pf-marques__aide">L’année figure sur la carte grise. Les modèles de cette année s’affichent ensuite.</p>
           </fieldset>
 
-          {marque.modeles.some((mo) => mo.photo) && (
-            <p className="pf-marques__note">Photos d’illustration : le modèle exact (version, année) peut différer.</p>
-          )}
-
-          {modele && (
+          {annee && (
             <fieldset className="pf-marques__etape">
-              <legend>2. Année</legend>
-              <div className="pf-marques__options">
-                {modele.annees.map((a) => (
-                  <Button
-                    key={a}
-                    variant="marque"
-                    aria-pressed={annee === a}
-                    className={annee === a ? "pf-btn--choisi-marque" : ""}
-                    onClick={() => {
-                      setAnnee(a);
-                      setEnregistre(false);
-                    }}
+              <legend>{`2. Modèle · ${marque.nom} ${annee}`}</legend>
+              <div className="pf-marques__options pf-marques__options--modeles">
+                {modelesDeLAnnee.map((mo) => (
+                  <button
+                    key={mo.id}
+                    type="button"
+                    className="pf-modele"
+                    aria-pressed={modele?.id === mo.id}
+                    onClick={() => choisirModele(mo)}
                   >
-                    {a}
-                  </Button>
+                    {mo.photo && <img className="pf-modele__photo" src={mo.photo} alt="" loading="lazy" />}
+                    <span className="pf-modele__nom">{libelleModele(mo)}</span>
+                    <span className="pf-modele__detail">{`${mo.annees[0]}–${mo.annees[mo.annees.length - 1]}`}</span>
+                    <span className={`pf-modele__pieces${mo.lien ? " pf-modele__pieces--oui" : ""}`}>
+                      {mo.lien ? (mo.exemples ? "Exemples de pièces" : `${mo.pieces} pièces à confirmer`) : "Pas encore de pièce"}
+                    </span>
+                  </button>
                 ))}
               </div>
-              <p className="pf-marques__aide">L’année figure sur la carte grise.</p>
+              {modelesDeLAnnee.some((mo) => mo.photo) && (
+                <p className="pf-marques__note">Photos d’illustration : la version exacte peut différer.</p>
+              )}
             </fieldset>
           )}
 

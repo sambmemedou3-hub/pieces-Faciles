@@ -49,6 +49,11 @@ import photoGrandePunto from "../assets/modeles/grande-punto.jpg";
 import photoCrv from "../assets/modeles/cr-v.jpg";
 import photoCorsa from "../assets/modeles/corsa.jpg";
 import photoOctavia from "../assets/modeles/octavia.jpg";
+import photoCorollaE140 from "../assets/modeles/corolla-e140.jpg";
+import photoCorollaE210 from "../assets/modeles/corolla-e210.jpg";
+import photoClio3 from "../assets/modeles/clio-3.jpg";
+import photoClio5 from "../assets/modeles/clio-5.jpg";
+import photoClasseCW204 from "../assets/modeles/classe-c-w204.jpg";
 
 const annees = (de, a) => Array.from({ length: a - de + 1 }, (_, i) => String(de + i));
 
@@ -58,7 +63,9 @@ export const MARQUES = [
     nom: "Toyota",
     sigle: "TO", logo: logoToyota,
     modeles: [
-      { id: "corolla", nom: "Corolla", photo: photoCorolla, annees: annees(2014, 2018), moteurs: ["1ZR-FE · 1.6 L essence", "1ZR-FAE · 1.6 L essence"], lien: "/pieces", pieces: 2 },
+      { id: "corolla-e140", nom: "Corolla", generation: "E140", photo: photoCorollaE140, annees: annees(2007, 2013), moteurs: ["1ZR-FE · 1.6 L essence", "1ND-TV · 1.4 L diesel"] },
+      { id: "corolla", nom: "Corolla", generation: "E170", photo: photoCorolla, annees: annees(2014, 2018), moteurs: ["1ZR-FE · 1.6 L essence", "1ZR-FAE · 1.6 L essence"], lien: "/pieces", pieces: 2 },
+      { id: "corolla-e210", nom: "Corolla", generation: "E210", photo: photoCorollaE210, annees: annees(2019, 2023), moteurs: ["2ZR-FXE · 1.8 L hybride", "M20A-FKS · 2.0 L essence"] },
       { id: "yaris", nom: "Yaris", photo: photoYaris, annees: annees(2012, 2016), moteurs: ["1KR-FE · 1.0 L essence", "1NR-FE · 1.3 L essence"] },
       { id: "hilux", nom: "Hilux", photo: photoHilux, annees: annees(2016, 2020), moteurs: ["2GD-FTV · 2.4 L diesel"] },
     ],
@@ -77,7 +84,9 @@ export const MARQUES = [
     nom: "Renault",
     sigle: "RE", logo: logoRenault,
     modeles: [
-      { id: "clio", nom: "Clio", photo: photoClio, annees: annees(2013, 2019), moteurs: ["H4Bt · 0.9 L essence", "K9K · 1.5 L diesel"] },
+      { id: "clio-3", nom: "Clio", generation: "III", photo: photoClio3, annees: annees(2005, 2012), moteurs: ["D4F · 1.2 L essence", "K9K · 1.5 L diesel"] },
+      { id: "clio", nom: "Clio", generation: "IV", photo: photoClio, annees: annees(2013, 2019), moteurs: ["H4Bt · 0.9 L essence", "K9K · 1.5 L diesel"] },
+      { id: "clio-5", nom: "Clio", generation: "V", photo: photoClio5, annees: annees(2019, 2023), moteurs: ["H4D · 1.0 L essence", "K9K · 1.5 L diesel"] },
       { id: "logan", nom: "Logan", photo: photoLogan, annees: annees(2013, 2020), moteurs: ["K7M · 1.6 L essence"] },
     ],
   },
@@ -88,7 +97,10 @@ export const MARQUES = [
     id: "mercedes",
     nom: "Mercedes-Benz",
     sigle: "MB", logo: logoMercedes,
-    modeles: [{ id: "classe-c", nom: "Classe C", photo: photoClasseC, annees: annees(2014, 2020), moteurs: ["M274 · 2.0 L essence", "OM651 · 2.1 L diesel"], lien: "/vehicule/classe-c", pieces: 2, exemples: true }],
+    modeles: [
+      { id: "classe-c-w204", nom: "Classe C", generation: "W204", photo: photoClasseCW204, annees: annees(2007, 2014), moteurs: ["M271 · 1.8 L essence", "OM651 · 2.1 L diesel"] },
+      { id: "classe-c", nom: "Classe C", generation: "W205", photo: photoClasseC, annees: annees(2014, 2020), moteurs: ["M274 · 2.0 L essence", "OM651 · 2.1 L diesel"], lien: "/vehicule/classe-c", pieces: 2, exemples: true },
+    ],
   },
   { id: "mitsubishi", nom: "Mitsubishi", sigle: "MI", logo: logoMitsubishi, modeles: [{ id: "l200", nom: "L200", photo: photoL200, annees: annees(2015, 2020), moteurs: ["4N15 · 2.4 L diesel"] }] },
   { id: "ford", nom: "Ford", sigle: "FO", logo: logoFord, modeles: [{ id: "ranger", nom: "Ranger", photo: photoRanger, annees: annees(2012, 2018), moteurs: ["P5AT · 2.2 L diesel"] }] },
@@ -113,3 +125,12 @@ export const MARQUES = [
 /** Marques populaires (dans cet ordre), puis toutes les marques par ordre alphabétique. */
 export const POPULAIRES = ["toyota", "peugeot", "renault", "citroen", "volkswagen", "mercedes", "bmw", "hyundai"].map((id) => MARQUES.find((m) => m.id === id));
 export const TOUTES = [...MARQUES].sort((a, b) => a.nom.localeCompare(b.nom, "fr"));
+
+/** Nom affiché d'un modèle, avec sa génération quand il en a plusieurs (ex. « Corolla E210 »). */
+export const libelleModele = (mo) => (mo.generation ? `${mo.nom} ${mo.generation}` : mo.nom);
+
+/** Toutes les années couvertes par les modèles d'une marque, par ordre chronologique. */
+export const anneesMarque = (m) => [...new Set(m.modeles.flatMap((mo) => mo.annees))].sort((a, b) => a - b);
+
+/** Nombre de modèles différents (les générations d'un même modèle comptent pour un). */
+export const nbModeles = (m) => new Set(m.modeles.map((mo) => mo.nom)).size;

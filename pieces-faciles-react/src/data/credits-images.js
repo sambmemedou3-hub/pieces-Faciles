@@ -196,5 +196,30 @@ export const CREDITS_PHOTOS = {
     "auteur": "Mark H",
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_front_--_07-02-2009.jpg"
+  },
+  "classe-c-w204": {
+    "auteur": "OSX",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:2013_Mercedes-Benz_C_250_(W_204_MY13)_Avantgarde_sedan_(2015-06-03)_01.jpg"
+  },
+  "clio-3": {
+    "auteur": "M 93",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_Clio_III_Facelift_20090603_front.JPG"
+  },
+  "clio-5": {
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2019_Renault_Clio_Iconic_TCE_1.0_Front.jpg"
+  },
+  "corolla-e140": {
+    "auteur": "EEIM",
+    "licence": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Toyota_corolla_seg_parqueado.jpg"
+  },
+  "corolla-e210": {
+    "auteur": "Mr.choppers",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2022%E2%80%932024_Toyota_Corolla_G_in_Super_White_II,_front_left.jpg"
   }
 };
