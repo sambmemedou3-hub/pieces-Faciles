@@ -1076,10 +1076,17 @@ export const DICO = {
   "Photo de démonstration des maquettes Pièces Faciles": "Nataalu misaal bu maket yu Pièces Faciles",
   "Étrier de frein monté sur son disque, roue démontée": "Etriyeu frenn bu ñu teg ci disk bi, wiir bi summi nañu ko",
   "Disque de frein ventilé": "Disku frenn bu am ngelaw",
+  "Aucun véhicule choisi : annonces pour tous les véhicules": "Tànnoo benn oto : yégle yi ngir oto yépp",
+  "Choisir mon véhicule": "Tànn sama oto",
+  "Changer": "Soppi",
+  "Aucune annonce": "Amul benn yégle",
+  "1 annonce": "1 yégle",
 };
 
 /** Textes construits avec une valeur (nombre, nom de pièce, numéro). */
 export const MOTIFS = [
+  [/^Pour votre (.+)$/, "Ngir sa $1"],
+  [/^(\d+) annonces$/, "$1 yégle"],
   [/^Vous recevrez un SMS au (\S+) dès qu’un vendeur propose cette pièce\.$/, "Dinga jot SMS ci $1 bu jaaykat jaayee pjes bii."],
   [/^Vous recevrez un message WhatsApp au (\S+) dès qu’un vendeur propose cette pièce\.$/, "Dinga jot bataaxal WhatsApp ci $1 bu jaaykat jaayee pjes bii."],
   [/^Recevoir cette alerte par (SMS|WhatsApp)$/, "Jot xibaar bi ci $1"],

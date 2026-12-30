@@ -581,3 +581,22 @@
   .pf-eclate__etiquette .pf-eclate__num { width: 24px; height: 24px; font-size: 12px; }
   .pf-eclate--statique .pf-eclate__scene { height: 360px; }
 }
+/* Vue éclatée : véhicule choisi et nombre d'annonces par pièce */
+.pf-eclate__vehicule {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 8px 12px;
+  border-radius: var(--radius-card); background: var(--brand-ui-soft); font: 600 14px/20px var(--font-ui); color: var(--text-primary);
+}
+.pf-eclate__vehicule { justify-content: space-between; }
+.pf-eclate__vehicule .pf-text-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; line-height: 20px; margin: 0; padding: 0; }
+.pf-eclate__nom { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.pf-eclate__compte {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px;
+  font: 600 12px/16px var(--font-ui); color: var(--text-secondary); background: var(--surface-subtle); border: 1px solid var(--border-default);
+}
+.pf-eclate__compte--ok { color: var(--state-success); background: var(--state-success-soft); border-color: transparent; }
+.pf-eclate__etiquette .pf-eclate__compte { margin-left: 2px; }
+@media (max-width: 900px) {
+  .pf-eclate__vehicule { padding: 6px 10px; font-size: 13px; line-height: 18px; }
+  .pf-eclate__liste .pf-eclate__compte { display: none; }
+  .pf-eclate__etiquette .pf-eclate__compte { height: 18px; font-size: 11px; padding: 0 6px; }
+}

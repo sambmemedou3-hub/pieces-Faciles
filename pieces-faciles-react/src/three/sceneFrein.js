@@ -113,30 +113,91 @@ function disque(mat) {
   return g;
 }
 
+/**
+ * Étrier flottant à un piston, comme sur la plupart des citadines :
+ * - la chape (support fixe vissé au porte-moyeu) avec ses deux bras qui enjambent le disque ;
+ * - le corps en fonte : bossage du piston côté intérieur, pont au-dessus du disque,
+ *   deux doigts côté extérieur, oreilles et colonnettes de guidage sous soufflets,
+ *   vis de purge et durite.
+ */
 function etrier(mat) {
-  const g = new THREE.Group();
-  const biseau = { bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 4, curveSegments: 40 };
-  const joue = new THREE.ExtrudeGeometry(secteur(8.6, 16.2, 50, 130), { depth: 1.8, ...biseau });
-  const ext = new THREE.Mesh(joue, mat.peinture);
-  ext.position.z = 3.5;
-  const int = new THREE.Mesh(joue, mat.peinture);
-  int.position.z = -5.3;
-  const pont = new THREE.Mesh(new THREE.ExtrudeGeometry(secteur(14.7, 16.2, 58, 122), { depth: 10.6, ...biseau }), mat.peinture);
-  pont.position.z = -5.3;
-  g.add(ext, int, pont);
-  // Pistons, côté intérieur
-  const piston = new THREE.CylinderGeometry(1.9, 1.9, 0.6, 40);
-  for (const x of [-3.6, 3.6]) {
-    const m = new THREE.Mesh(piston, mat.chrome);
-    m.rotation.x = Math.PI / 2;
-    m.position.set(x, 11.6, -3.22);
-    g.add(m);
+  const biseau = (t) => ({ bevelEnabled: true, bevelThickness: t, bevelSize: t, bevelSegments: 3, curveSegments: 40 });
+  const extrude = (forme, prof, t, matiere, z) => {
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(forme, { depth: prof, ...biseau(t) }), matiere);
+    m.position.z = z;
+    return m;
+  };
+  const polaire = (r, a) => [r * Math.cos(deg(a)), r * Math.sin(deg(a))];
+
+  /* --- Chape --- */
+  const chape = new THREE.Group();
+  for (const [a1, a2] of [[36, 52], [128, 144]]) {
+    chape.add(extrude(secteur(8.4, 15.4, a1, a2), 1.2, 0.2, mat.chape, -4.4)); // oreille de fixation
+    chape.add(extrude(secteur(14.5, 15.5, a1 + 3, a2 - 3), 8.6, 0.15, mat.chape, -4.4)); // bras qui enjambe le disque
+    const [x, y] = polaire(10, (a1 + a2) / 2);
+    const vis = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.7, 6), mat.chrome); // tête de vis hexagonale
+    vis.rotation.x = Math.PI / 2;
+    vis.position.set(x, y, -4.75);
+    chape.add(vis);
   }
-  // Vis de purge sur le dessus
-  const purge = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 1.4, 16), mat.chrome);
-  purge.position.set(-4.5, 16.4, -4.2);
-  g.add(purge);
-  return g;
+
+  /* --- Corps --- */
+  const corps = new THREE.Group();
+  corps.add(extrude(secteur(9.6, 15.6, 50, 130), 2.6, 0.45, mat.fonteEtrier, -6.2)); // partie intérieure
+  // Bossage du piston, arrondi à l'arrière
+  const bossage = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.5, 2.8, 48), mat.fonteEtrier);
+  bossage.rotation.x = Math.PI / 2;
+  bossage.position.set(0, 12, -7.6);
+  const fond = new THREE.Mesh(new THREE.SphereGeometry(3.5, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), mat.fonteEtrier);
+  fond.rotation.x = -Math.PI / 2;
+  fond.scale.set(1, 0.45, 1);
+  fond.position.set(0, 12, -9.0);
+  corps.add(bossage, fond);
+  corps.add(extrude(secteur(14.9, 16.4, 58, 122), 10.8, 0.4, mat.fonteEtrier, -6.0)); // pont au-dessus du disque
+  for (const [a1, a2] of [[60, 82], [98, 120]]) corps.add(extrude(secteur(10.0, 16.4, a1, a2), 1.6, 0.4, mat.fonteEtrier, 3.4)); // doigts extérieurs
+  // Piston chromé, au contact de la plaquette intérieure
+  const piston = new THREE.Mesh(new THREE.CylinderGeometry(2.9, 2.9, 0.6, 48), mat.chrome);
+  piston.rotation.x = Math.PI / 2;
+  piston.position.set(0, 12, -3.3);
+  const joint = new THREE.Mesh(new THREE.TorusGeometry(2.95, 0.18, 12, 48), mat.caoutchouc);
+  joint.position.set(0, 12, -3.55);
+  corps.add(piston, joint);
+  // Oreilles, colonnettes de guidage et soufflets
+  for (const [a1, a2] of [[38, 52], [128, 142]]) {
+    corps.add(extrude(secteur(10.8, 13.6, a1, a2), 1.2, 0.25, mat.fonteEtrier, -7.0));
+    const [x, y] = polaire(12.2, (a1 + a2) / 2);
+    const colonnette = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 4.2, 20), mat.chrome);
+    colonnette.rotation.x = Math.PI / 2;
+    colonnette.position.set(x, y, -5.0);
+    const soufflet = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.75, 1.4, 20), mat.caoutchouc);
+    soufflet.rotation.x = Math.PI / 2;
+    soufflet.position.set(x, y, -5.0);
+    const tete = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 0.8, 0.6, 6), mat.chrome);
+    tete.rotation.x = Math.PI / 2;
+    tete.position.set(x, y, -7.5);
+    corps.add(colonnette, soufflet, tete);
+  }
+  // Vis de purge et son capuchon
+  const [px, py] = polaire(16.2, 104);
+  const purge = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.5, 16), mat.chrome);
+  purge.position.set(px, py + 0.5, -5.2);
+  const capuchon = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.5, 16), mat.caoutchouc);
+  capuchon.position.set(px, py + 1.4, -5.2);
+  corps.add(purge, capuchon);
+  // Durite : raccord banjo à l'arrière du bossage, flexible qui remonte vers la caisse
+  const banjo = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.9, 6), mat.chrome);
+  banjo.position.set(2.6, 15.2, -8.4);
+  const trajet = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(2.6, 15.6, -8.4),
+    new THREE.Vector3(3.4, 17.8, -10.2),
+    new THREE.Vector3(5.6, 19.0, -12.6),
+    new THREE.Vector3(8.2, 19.4, -14.2),
+  ]);
+  const durite = new THREE.Mesh(new THREE.TubeGeometry(trajet, 40, 0.42, 12, false), mat.caoutchouc);
+  corps.add(banjo, durite);
+
+  for (const g of [chape, corps]) g.traverse((o) => o.isMesh && (o.castShadow = true));
+  return { chape, corps };
 }
 
 /**
@@ -164,13 +225,18 @@ export function monterEclate(canvas, { onEtiquettes, onPerte } = {}) {
   const grain = textureGrain(512, 120, 118);
   grain.colorSpace = THREE.SRGBColorSpace;
   grain.repeat.set(0.9, 0.9);
+  const grainFonte = textureGrain(256, 90, 128);
+  grainFonte.wrapS = grainFonte.wrapT = THREE.RepeatWrapping;
+  grainFonte.repeat.set(0.35, 0.35);
   const mat = {
     disque: new THREE.MeshPhysicalMaterial({ color: 0xd4d7dd, map: stries, metalness: 0.85, roughness: 0.34 }),
     fonte: new THREE.MeshPhysicalMaterial({ color: 0x55585f, metalness: 0.7, roughness: 0.6 }),
     bol: new THREE.MeshPhysicalMaterial({ color: 0x2b2d33, metalness: 0.45, roughness: 0.55 }),
     chrome: new THREE.MeshPhysicalMaterial({ color: 0xc9ced6, metalness: 1, roughness: 0.18 }),
-    // Étrier peint dans le violet de la marque
-    peinture: new THREE.MeshPhysicalMaterial({ color: 0x3a2f9e, metalness: 0.25, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.12 }),
+    // Étrier en fonte brute (grain de moulage), chape en acier plus sombre
+    fonteEtrier: new THREE.MeshPhysicalMaterial({ color: 0x8a8e95, metalness: 0.6, roughness: 0.68, bumpMap: grainFonte, bumpScale: 0.6 }),
+    chape: new THREE.MeshPhysicalMaterial({ color: 0x4b4f57, metalness: 0.6, roughness: 0.5 }),
+    caoutchouc: new THREE.MeshPhysicalMaterial({ color: 0x151517, metalness: 0, roughness: 0.8 }),
     acier: new THREE.MeshPhysicalMaterial({ color: 0x3b3f46, metalness: 0.85, roughness: 0.42 }),
     shim: new THREE.MeshPhysicalMaterial({ color: 0x9aa0a8, metalness: 0.9, roughness: 0.3 }),
     friction: new THREE.MeshPhysicalMaterial({ color: 0x8c8c90, metalness: 0.05, roughness: 0.95, map: grain, bumpMap: grain, bumpScale: 1.2 }),
@@ -178,11 +244,11 @@ export function monterEclate(canvas, { onEtiquettes, onPerte } = {}) {
 
   const ensemble = new THREE.Group();
   const leDisque = disque(mat);
-  const lEtrier = etrier(mat);
+  const { chape, corps: lEtrier } = etrier(mat);
   const padInt = plaquette(mat);
   const padExt = plaquette(mat);
   padExt.rotation.y = Math.PI; // garniture tournée vers le disque
-  ensemble.add(leDisque, lEtrier, padInt, padExt);
+  ensemble.add(leDisque, chape, lEtrier, padInt, padExt);
   scene.add(ensemble);
   const ombre = ombreContact(34, 16);
   ombre.position.y = -14.6;
@@ -196,7 +262,7 @@ export function monterEclate(canvas, { onEtiquettes, onPerte } = {}) {
     return o;
   };
   const ancres = {
-    etrier: ancre(lEtrier, 7.5, 13.5, 5.6),
+    etrier: ancre(lEtrier, 4.4, 12.6, 5.4),
     plaquettes: ancre(padExt, -5, 0.5, 0),
     disque: ancre(leDisque, -8.5, -9, 1.4),
   };
@@ -209,8 +275,9 @@ export function monterEclate(canvas, { onEtiquettes, onPerte } = {}) {
     const p = avancement;
     const e1 = adoucir(borne((p - 0.04) / 0.46)); // l'étrier se soulève
     const e2 = adoucir(borne((p - 0.3) / 0.5)); // les plaquettes s'écartent
-    lEtrier.position.set(0, 9.5 * e1, 0);
+    lEtrier.position.set(0, 9.5 * e1, -1.5 * e1); // le corps se soulève
     lEtrier.rotation.x = -0.12 * e1;
+    chape.position.set(0, 2.5 * e2, -5.5 * e2); // la chape recule côté intérieur
     padInt.position.set(0, 11.6 + 3.2 * e2, -2.95 - 6.2 * e2);
     padExt.position.set(0, 11.6 + 3.2 * e2, 2.95 + 6.2 * e2);
     leDisque.rotation.z = 0.6 * p;
@@ -283,7 +350,7 @@ export function monterEclate(canvas, { onEtiquettes, onPerte } = {}) {
         if (o.geometry) o.geometry.dispose();
       });
       Object.values(mat).forEach((m) => m.dispose());
-      [stries, grain].forEach((t) => t.dispose());
+      [stries, grain, grainFonte].forEach((t) => t.dispose());
       ombre.material.map?.dispose();
       ombre.material.dispose();
       env.dispose();

@@ -1,4 +1,22 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { PIECES as CATALOGUE } from "../data/catalogue.js";
+import { useSession } from "../session.js";
+
+/** Annonces réelles du catalogue rattachées à chaque pièce de la vue éclatée. */
+const ANNONCES = { etrier: [], plaquettes: ["plaquettes"], disque: [] };
+const norm = (s) => String(s || "").toLowerCase();
+/** L'annonce vise-t-elle ce véhicule ? Marque + modèle, puis année si l'annonce donne une plage. */
+function convient(annonce, v) {
+  if (!v) return true;
+  const cible = norm(annonce.vehicule);
+  const modele = norm(v.modele).split(" ")[0];
+  if (!cible.includes(norm(v.marque)) || !cible.includes(modele)) return false;
+  const plage = cible.match(/(\d{4})\s*[–-]\s*(\d{4})/);
+  const annee = parseInt(v.annee, 10);
+  return !plage || !annee || (annee >= +plage[1] && annee <= +plage[2]);
+}
+const compter = (id, v) => ANNONCES[id].map((k) => CATALOGUE[k]).filter((a) => a && convient(a, v)).length;
+const libelle = (n) => (n === 0 ? "Aucune annonce" : n === 1 ? "1 annonce" : `${n} annonces`);
 
 /**
  * Accueil · « Où se trouve votre pièce ? » : un frein à disque s'ouvre au défilement
@@ -24,6 +42,13 @@ export default function FreinEclate() {
   const idTitre = useId();
   const [reduit] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [etat, setEtat] = useState("attente"); // attente | pret | indisponible
+  const { vehicule } = useSession();
+  const nomVehicule = vehicule ? [vehicule.marque, vehicule.modele, vehicule.annee].filter(Boolean).join(" · ") : "";
+  // Sans annonce pour ce véhicule, les plaquettes mènent aux résultats Freinage plutôt qu’à une fiche d’un autre véhicule
+  const pieces = PIECES.map((p) => {
+    const annonces = compter(p.id, vehicule);
+    return { ...p, annonces, lien: !annonces && p.id === "plaquettes" ? "/pieces/freinage" : p.lien };
+  });
 
   useEffect(() => {
     const el = section.current;
@@ -46,7 +71,10 @@ export default function FreinEclate() {
       for (const { id, x, y } of liste) {
         const e = etiquettes.current[id];
         if (!e) continue;
-        e.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        // L'étiquette reste entière dans le cadre (marge gauche négative de 18 px)
+        const largeur = e.parentElement?.clientWidth || 0;
+        const xBorne = Math.max(22, Math.min(x, largeur - e.offsetWidth + 14));
+        e.style.transform = `translate(${Math.round(xBorne)}px, ${Math.round(y)}px)`;
         e.classList.toggle("pf-eclate__etiquette--visible", p > 0.62);
       }
       indice.current?.classList.toggle("pf-eclate__indice--cache", p > 0.08);
@@ -118,14 +146,25 @@ export default function FreinEclate() {
               ? "Les pièces d’un frein à disque. Touchez une pièce pour la trouver."
               : "Faites défiler : le frein s’ouvre et chaque pièce se montre. Touchez une pièce pour la trouver."}
           </p>
+          <div className="pf-eclate__vehicule">
+            <span className="pf-eclate__vehicule-nom">
+              {nomVehicule ? `Pour votre ${nomVehicule}` : "Aucun véhicule choisi : annonces pour tous les véhicules"}
+            </span>
+            <a className="pf-text-link" href="#/enregistrer-vehicule">
+              {nomVehicule ? "Changer" : "Choisir mon véhicule"}
+            </a>
+          </div>
           <ol className="pf-eclate__liste">
-            {PIECES.map((p) => (
+            {pieces.map((p) => (
               <li key={p.id}>
                 <a className="pf-eclate__item" href={`#${p.lien}`}>
                   <span className="pf-eclate__num" aria-hidden="true">
                     {p.num}
                   </span>
-                  <span className="pf-eclate__nom">{p.nom}</span>
+                  <span className="pf-eclate__nom">
+                    {p.nom}
+                    <span className={`pf-eclate__compte${p.annonces ? " pf-eclate__compte--ok" : ""}`}>{libelle(p.annonces)}</span>
+                  </span>
                   <span className="pf-eclate__desc">{p.texte}</span>
                 </a>
               </li>
@@ -143,7 +182,7 @@ export default function FreinEclate() {
               aria-label="Vue éclatée d’un frein à disque : étrier, plaquettes et disque"
             />
             {etat === "attente" && <p className="pf-caption pf-muted pf-eclate__chargement">Chargement de la vue 3D…</p>}
-            {PIECES.map((p) => (
+            {pieces.map((p) => (
               <a
                 key={p.id}
                 ref={(e) => {
@@ -156,6 +195,7 @@ export default function FreinEclate() {
               >
                 <span className="pf-eclate__num">{p.num}</span>
                 {p.nom}
+                <span className={`pf-eclate__compte${p.annonces ? " pf-eclate__compte--ok" : ""}`}>{libelle(p.annonces)}</span>
               </a>
             ))}
             {!statique && (
