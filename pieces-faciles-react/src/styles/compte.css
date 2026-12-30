@@ -544,9 +544,9 @@
 .pf-piece-moto { display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 12px; background: var(--surface-card); border: 1px solid var(--border-default); }
 .pf-piece-moto__photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 4px; background: #fff; }
 .pf-piece-moto__categorie { font: 600 11px/15px var(--font-ui); color: var(--brand-primary); text-transform: uppercase; letter-spacing: .02em; }
-.pf-piece-moto__nom { font: 700 14px/19px var(--font-ui); color: var(--text-primary); }
-.pf-piece-moto__conseil { font: 400 12px/17px var(--font-ui); color: var(--text-secondary); }
-.pf-piece-moto__statut { align-self: flex-start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--brand-ui-soft); color: var(--brand-primary); font: 600 11px/16px var(--font-ui); }
+.pf-piece-moto__nom { font: 700 14px/19px var(--font-ui); color: var(--text-primary); min-height: 38px; }
+.pf-piece-moto__conseil { font: 400 12px/17px var(--font-ui); color: var(--text-secondary); margin-bottom: 6px; }
+.pf-piece-moto__statut { align-self: flex-start; margin-top: auto; padding: 2px 8px; border-radius: 999px; background: var(--brand-ui-soft); color: var(--brand-primary); font: 600 11px/16px var(--font-ui); }
 .pf-pieces-moto--compact .pf-pieces-moto__liste { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 @media (max-width: 560px) {
   .pf-pieces-moto__liste, .pf-pieces-moto--compact .pf-pieces-moto__liste { grid-template-columns: 1fr 1fr; }

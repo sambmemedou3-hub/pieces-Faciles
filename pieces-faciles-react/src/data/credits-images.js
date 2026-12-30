@@ -156,5 +156,45 @@ export const CREDITS_PHOTOS = {
     "auteur": "OSX",
     "licence": "Public domain",
     "source": "https://commons.wikimedia.org/wiki/File:2013_Toyota_Yaris_(NCP130R)_YR_5-door_hatchback_(2016-01-04)_01.jpg"
+  },
+  "serie-3": {
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:BMW_320d_Luxury_Line_(F30)_%E2%80%93_Frontansicht,_24._Juni_2012,_D%C3%BCsseldorf.jpg"
+  },
+  "a4": {
+    "auteur": "M 93",
+    "licence": "CC BY-SA 3.0 de",
+    "source": "https://commons.wikimedia.org/wiki/File:Audi_A4_2.0_TDI_Ambition_(B8,_Facelift)_%E2%80%93_Frontansicht,_30._Juli_2012,_Ratingen.jpg"
+  },
+  "captiva": {
+    "auteur": "Ethan Llamas",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2017_Chevrolet_Captiva_2.0_LS_VCDi_in_Sapphire_Black,_front_right,_06-21-2024.jpg"
+  },
+  "duster": {
+    "auteur": "Harvey Bold",
+    "licence": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2016_Dacia_Duster_Ambiance_4x4_-_1598cc_1.6_(115PS)_Petrol_-_Silver_-_04-2024,_Front.jpg"
+  },
+  "grande-punto": {
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006_Fiat_Grande_Punto_Sporting_T-J_1.4_Front.jpg"
+  },
+  "cr-v": {
+    "auteur": "IFCAR",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:07-CRV-1.jpg"
+  },
+  "corsa": {
+    "auteur": "Vauxford",
+    "licence": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2006-2014_Opel_Corsa_D_Front.jpg"
+  },
+  "octavia": {
+    "auteur": "Mark H",
+    "licence": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Skoda_Octavia_front_--_07-02-2009.jpg"
   }
 };

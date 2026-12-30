@@ -41,6 +41,14 @@ import photoRanger from "../assets/modeles/ranger.jpg";
 import photoRio from "../assets/modeles/rio.jpg";
 import photoWrangler from "../assets/modeles/wrangler.jpg";
 import photoYaris from "../assets/modeles/yaris.jpg";
+import photoSerie3 from "../assets/modeles/serie-3.jpg";
+import photoA4 from "../assets/modeles/a4.jpg";
+import photoCaptiva from "../assets/modeles/captiva.jpg";
+import photoDuster from "../assets/modeles/duster.jpg";
+import photoGrandePunto from "../assets/modeles/grande-punto.jpg";
+import photoCrv from "../assets/modeles/cr-v.jpg";
+import photoCorsa from "../assets/modeles/corsa.jpg";
+import photoOctavia from "../assets/modeles/octavia.jpg";
 
 const annees = (de, a) => Array.from({ length: a - de + 1 }, (_, i) => String(de + i));
 
@@ -92,14 +100,14 @@ export const MARQUES = [
     sigle: "JE", logo: logoJeep,
     modeles: [{ id: "wrangler", nom: "Wrangler", photo: photoWrangler, annees: annees(2011, 2018), moteurs: ["Pentastar · 3.6 L essence"], lien: "/vehicule/wrangler", pieces: 2, exemples: true }],
   },
-  { id: "bmw", nom: "BMW", sigle: "BM", logo: logoBmw, modeles: [] },
-  { id: "audi", nom: "Audi", sigle: "AU", logo: logoAudi, modeles: [] },
-  { id: "chevrolet", nom: "Chevrolet", sigle: "CH", logo: logoChevrolet, modeles: [] },
-  { id: "dacia", nom: "Dacia", sigle: "DA", logo: logoDacia, modeles: [] },
-  { id: "fiat", nom: "Fiat", sigle: "FI", logo: logoFiat, modeles: [] },
-  { id: "honda", nom: "Honda", sigle: "HO", logo: logoHonda, modeles: [] },
-  { id: "opel", nom: "Opel", sigle: "OP", logo: logoOpel, modeles: [] },
-  { id: "skoda", nom: "Skoda", sigle: "SK", logo: logoSkoda, modeles: [] },
+  { id: "bmw", nom: "BMW", sigle: "BM", logo: logoBmw, modeles: [{ id: "serie-3", nom: "Série 3", photo: photoSerie3, annees: annees(2012, 2019), moteurs: ["N20B20 · 2.0 L essence", "N47D20 · 2.0 L diesel"] }] },
+  { id: "audi", nom: "Audi", sigle: "AU", logo: logoAudi, modeles: [{ id: "a4", nom: "A4", photo: photoA4, annees: annees(2008, 2015), moteurs: ["CDNC · 2.0 L essence", "CAGA · 2.0 L diesel"] }] },
+  { id: "chevrolet", nom: "Chevrolet", sigle: "CH", logo: logoChevrolet, modeles: [{ id: "captiva", nom: "Captiva", photo: photoCaptiva, annees: annees(2011, 2018), moteurs: ["Z22D1 · 2.2 L diesel", "A24XE · 2.4 L essence"] }] },
+  { id: "dacia", nom: "Dacia", sigle: "DA", logo: logoDacia, modeles: [{ id: "duster", nom: "Duster", photo: photoDuster, annees: annees(2010, 2017), moteurs: ["K9K · 1.5 L diesel", "H4M · 1.6 L essence"] }] },
+  { id: "fiat", nom: "Fiat", sigle: "FI", logo: logoFiat, modeles: [{ id: "grande-punto", nom: "Grande Punto", photo: photoGrandePunto, annees: annees(2006, 2012), moteurs: ["350A1000 · 1.4 L essence", "199A2000 · 1.3 L diesel"] }] },
+  { id: "honda", nom: "Honda", sigle: "HO", logo: logoHonda, modeles: [{ id: "cr-v", nom: "CR-V", photo: photoCrv, annees: annees(2007, 2011), moteurs: ["R20A2 · 2.0 L essence", "K24Z1 · 2.4 L essence"] }] },
+  { id: "opel", nom: "Opel", sigle: "OP", logo: logoOpel, modeles: [{ id: "corsa", nom: "Corsa", photo: photoCorsa, annees: annees(2006, 2014), moteurs: ["Z12XEP · 1.2 L essence", "Z13DTH · 1.3 L diesel"] }] },
+  { id: "skoda", nom: "Skoda", sigle: "SK", logo: logoSkoda, modeles: [{ id: "octavia", nom: "Octavia", photo: photoOctavia, annees: annees(2004, 2013), moteurs: ["BSE · 1.6 L essence", "BKC · 1.9 L diesel"] }] },
 ];
 
 /** Marques populaires (dans cet ordre), puis toutes les marques par ordre alphabétique. */
