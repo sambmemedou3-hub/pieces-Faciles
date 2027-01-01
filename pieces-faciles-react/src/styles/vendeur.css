@@ -776,6 +776,9 @@
 .pf-acces__points { display: flex; flex-direction: column; gap: var(--space-16); margin: 0; padding: 0; list-style: none; }
 .pf-acces__points li::before { content: "• "; }
 .pf-acces__limites { display: flex; flex-direction: column; gap: var(--space-16); padding: var(--space-24); background: var(--surface-base); }
+.pf-acces__connexion { display: flex; flex-direction: column; gap: var(--space-16); width: 100%; max-width: 480px; padding: var(--space-32); border-radius: var(--radius-card); background: var(--surface-base); }
+.pf-acces__code-demo { padding: var(--space-8) var(--space-16); border-radius: var(--radius-control); background: var(--brand-ui-soft); color: var(--brand-ui-deep); }
+.pf-acces__connecte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-16) var(--space-24); border-radius: var(--radius-card); background: var(--surface-base); }
 
 /* ===== Console · vendeurs, Super admin ===== */
 .pf-admin__carte--dense { gap: var(--space-8); padding: var(--space-16); }
@@ -904,7 +907,8 @@
   .pf-acces__contexte { flex-basis: 100%; }
   .pf-acces__roles,
   .pf-admin__infos-dossier { grid-template-columns: minmax(0, 1fr); }
-  .pf-acces__role { padding: var(--space-24); }
+  .pf-acces__role,
+  .pf-acces__connexion { padding: var(--space-24); }
   .pf-acces__role .pf-btn { white-space: normal; height: auto; min-height: 48px; }
   .pf-admin__vendeur { grid-template-columns: minmax(0, 1fr); gap: 0; padding: var(--space-8) var(--space-16); }
   .pf-admin__filtres--serres .pf-btn { flex: 1 1 140px; }

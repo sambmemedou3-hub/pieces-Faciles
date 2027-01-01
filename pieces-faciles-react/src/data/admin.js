@@ -70,6 +70,8 @@ export const ROLES = { admin: "Admin", super: "Super admin" };
 
 /** État initial de la console, conservé dans la session de démonstration. */
 export const ADMIN_DEFAUT = {
+  connecte: false, // connexion équipe simulée (code de démonstration affiché)
+  identifiant: "",
   role: "admin", // admin | super
   statuts: { ANN2043: "attente", ANN2044: "attente" }, // attente | Validée | Correction demandée
   vendeur: "attente", // attente | Vendeur vérifié | À compléter

@@ -49,6 +49,86 @@ function journaliser(admin, maj, texte) {
 
 /* ───────────── Choix du rôle (accès de démonstration) ───────────── */
 
+// Code équipe de la démonstration, affiché sur la page (aucun vrai secret)
+export const CODE_EQUIPE_DEMO = "PF-EQUIPE-2027";
+
+/** Déconnecte l'équipe et revient à l'écran de connexion de la console. */
+export function deconnecterEquipe(admin) {
+  majSession({ admin: { ...admin, connecte: false, identifiant: "" } });
+  navigate("/admin/acces");
+}
+
+function ConnexionEquipe({ admin }) {
+  const [identifiant, setIdentifiant] = useState("");
+  const [code, setCode] = useState("");
+  const [erreurs, setErreurs] = useState({});
+
+  const valider = (e) => {
+    e.preventDefault();
+    const err = {};
+    if (!identifiant.trim()) err.identifiant = "Saisissez votre identifiant équipe.";
+    if (!code.trim()) err.code = "Saisissez le code équipe.";
+    else if (code.trim().toUpperCase() !== CODE_EQUIPE_DEMO) err.code = "Code équipe incorrect. Utilisez le code de démonstration indiqué.";
+    setErreurs(err);
+    if (Object.keys(err).length) return;
+    majSession({ admin: { ...admin, connecte: true, identifiant: identifiant.trim() } });
+  };
+
+  return (
+    <form className="pf-acces__connexion" onSubmit={valider} noValidate aria-labelledby="pf-acces-connexion">
+      <h2 id="pf-acces-connexion" className="pf-label pf-admin__valeur">
+        Connexion de l’équipe
+      </h2>
+      <label className="pf-champ-boutique">
+        <span>Identifiant équipe</span>
+        <input
+          type="text"
+          autoComplete="username"
+          placeholder="Prénom ou adresse de l’équipe"
+          value={identifiant}
+          aria-invalid={!!erreurs.identifiant}
+          aria-describedby={erreurs.identifiant ? "pf-err-identifiant" : undefined}
+          onChange={(e) => {
+            setIdentifiant(e.target.value);
+            setErreurs((x) => ({ ...x, identifiant: "" }));
+          }}
+        />
+      </label>
+      {erreurs.identifiant && (
+        <p id="pf-err-identifiant" className="pf-connexion__erreur" role="alert">
+          {erreurs.identifiant}
+        </p>
+      )}
+      <label className="pf-champ-boutique">
+        <span>Code équipe</span>
+        <input
+          type="password"
+          autoComplete="current-password"
+          placeholder="Code reçu par l’équipe"
+          value={code}
+          aria-invalid={!!erreurs.code}
+          aria-describedby={erreurs.code ? "pf-err-code" : "pf-code-demo"}
+          onChange={(e) => {
+            setCode(e.target.value);
+            setErreurs((x) => ({ ...x, code: "" }));
+          }}
+        />
+      </label>
+      {erreurs.code && (
+        <p id="pf-err-code" className="pf-connexion__erreur" role="alert">
+          {erreurs.code}
+        </p>
+      )}
+      <p id="pf-code-demo" className="pf-caption pf-acces__code-demo">
+        Code de démonstration : <strong>{CODE_EQUIPE_DEMO}</strong>
+      </p>
+      <Button type="submit" className="pf-pleine-largeur">
+        Se connecter
+      </Button>
+    </form>
+  );
+}
+
 export function AdminAcces() {
   const admin = useAdmin();
   const entrer = (role) => {
@@ -69,8 +149,23 @@ export function AdminAcces() {
         <div className="pf-acces__intro">
           <h1 className="pf-h2">Une gestion claire, des responsabilités distinctes.</h1>
           <p className="pf-body pf-muted">
-            Choisissez le rôle à présenter pour explorer les opérations, les permissions et leurs confirmations.
+            {admin.connecte
+              ? "Choisissez le rôle à présenter pour explorer les opérations, les permissions et leurs confirmations."
+              : "Espace réservé à l’équipe Pièces Faciles. Connectez-vous pour choisir votre rôle."}
           </p>
+        </div>
+
+        {!admin.connecte ? (
+          <ConnexionEquipe admin={admin} />
+        ) : (
+        <>
+        <div className="pf-acces__connecte">
+          <p className="pf-body">
+            Connecté : <strong>{admin.identifiant}</strong>
+          </p>
+          <Button variant="secondary" onClick={() => deconnecterEquipe(admin)}>
+            Se déconnecter
+          </Button>
         </div>
 
         <div className="pf-acces__roles">
@@ -112,13 +207,15 @@ export function AdminAcces() {
             </section>
           ))}
         </div>
+        </>
+        )}
 
         <section className="pf-acces__limites" aria-labelledby="pf-acces-limites">
           <h2 id="pf-acces-limites" className="pf-label pf-admin__valeur">
-            Rôles simulés, pas une authentification réelle
+            Connexion et rôles simulés, pas une authentification réelle
           </h2>
           <p className="pf-body pf-muted">
-            Ce choix sert uniquement à présenter les interfaces. En production, une connexion sécurisée et des contrôles
+            Le code de démonstration est public et ne protège rien : il montre seulement l’étape de connexion. En production, une connexion sécurisée et des contrôles
             côté serveur sont indispensables.
           </p>
         </section>
@@ -139,6 +236,11 @@ export default function Admin({ vue = "ensemble", id }) {
   const [info, setInfoBrut] = useState(null); // { titre, texte } de la fenêtre « Information »
   const [roles, setRoles] = useState(false);
   const zone = useRef(null);
+
+  // Console protégée : sans connexion équipe, retour à l'écran de connexion
+  useEffect(() => {
+    if (!admin.connecte) navigate("/admin/acces");
+  }, [admin.connecte]);
 
   const setInfo = (v) => setInfoBrut(typeof v === "string" ? { titre: "Information", texte: v } : v);
 
@@ -202,6 +304,8 @@ export default function Admin({ vue = "ensemble", id }) {
   else if (vue === "dimbali") contenu = <AdminDimbali />;
   else contenu = <VueEnsemble admin={admin} setInfo={setInfo} />;
 
+  if (!admin.connecte) return null;
+
   return (
     <div className="pf-admin">
       <aside className="pf-admin__nav" aria-label="Navigation administration">
@@ -244,7 +348,7 @@ export default function Admin({ vue = "ensemble", id }) {
                 <br />
                 Aucun accès réel.
               </p>
-              <Button as="a" href="#/admin/acces" variant="secondary" className="pf-pleine-largeur">
+              <Button variant="secondary" className="pf-pleine-largeur" onClick={() => deconnecterEquipe(admin)}>
                 Déconnexion
               </Button>
             </>
@@ -254,7 +358,7 @@ export default function Admin({ vue = "ensemble", id }) {
                 <span className="pf-muted">Événements session</span>
                 <span className="pf-admin__compteur-valeur">{admin.evenements}</span>
               </p>
-              <Button as="a" href="#/admin/acces" variant="secondary" className="pf-pleine-largeur">
+              <Button variant="secondary" className="pf-pleine-largeur" onClick={() => deconnecterEquipe(admin)}>
                 Déconnexion
               </Button>
               <Button as="a" href="#/" variant="secondary" className="pf-pleine-largeur">
